@@ -1,15 +1,6 @@
 import { Build, IBuildCriterion } from '@civ-clone/core-city-build/Rules/Build';
-import {
-  COASTAL_WONDER_RULES,
-  HYDRO_PLANT_SITE_RULE,
-  RAIDERS_ONLY_RULE,
-} from '../../RuleIds';
-import {
-  Colossus,
-  DarwinsVoyage,
-  Lighthouse,
-  MagellansExpedition,
-} from '@civ-clone/civ1-wonder/Wonders';
+import { HYDRO_PLANT_SITE_RULE, RAIDERS_ONLY_RULE } from '../../RuleIds';
+import { coastalWonders } from '../../lib/coastalWonders';
 import { Mountains, River } from '@civ-clone/civ1-world/Terrains';
 import Attack from '@civ-clone/core-unit/Yields/Attack';
 import { BaseYield } from '@civ-clone/core-unit/Rules/Yield';
@@ -57,20 +48,15 @@ export const hydroPlantSiteRule = (): Build =>
     )
   );
 
-/** The Wonders of the sea, which a city builds only on the coast while `COASTAL_WONDERS` is on, with their rules' ids. */
-export const coastalWonders: [IConstructor, string][] = [
-  [Colossus, COASTAL_WONDER_RULES.Colossus],
-  [Lighthouse, COASTAL_WONDER_RULES.Lighthouse],
-  [MagellansExpedition, COASTAL_WONDER_RULES.MagellansExpedition],
-  [DarwinsVoyage, COASTAL_WONDER_RULES.DarwinsVoyage],
-];
-
 /**
  * Each of `coastalWonders` is only built in a coastal city (civ-clone/web-renderer#847). Not a Civ1 rule: v474.05
  * lets any city with the advance build them. A state of the map, so written by hand, as civ1-unit's
  * `naval-needs-coast` is. A city already building one inland when the rules come on, from a game saved before them,
- * finishes it: nothing checks a build again until it is chosen.
+ * finishes it (Dom, 2026-12-05): today nothing checks what a city is building against these rules once it has chosen
+ * it, though one only queued there is dropped when the queue reaches it.
  */
+export { coastalWonders };
+
 export const coastalWonderRules = (): Build[] =>
   coastalWonders.map(
     ([Wonder, id]): Build =>

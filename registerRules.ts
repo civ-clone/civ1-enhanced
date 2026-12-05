@@ -108,11 +108,11 @@ import {
   RAILROAD_MOVEMENT_RULE as CIV1_RAILROAD_MOVEMENT_RULE,
 } from '@civ-clone/civ1-unit/RuleIds';
 import {
+  COASTAL_WONDER_RULES,
   RAILROAD_IN_CITIES_RULE,
   RAILROAD_ON_BOTH_SQUARES_RULE,
 } from './RuleIds';
 import { COASTAL_WONDERS, RAILROADS_IN_CITIES } from './RuleSets';
-import { COASTAL_WONDER_RULES } from './RuleIds';
 import railroadsInCities from './Rules/Unit/railroadsInCities';
 
 export const register = (game: Game): void => {
@@ -280,8 +280,9 @@ export const register = (game: Game): void => {
     ...railroadsInCities(game)
   );
 
-  // The entry for the Hydro Plant's site rule, which is written by hand: in force while the rule is on, as the
-  //  civilopedia and the reasons a city can't build something follow the rule with the entry's id.
+  // The entries for the Hydro Plant's site rule and the coastal Wonders' rules, which are written by hand: each in force
+  //  while its rule is on, as the civilopedia and the reasons a city can't build something follow the rule with the
+  //  entry's id.
   game.requirements.add(null, ...describedRequirements);
 };
 

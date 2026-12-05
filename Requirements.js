@@ -4,7 +4,7 @@ exports.describedRequirements = exports.coastalWonderSites = exports.hydroPlantS
 const Requirement_1 = require("@civ-clone/core-requirement/Requirement");
 const RuleIds_1 = require("./RuleIds");
 const Requirements_1 = require("@civ-clone/civ1-unit/Requirements");
-const build_1 = require("./Rules/City/build");
+const coastalWonders_1 = require("./lib/coastalWonders");
 const CityImprovements_1 = require("@civ-clone/civ1-city-improvement/CityImprovements");
 // What this package's rules need, as entries in the game's `requirements`, for the civilopedia and for saying why a
 //  city can't build something (civ-clone/web-renderer#37). `registerRules` adds them. An entry shares its rule's id,
@@ -27,7 +27,7 @@ exports.hydroPlantSite = new Requirement_1.Requirement({
  * The Wonders of the sea are only built in a coastal city (civ-clone/web-renderer#847). The rules are written by
  * hand; these entries name them for the civilopedia, one for each rule, in force while `COASTAL_WONDERS` is on.
  */
-exports.coastalWonderSites = build_1.coastalWonders.map(([Wonder, id]) => new Requirement_1.Requirement({
+exports.coastalWonderSites = coastalWonders_1.coastalWonders.map(([Wonder, id]) => new Requirement_1.Requirement({
     id,
     subject: Wonder,
     relation: 'requires',

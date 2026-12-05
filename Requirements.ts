@@ -4,7 +4,7 @@ import {
 } from '@civ-clone/core-requirement/Requirement';
 import { HYDRO_PLANT_SITE_RULE } from './RuleIds';
 import { coastalCity } from '@civ-clone/civ1-unit/Requirements';
-import { coastalWonders } from './Rules/City/build';
+import { coastalWonders } from './lib/coastalWonders';
 import { HydroPlant } from '@civ-clone/civ1-city-improvement/CityImprovements';
 
 // What this package's rules need, as entries in the game's `requirements`, for the civilopedia and for saying why a
