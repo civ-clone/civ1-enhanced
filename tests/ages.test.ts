@@ -106,6 +106,14 @@ describe('ages (civ-clone/web-renderer#1076)', (): void => {
     expect(heard).to.eql(['CodeOfLaws', 'Ancient to Classical']);
   });
 
+  it('should give no age, and tell of none, switched off', (): void => {
+    const { game, heard, age } = setUp({ on: false, known: [CodeOfLaws] });
+
+    expect(game.ruleSets.state(AGES)).to.equal('off');
+    expect(age()).to.equal(null);
+    expect(heard).to.eql(['CodeOfLaws']);
+  });
+
   it('should put every advance that can be learnt once in one age, never before an advance it needs, and none in no age', (): void => {
     const { game } = setUp(),
       advances = game.advances.filter(

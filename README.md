@@ -103,7 +103,7 @@ switching those sets off there means no pollution and no uprisings at all, and t
   Settlers staying on its square (`civ1-unit`'s `city/building-complete/settlers-shrink-city`, which never sees a
   size-1 city while this set is on). Before this set, a size-1 city was destroyed by its Settlers, which went with it,
   at every level.
-- `civ1-enhanced:fixed-research-costs` (`FIXED_RESEARCH_COSTS`), off to start with: `civ1-enhanced:research/cost/by-tier`
+- `civ1-enhanced:fixed-research-costs` (`FIXED_RESEARCH_COSTS`), on to start with: `civ1-enhanced:research/cost/by-tier`
   costs each advance a fixed weight by its tier times the rate, however many advances its player knows
   (civ-clone/web-renderer#1072), so a beeline to The Republic that skips the dead ends costs what learning steadily
   does, while learning all 67 advances costs the same 2,278 steps times the rate as before. The tiers
@@ -113,7 +113,7 @@ switching those sets off there means no pollution and no uprisings at all, and t
   (difficulty, catch-up, doubled from AD) without the human's floor of 11 - advances a step. Future Technology has no
   tier and costs what it does by `civ1-science`'s rule. Supersedes `civ1-science:research/cost/by-advances-known`,
   v474.05's, where an advance costs the advances known, plus one, times the rate.
-- `civ1-enhanced:ages` (`AGES`), off to start with: each civilization moves through eight ages as it learns, one for
+- `civ1-enhanced:ages` (`AGES`), on to start with: each civilization moves through eight ages as it learns, one for
   each research tier (civ-clone/web-renderer#1076): Ancient, Classical, Medieval, Renaissance, Industrial, Electric,
   Modern and Space (`Ages.ts`). Its age is that of the latest tier it knows an advance of, and the first knowing none
   (`civ1-enhanced:research/age/by-tier`, an `AgeOf` rule from `@civ-clone/base-science-age`), so nothing is saved
@@ -125,7 +125,7 @@ switching those sets off there means no pollution and no uprisings at all, and t
   inherits, starts no age with what it is given until the next turn starts (`civ1-enhanced:player/added/hold-ages`,
   `civ1-enhanced:turn/start/settle-ages`, `lib/joining`). Rules added to Civ1's, so it
   supersedes nothing, and can be on with the fixed research costs or without them.
-- `civ1-enhanced:research-cost-by-age` (`RESEARCH_COST_BY_AGE`), off to start with: the rate of research cost follows
+- `civ1-enhanced:research-cost-by-age` (`RESEARCH_COST_BY_AGE`), on to start with: the rate of research cost follows
   the player's age (civ-clone/web-renderer#1077) in place of `civ1-science`'s doubling from AD
   (`civ1-science:research/rate-multiplier/doubled-from-ad`): 0.5, 0.65, 0.83, 1.08, 1.39, 1.80, 2.32 and 3 from the
   first age to the eighth (`AgeResearchRates.ts`), so a rush into a later age makes every advance after it dearer, the
