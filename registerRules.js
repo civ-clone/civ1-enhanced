@@ -97,7 +97,10 @@ const register = (game) => {
             RuleIds_17.NO_RAILROAD_IN_CITIES_RULE,
             RuleIds_17.RAILROAD_MOVEMENT_RULE,
         ],
-    }, RuleIds_18.RAILROAD_IN_CITIES_RULE, RuleIds_18.RAILROAD_ON_BOTH_SQUARES_RULE)));
+    }, RuleIds_18.RAILROAD_IN_CITIES_RULE, RuleIds_18.RAILROAD_ON_BOTH_SQUARES_RULE), 
+    // civ-clone/web-renderer#847: rules added to Civ1's, so nothing to supersede. Not a Civ1 rule, but on to start
+    //  with (Dom, 2026-12-05).
+    new RuleSet_1.default(RuleSets_9.COASTAL_WONDERS, ...Object.values(RuleIds_18.COASTAL_WONDER_RULES))));
     game.rules.register(...(0, build_1.default)(game), ...(0, captured_1.default)(game), ...(0, processYield_1.default)(game), ...(0, researchComplete_1.default)(game), ...(0, start_1.default)(game), ...(0, destroyed_1.default)(game), 
     // civ-clone/web-renderer#960
     ...(0, pacified_1.default)(game), ...(0, technologyStolen_1.default)(game), ...(0, detonated_1.default)(game), ...(0, transferred_1.default)(game), 
@@ -117,8 +120,9 @@ const register = (game) => {
     ...(0, activity_1.default)(game), 
     // civ-clone/web-renderer#1029
     ...(0, railroadsInCities_1.default)(game));
-    // The entry for the Hydro Plant's site rule, which is written by hand: in force while the rule is on, as the
-    //  civilopedia and the reasons a city can't build something follow the rule with the entry's id.
+    // The entries for the Hydro Plant's site rule and the coastal Wonders' rules, which are written by hand: each in force
+    //  while its rule is on, as the civilopedia and the reasons a city can't build something follow the rule with the
+    //  entry's id.
     game.requirements.add(null, ...Requirements_1.describedRequirements);
 };
 exports.register = register;

@@ -3,6 +3,8 @@ import {
   Requirement,
 } from '@civ-clone/core-requirement/Requirement';
 import { HYDRO_PLANT_SITE_RULE } from './RuleIds';
+import { coastalCity } from '@civ-clone/civ1-unit/Requirements';
+import { coastalWonders } from './lib/coastalWonders';
 import { HydroPlant } from '@civ-clone/civ1-city-improvement/CityImprovements';
 
 // What this package's rules need, as entries in the game's `requirements`, for the civilopedia and for saying why a
@@ -27,7 +29,25 @@ export const hydroPlantSite = new Requirement({
   range: 'city',
 });
 
+/**
+ * The Wonders of the sea are only built in a coastal city (civ-clone/web-renderer#847). The rules are written by
+ * hand; these entries name them for the civilopedia, one for each rule, in force while `COASTAL_WONDERS` is on.
+ */
+export const coastalWonderSites: Requirement[] = coastalWonders.map(
+  ([Wonder, id]): Requirement =>
+    new Requirement({
+      id,
+      subject: Wonder,
+      relation: 'requires',
+      targets: [coastalCity],
+      range: 'city',
+    })
+);
+
 /** The entries that only describe: no rule is made from them. */
-export const describedRequirements: Requirement[] = [hydroPlantSite];
+export const describedRequirements: Requirement[] = [
+  hydroPlantSite,
+  ...coastalWonderSites,
+];
 
 export default describedRequirements;

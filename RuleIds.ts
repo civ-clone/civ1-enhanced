@@ -128,3 +128,15 @@ export const RAILROAD_IN_CITIES_RULE =
  */
 export const RAILROAD_ON_BOTH_SQUARES_RULE =
   'civ1-enhanced:unit/movement-cost/railroad-on-both-squares';
+
+/**
+ * The Colossus, the Lighthouse, Magellan's Expedition and Darwin's Voyage are only built in a coastal city
+ *  (civ-clone/web-renderer#847): one rule each, as each has a requirement entry of its own, held by its rule's id.
+ */
+export const COASTAL_WONDER_RULES = {
+  Colossus: 'civ1-enhanced:city/build/coastal-wonder/colossus',
+  Lighthouse: 'civ1-enhanced:city/build/coastal-wonder/lighthouse',
+  MagellansExpedition:
+    'civ1-enhanced:city/build/coastal-wonder/magellans-expedition',
+  DarwinsVoyage: 'civ1-enhanced:city/build/coastal-wonder/darwins-voyage',
+};

@@ -1,8 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getRules = exports.raidersOnlyRule = exports.availableToBarbarians = exports.neverBarbarian = exports.CIVILIZATIONS_NEEDED = exports.hydroPlantSiteRule = void 0;
+exports.getRules = exports.raidersOnlyRule = exports.availableToBarbarians = exports.neverBarbarian = exports.CIVILIZATIONS_NEEDED = exports.coastalWonderRules = exports.coastalWonders = exports.hydroPlantSiteRule = void 0;
 const Build_1 = require("@civ-clone/core-city-build/Rules/Build");
 const RuleIds_1 = require("../../RuleIds");
+const coastalWonders_1 = require("../../lib/coastalWonders");
+Object.defineProperty(exports, "coastalWonders", { enumerable: true, get: function () { return coastalWonders_1.coastalWonders; } });
 const Terrains_1 = require("@civ-clone/civ1-world/Terrains");
 const Attack_1 = require("@civ-clone/core-unit/Yields/Attack");
 const Yield_1 = require("@civ-clone/core-unit/Rules/Yield");
@@ -24,6 +26,8 @@ const requiredAdvances_1 = require("@civ-clone/civ1-unit/lib/requiredAdvances");
 const hydroPlantSiteRule = () => new Build_1.Build(RuleIds_1.HYDRO_PLANT_SITE_RULE, CityImprovements_1.HydroPlant, new Criterion_1.default((city, BuildItem) => BuildItem === CityImprovements_1.HydroPlant), new Effect_1.default((city) => new Criterion_1.default(() => [city.tile(), ...city.tile().getNeighbours()].some((tile) => tile.terrain() instanceof Terrains_1.Mountains ||
     tile.terrain() instanceof Terrains_1.River))));
 exports.hydroPlantSiteRule = hydroPlantSiteRule;
+const coastalWonderRules = () => coastalWonders_1.coastalWonders.map(([Wonder, id]) => new Build_1.Build(id, Wonder, new Criterion_1.default((city, BuildItem) => BuildItem === Wonder), new Effect_1.default((city) => new Criterion_1.default(() => city.tile().isCoast()))));
+exports.coastalWonderRules = coastalWonderRules;
 // How many civilizations must be able to build a unit before a barbarian city can.
 exports.CIVILIZATIONS_NEEDED = 2;
 // A unit type's attack before anything modifies it, by the ruleset's `BaseYield` rules.
@@ -70,7 +74,11 @@ exports.availableToBarbarians = availableToBarbarians;
  */
 const raidersOnlyRule = (game) => new Build_1.Build(RuleIds_1.RAIDERS_ONLY_RULE, new Criterion_1.default((city) => (0, isBarbarian_1.default)(city.player())), new Effect_1.default((city, Item) => new Criterion_1.default(() => (0, exports.availableToBarbarians)(Item, game.players, game.playerResearch, game.rules))));
 exports.raidersOnlyRule = raidersOnlyRule;
-const getRules = (game) => [(0, exports.hydroPlantSiteRule)(), (0, exports.raidersOnlyRule)(game)];
+const getRules = (game) => [
+    (0, exports.hydroPlantSiteRule)(),
+    (0, exports.raidersOnlyRule)(game),
+    ...(0, exports.coastalWonderRules)(),
+];
 exports.getRules = getRules;
 exports.default = exports.getRules;
 //# sourceMappingURL=build.js.map

@@ -1,5 +1,6 @@
 import { Build, IBuildCriterion } from '@civ-clone/core-city-build/Rules/Build';
 import { HYDRO_PLANT_SITE_RULE, RAIDERS_ONLY_RULE } from '../../RuleIds';
+import { coastalWonders } from '../../lib/coastalWonders';
 import { Mountains, River } from '@civ-clone/civ1-world/Terrains';
 import Attack from '@civ-clone/core-unit/Yields/Attack';
 import { BaseYield } from '@civ-clone/core-unit/Rules/Yield';
@@ -45,6 +46,31 @@ export const hydroPlantSiteRule = (): Build =>
           )
         )
     )
+  );
+
+/**
+ * Each of `coastalWonders` is only built in a coastal city (civ-clone/web-renderer#847). Not a Civ1 rule: v474.05
+ * lets any city with the advance build them. A state of the map, so written by hand, as civ1-unit's
+ * `naval-needs-coast` is. A city already building one inland when the rules come on, from a game saved before them,
+ * finishes it (Dom, 2026-12-05): today nothing checks what a city is building against these rules once it has chosen
+ * it, though one only queued there is dropped when the queue reaches it.
+ */
+export { coastalWonders };
+
+export const coastalWonderRules = (): Build[] =>
+  coastalWonders.map(
+    ([Wonder, id]): Build =>
+      new Build(
+        id,
+        Wonder,
+        new Criterion(
+          (city: City, BuildItem: IConstructor): boolean => BuildItem === Wonder
+        ),
+        new Effect(
+          (city: City): IBuildCriterion =>
+            new Criterion((): boolean => city.tile().isCoast())
+        )
+      )
   );
 
 // How many civilizations must be able to build a unit before a barbarian city can.
@@ -140,6 +166,10 @@ export const raidersOnlyRule = (
 
 export const getRules = (
   game: Pick<Game, 'players' | 'playerResearch' | 'rules'>
-): Build[] => [hydroPlantSiteRule(), raidersOnlyRule(game)];
+): Build[] => [
+  hydroPlantSiteRule(),
+  raidersOnlyRule(game),
+  ...coastalWonderRules(),
+];
 
 export default getRules;

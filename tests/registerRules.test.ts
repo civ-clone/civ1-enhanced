@@ -18,6 +18,7 @@ import {
   RESEARCH_COST_BY_AGE,
   STARTING_ADVANCES_COUNT,
   RAILROADS_IN_CITIES,
+  COASTAL_WONDERS,
 } from '../RuleSets';
 // The Civ1 rules this package's sets change, and the rules they change them with (civ-clone/web-renderer#954).
 import { Game } from '@civ-clone/core-game/Game';
@@ -146,7 +147,7 @@ describe('registerRules', (): void => {
     expect((): void => register(game)).not.to.throw();
   });
 
-  it('should hold its eighteen sets under one parent, with the ids exported', (): void => {
+  it('should hold its nineteen sets under one parent, with the ids exported', (): void => {
     const game = loadGame(everyPackage);
 
     expect(ENHANCED).to.equal('civ1-enhanced');
@@ -186,6 +187,7 @@ describe('registerRules', (): void => {
     );
     expect(BARBARIAN_ACTIVITY).to.equal('civ1-enhanced:barbarian-activity');
     expect(RAILROADS_IN_CITIES).to.equal('civ1-enhanced:railroads-in-cities');
+    expect(COASTAL_WONDERS).to.equal('civ1-enhanced:coastal-wonders');
     expect(game.ruleSets.get(ENHANCED)!.memberIds()).to.eql([
       HYDRO_PLANT_SITE,
       BARBARIAN_LEADER_RANSOM,
@@ -205,6 +207,7 @@ describe('registerRules', (): void => {
       STARTING_ADVANCES_COUNT,
       BARBARIAN_ACTIVITY,
       RAILROADS_IN_CITIES,
+      COASTAL_WONDERS,
     ]);
     expect(game.ruleSets.get(RESEARCH_COST_BY_AGE)!.supersedes()).to.eql(
       byAge.map(([civ1Rule]) => civ1Rule)
@@ -523,6 +526,7 @@ describe('registerRules', (): void => {
       { id: SETTLERS_WAIT_FOR_SIZE_TWO, value: false },
       { id: STARTING_ADVANCES_COUNT, value: false },
       { id: RAILROADS_IN_CITIES, value: false },
+      { id: COASTAL_WONDERS, value: false },
     ]);
     expect(restored.ruleSets.restore(choices)).to.eql([]);
     expect(restored.ruleSets.state(ENHANCED)).to.equal('off');

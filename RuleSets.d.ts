@@ -115,3 +115,9 @@ export declare const BARBARIAN_ACTIVITY_LEVEL: string;
  * start with.
  */
 export declare const RAILROADS_IN_CITIES = 'civ1-enhanced:railroads-in-cities';
+/**
+ * The Colossus, the Lighthouse, Magellan's Expedition and Darwin's Voyage are only built in a coastal city, as Wonders
+ * of the sea (civ-clone/web-renderer#847). v474.05 lets any city with the advance build them. Rules added to Civ1's, so
+ * nothing to supersede. On to start with.
+ */
+export declare const COASTAL_WONDERS = 'civ1-enhanced:coastal-wonders';
