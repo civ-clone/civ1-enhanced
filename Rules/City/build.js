@@ -1,8 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getRules = exports.raidersOnlyRule = exports.availableToBarbarians = exports.neverBarbarian = exports.CIVILIZATIONS_NEEDED = exports.hydroPlantSiteRule = void 0;
+exports.getRules = exports.raidersOnlyRule = exports.availableToBarbarians = exports.neverBarbarian = exports.CIVILIZATIONS_NEEDED = exports.coastalWonderRules = exports.coastalWonders = exports.hydroPlantSiteRule = void 0;
 const Build_1 = require("@civ-clone/core-city-build/Rules/Build");
 const RuleIds_1 = require("../../RuleIds");
+const Wonders_1 = require("@civ-clone/civ1-wonder/Wonders");
 const Terrains_1 = require("@civ-clone/civ1-world/Terrains");
 const Attack_1 = require("@civ-clone/core-unit/Yields/Attack");
 const Yield_1 = require("@civ-clone/core-unit/Rules/Yield");
@@ -24,6 +25,21 @@ const requiredAdvances_1 = require("@civ-clone/civ1-unit/lib/requiredAdvances");
 const hydroPlantSiteRule = () => new Build_1.Build(RuleIds_1.HYDRO_PLANT_SITE_RULE, CityImprovements_1.HydroPlant, new Criterion_1.default((city, BuildItem) => BuildItem === CityImprovements_1.HydroPlant), new Effect_1.default((city) => new Criterion_1.default(() => [city.tile(), ...city.tile().getNeighbours()].some((tile) => tile.terrain() instanceof Terrains_1.Mountains ||
     tile.terrain() instanceof Terrains_1.River))));
 exports.hydroPlantSiteRule = hydroPlantSiteRule;
+/** The Wonders of the sea, which a city builds only on the coast while `COASTAL_WONDERS` is on, with their rules' ids. */
+exports.coastalWonders = [
+    [Wonders_1.Colossus, RuleIds_1.COASTAL_WONDER_RULES.Colossus],
+    [Wonders_1.Lighthouse, RuleIds_1.COASTAL_WONDER_RULES.Lighthouse],
+    [Wonders_1.MagellansExpedition, RuleIds_1.COASTAL_WONDER_RULES.MagellansExpedition],
+    [Wonders_1.DarwinsVoyage, RuleIds_1.COASTAL_WONDER_RULES.DarwinsVoyage],
+];
+/**
+ * Each of `coastalWonders` is only built in a coastal city (civ-clone/web-renderer#847). Not a Civ1 rule: v474.05
+ * lets any city with the advance build them. A state of the map, so written by hand, as civ1-unit's
+ * `naval-needs-coast` is. A city already building one inland when the rules come on, from a game saved before them,
+ * finishes it: nothing checks a build again until it is chosen.
+ */
+const coastalWonderRules = () => exports.coastalWonders.map(([Wonder, id]) => new Build_1.Build(id, Wonder, new Criterion_1.default((city, BuildItem) => BuildItem === Wonder), new Effect_1.default((city) => new Criterion_1.default(() => city.tile().isCoast()))));
+exports.coastalWonderRules = coastalWonderRules;
 // How many civilizations must be able to build a unit before a barbarian city can.
 exports.CIVILIZATIONS_NEEDED = 2;
 // A unit type's attack before anything modifies it, by the ruleset's `BaseYield` rules.
@@ -70,7 +86,11 @@ exports.availableToBarbarians = availableToBarbarians;
  */
 const raidersOnlyRule = (game) => new Build_1.Build(RuleIds_1.RAIDERS_ONLY_RULE, new Criterion_1.default((city) => (0, isBarbarian_1.default)(city.player())), new Effect_1.default((city, Item) => new Criterion_1.default(() => (0, exports.availableToBarbarians)(Item, game.players, game.playerResearch, game.rules))));
 exports.raidersOnlyRule = raidersOnlyRule;
-const getRules = (game) => [(0, exports.hydroPlantSiteRule)(), (0, exports.raidersOnlyRule)(game)];
+const getRules = (game) => [
+    (0, exports.hydroPlantSiteRule)(),
+    (0, exports.raidersOnlyRule)(game),
+    ...(0, exports.coastalWonderRules)(),
+];
 exports.getRules = getRules;
 exports.default = exports.getRules;
 //# sourceMappingURL=build.js.map

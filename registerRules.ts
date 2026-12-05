@@ -111,7 +111,8 @@ import {
   RAILROAD_IN_CITIES_RULE,
   RAILROAD_ON_BOTH_SQUARES_RULE,
 } from './RuleIds';
-import { RAILROADS_IN_CITIES } from './RuleSets';
+import { COASTAL_WONDERS, RAILROADS_IN_CITIES } from './RuleSets';
+import { COASTAL_WONDER_RULES } from './RuleIds';
 import railroadsInCities from './Rules/Unit/railroadsInCities';
 
 export const register = (game: Game): void => {
@@ -241,7 +242,10 @@ export const register = (game: Game): void => {
         },
         RAILROAD_IN_CITIES_RULE,
         RAILROAD_ON_BOTH_SQUARES_RULE
-      )
+      ),
+      // civ-clone/web-renderer#847: rules added to Civ1's, so nothing to supersede. Not a Civ1 rule, but on to start
+      //  with (Dom, 2026-12-05).
+      new RuleSet(COASTAL_WONDERS, ...Object.values(COASTAL_WONDER_RULES))
     )
   );
 

@@ -58,6 +58,7 @@ const activity_1 = require("./Rules/Barbarians/activity");
 const RuleIds_17 = require("@civ-clone/civ1-unit/RuleIds");
 const RuleIds_18 = require("./RuleIds");
 const RuleSets_9 = require("./RuleSets");
+const RuleIds_19 = require("./RuleIds");
 const railroadsInCities_1 = require("./Rules/Unit/railroadsInCities");
 const register = (game) => {
     // The ids superseded are imported from their packages, so renaming one breaks this build rather than leaving both
@@ -97,7 +98,10 @@ const register = (game) => {
             RuleIds_17.NO_RAILROAD_IN_CITIES_RULE,
             RuleIds_17.RAILROAD_MOVEMENT_RULE,
         ],
-    }, RuleIds_18.RAILROAD_IN_CITIES_RULE, RuleIds_18.RAILROAD_ON_BOTH_SQUARES_RULE)));
+    }, RuleIds_18.RAILROAD_IN_CITIES_RULE, RuleIds_18.RAILROAD_ON_BOTH_SQUARES_RULE), 
+    // civ-clone/web-renderer#847: rules added to Civ1's, so nothing to supersede. Not a Civ1 rule, but on to start
+    //  with (Dom, 2026-12-05).
+    new RuleSet_1.default(RuleSets_9.COASTAL_WONDERS, ...Object.values(RuleIds_19.COASTAL_WONDER_RULES))));
     game.rules.register(...(0, build_1.default)(game), ...(0, captured_1.default)(game), ...(0, processYield_1.default)(game), ...(0, researchComplete_1.default)(game), ...(0, start_1.default)(game), ...(0, destroyed_1.default)(game), 
     // civ-clone/web-renderer#960
     ...(0, pacified_1.default)(game), ...(0, technologyStolen_1.default)(game), ...(0, detonated_1.default)(game), ...(0, transferred_1.default)(game), 

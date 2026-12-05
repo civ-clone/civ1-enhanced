@@ -12,6 +12,15 @@ import Unit from '@civ-clone/core-unit/Unit';
  * civ-clone/web-renderer#954).
  */
 export declare const hydroPlantSiteRule: () => Build;
+/** The Wonders of the sea, which a city builds only on the coast while `COASTAL_WONDERS` is on, with their rules' ids. */
+export declare const coastalWonders: [IConstructor, string][];
+/**
+ * Each of `coastalWonders` is only built in a coastal city (civ-clone/web-renderer#847). Not a Civ1 rule: v474.05
+ * lets any city with the advance build them. A state of the map, so written by hand, as civ1-unit's
+ * `naval-needs-coast` is. A city already building one inland when the rules come on, from a game saved before them,
+ * finishes it: nothing checks a build again until it is chosen.
+ */
+export declare const coastalWonderRules: () => Build[];
 export declare const CIVILIZATIONS_NEEDED = 2;
 /**
  * Settlers, Diplomats and Caravans, which barbarians never build: the types that, in `ruleRegistry`, the game's rules,
