@@ -98,8 +98,16 @@ const setUp = ({
 };
 
 describe('ages (civ-clone/web-renderer#1076)', (): void => {
-  it('should be off to start with: no age, and nothing told', (): void => {
+  it('should be on to start with: an age, and told of it', (): void => {
     const { game, heard, age } = setUp({ on: null, known: [CodeOfLaws] });
+
+    expect(game.ruleSets.state(AGES)).to.equal('on');
+    expect(age()).to.equal(Classical);
+    expect(heard).to.eql(['CodeOfLaws', 'Ancient to Classical']);
+  });
+
+  it('should give no age, and tell of none, switched off', (): void => {
+    const { game, heard, age } = setUp({ on: false, known: [CodeOfLaws] });
 
     expect(game.ruleSets.state(AGES)).to.equal('off');
     expect(age()).to.equal(null);

@@ -190,13 +190,12 @@ export const register = (game: Game): void => {
       // civ-clone/web-renderer#1072
       new RuleSet(
         FIXED_RESEARCH_COSTS,
-        { enabled: false, supersedes: [CIV1_COST_RULE] },
+        { supersedes: [CIV1_COST_RULE] },
         TIERED_COST_RULE
       ),
       // civ-clone/web-renderer#1076: rules added to Civ1's, so nothing to supersede.
       new RuleSet(
         AGES,
-        { enabled: false },
         AGE_BY_TIER_RULE,
         AGES_JOINED_RULE,
         AGES_SETTLED_RULE,
@@ -207,7 +206,6 @@ export const register = (game: Game): void => {
       new RuleSet(
         RESEARCH_COST_BY_AGE,
         {
-          enabled: false,
           supersedes: [CIV1_RATE_MULTIPLIER_RULE, CIV1_CATCH_UP_RULE],
         },
         RATE_MULTIPLIER_BY_AGE_RULE,

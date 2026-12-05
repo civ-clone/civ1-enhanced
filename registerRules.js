@@ -78,12 +78,11 @@ const register = (game) => {
     //  city for its Settlers is never reached, so it needn't be superseded too.
     new RuleSet_1.default(RuleSets_3.SETTLERS_WAIT_FOR_SIZE_TWO, { supersedes: [RuleIds_6.CHIEFTAIN_SETTLERS_RULE] }, RuleIds_8.SETTLERS_WAIT_RULE), 
     // civ-clone/web-renderer#1072
-    new RuleSet_1.default(RuleSets_4.FIXED_RESEARCH_COSTS, { enabled: false, supersedes: [RuleIds_9.COST_RULE] }, RuleIds_10.TIERED_COST_RULE), 
+    new RuleSet_1.default(RuleSets_4.FIXED_RESEARCH_COSTS, { supersedes: [RuleIds_9.COST_RULE] }, RuleIds_10.TIERED_COST_RULE), 
     // civ-clone/web-renderer#1076: rules added to Civ1's, so nothing to supersede.
-    new RuleSet_1.default(RuleSets_5.AGES, { enabled: false }, RuleIds_11.AGE_BY_TIER_RULE, RuleIds_11.AGES_JOINED_RULE, RuleIds_11.AGES_SETTLED_RULE, RuleIds_11.REACH_AGE_RULE, RuleIds_11.AGE_REACHED_RULE), 
+    new RuleSet_1.default(RuleSets_5.AGES, RuleIds_11.AGE_BY_TIER_RULE, RuleIds_11.AGES_JOINED_RULE, RuleIds_11.AGES_SETTLED_RULE, RuleIds_11.REACH_AGE_RULE, RuleIds_11.AGE_REACHED_RULE), 
     // civ-clone/web-renderer#1077
     new RuleSet_1.default(RuleSets_6.RESEARCH_COST_BY_AGE, {
-        enabled: false,
         supersedes: [RuleIds_13.RATE_MULTIPLIER_RULE, RuleIds_13.CATCH_UP_RULE],
     }, RuleIds_12.RATE_MULTIPLIER_BY_AGE_RULE, RuleIds_12.CATCH_UP_FROM_RENAISSANCE_RULE), 
     // civ-clone/web-renderer#973: today's count, so on to start with.

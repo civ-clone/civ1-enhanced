@@ -15,7 +15,7 @@ import Advance from '@civ-clone/core-science/Advance';
 import Client from '@civ-clone/core-client/Client';
 import Cost from '@civ-clone/core-science/Rules/Cost';
 import { COST_RULE as CIV1_COST_RULE } from '@civ-clone/civ1-science/RuleIds';
-import { FIXED_RESEARCH_COSTS } from '../RuleSets';
+import { FIXED_RESEARCH_COSTS, RESEARCH_COST_BY_AGE } from '../RuleSets';
 import { Game } from '@civ-clone/core-game/Game';
 import Player from '@civ-clone/core-player/Player';
 import PlayerResearch from '@civ-clone/core-science/PlayerResearch';
@@ -31,6 +31,9 @@ import { tierOf } from '@civ-clone/base-science-research-tiered-cost/lib/tiers';
 type Setting = {
   // `null` leaves the set as it starts.
   on?: boolean | null;
+  // Whether the rate follows the player's age, as it does to start with. These tests are of the weights and civ1-science's
+  //  own rate, so it is off unless asked for.
+  byAge?: boolean;
   Level?: typeof Prince;
   human?: boolean;
   known?: (typeof Advance)[];
@@ -41,6 +44,7 @@ type Setting = {
 // A game with civ1-science and this package, one player knowing `known`, and the set switched as given.
 const setUp = ({
   on = true,
+  byAge = false,
   Level = Prince,
   human = true,
   known = [],
@@ -56,6 +60,8 @@ const setUp = ({
     player = new Player(game.rules),
     // civ1-science's own, made as the player is added.
     playerResearch = game.playerResearch.getByPlayer(player);
+
+  game.ruleSets.set(RESEARCH_COST_BY_AGE, byAge);
 
   if (on !== null) {
     game.ruleSets.set(FIXED_RESEARCH_COSTS, on);
@@ -84,12 +90,14 @@ const advancesOf = (game: Game): (typeof Advance)[] =>
   game.advances.filter((AdvanceType) => !AdvanceType.repeatable);
 
 describe('fixed research costs (civ-clone/web-renderer#1072)', (): void => {
-  it("should be off to start with, leaving civ1-science's cost by advances known", (): void => {
+  it("should be on to start with, taking the place of civ1-science's cost by advances known", (): void => {
     const { game, cost } = setUp({ on: null });
 
-    expect(game.ruleSets.state(FIXED_RESEARCH_COSTS)).to.equal('off');
-    // Prince, BC, the human's first advance: 1 × max(10, 11 - 1).
-    expect(cost(TheRepublic)).to.eql({ rules: [CIV1_COST_RULE], cost: 10 });
+    expect(game.ruleSets.state(FIXED_RESEARCH_COSTS)).to.equal('on');
+    expect(cost(TheRepublic)).to.eql({
+      rules: [TIERED_COST_RULE],
+      cost: 230,
+    });
   });
 
   it("should give civ1-science's cost back when switched off again", (): void => {
@@ -110,6 +118,7 @@ describe('fixed research costs (civ-clone/web-renderer#1072)', (): void => {
       }),
       player = new Player(game.rules);
 
+    game.ruleSets.set(RESEARCH_COST_BY_AGE, false);
     game.ruleSets.set(FIXED_RESEARCH_COSTS, true);
     // civ1-science's advances, but not yet its entries or rules: only this package's cost rule runs.
     game.advances.register(TheRepublic);

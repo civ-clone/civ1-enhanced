@@ -71,26 +71,28 @@ exports.SETTLERS_WAIT_FOR_SIZE_TWO = 'civ1-enhanced:settlers-wait-for-size-two';
 /**
  * Each advance costs a fixed weight by its tier (`ResearchTiers`) times the rate, however many advances its player
  * knows, so a beeline to The Republic costs what learning steadily does (civ-clone/web-renderer#1072). Takes the place
- * of `civ1-science`'s cost by advances known while it is on. Off to start with.
+ * of `civ1-science`'s cost by advances known while it is on. On to start with (Dom, 2026-12-05).
  */
 exports.FIXED_RESEARCH_COSTS = 'civ1-enhanced:fixed-research-costs';
 /**
  * Each civilization moves through eight ages as it learns, one for each research tier (`ResearchTiers`, `Ages`): it
  * enters an age with the first advance it gains of that tier, and is told so (civ-clone/web-renderer#1076). Rules
- * added to Civ1's, so nothing to supersede. Off to start with.
+ * added to Civ1's, so nothing to supersede. On to start with (Dom, 2026-12-05).
  */
 exports.AGES = 'civ1-enhanced:ages';
 /**
  * The rate of research cost follows the player's age, from half in the first to three times in the eighth, in place of
  * doubling from AD, and its catch-up applies from the player's own Renaissance rather than for everyone from AD
  * (civ-clone/web-renderer#1077). With either research cost. Takes the place of `civ1-science`'s multiplier and
- * catch-up rules while it is on. Off to start with.
+ * catch-up rules while it is on. On to start with (Dom, 2026-12-05).
  */
 exports.RESEARCH_COST_BY_AGE = 'civ1-enhanced:research-cost-by-age';
 /**
  * The advances a civilization started with count towards its research costs, its power ranking and its chance of
  * pollution, as every advance it knows does (civ-clone/web-renderer#973). v474.05 counts only those gained in play
  * (`tech_count`). Takes the place of `civ1-science`'s count while it is on, as the game always has. On to start with.
+ * With `FIXED_RESEARCH_COSTS` on, as it starts, an advance's cost no longer depends on the count, so it then counts
+ * towards the power ranking, pollution and the catch-up from the Renaissance.
  */
 exports.STARTING_ADVANCES_COUNT = 'civ1-enhanced:starting-advances-count';
 /**

@@ -30,6 +30,9 @@ const setUp = (counted: boolean = true) => {
     player = new Player(game.rules),
     playerResearch = game.playerResearch.getByPlayer(player);
 
+  // civ1-science's cost by advances known is what counts them, so the sets that take its place are off.
+  game.ruleSets.set(FIXED_RESEARCH_COSTS, false);
+  game.ruleSets.set(RESEARCH_COST_BY_AGE, false);
   game.ruleSets.set(STARTING_ADVANCES_COUNT, counted);
   game.difficulty.set(Prince);
   game.clients.register(new Client(player));
