@@ -48,10 +48,10 @@ const setUp = ({
 };
 
 describe('research cost by age (civ-clone/web-renderer#1077)', (): void => {
-  it('should be off to start with', (): void => {
+  it('should be on to start with', (): void => {
     const game = loadGame(['civ1-science']);
 
-    expect(game.ruleSets.state(RESEARCH_COST_BY_AGE)).to.equal('off');
+    expect(game.ruleSets.state(RESEARCH_COST_BY_AGE)).to.equal('on');
   });
 
   it('should slide from 0.5 to 3 over the eight ages', (): void => {

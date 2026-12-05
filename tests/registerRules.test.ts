@@ -100,7 +100,7 @@ const replacements: [string, string, string][] = [
 ];
 
 // Each new variant that takes the place of a Civ1 rule, the rule it takes the place of, and its own: all off to start
-//  with, so play is v474.05's (civ-clone/web-renderer#960).
+//  with but the fixed research costs, so play is v474.05's otherwise (civ-clone/web-renderer#960).
 const variants: [string, string, string][] = [
   [SDI_DEFENSE_SPARES_CITIES, CIV1_HALVE_CITIES, HALVE_CITIES_RULE],
   [DEFECTORS_STAY_VETERAN, CIV1_START_AFRESH, KEEP_VETERAN_RULE],
@@ -108,7 +108,7 @@ const variants: [string, string, string][] = [
   [FIXED_RESEARCH_COSTS, CIV1_COST, TIERED_COST_RULE],
 ];
 
-// The ages' rules, added to Civ1's, so replacing nothing: off to start with (civ-clone/web-renderer#1076).
+// The ages' rules, added to Civ1's, so replacing nothing: on to start with (civ-clone/web-renderer#1076).
 const ageRules = [
   AGE_BY_TIER_RULE,
   AGES_JOINED_RULE,
@@ -117,7 +117,7 @@ const ageRules = [
   AGE_REACHED_RULE,
 ];
 
-// The research cost by age's two rules, each in place of one of civ1-science's: off to start with
+// The research cost by age's two rules, each in place of one of civ1-science's: on to start with
 //  (civ-clone/web-renderer#1077).
 const byAge: [string, string][] = [
   [CIV1_RATE_MULTIPLIER, RATE_MULTIPLIER_BY_AGE_RULE],
@@ -267,17 +267,21 @@ describe('registerRules', (): void => {
       expect(enabled(game, rule), rule).true;
     });
     variants.forEach(([set, civ1Rule, rule]): void => {
-      expect(game.ruleSets.state(set), set).to.equal('off');
-      expect(enabled(game, civ1Rule), civ1Rule).true;
-      expect(enabled(game, rule), rule).false;
+      // The fixed research costs start on (Dom, 2026-12-05), as the ages and the research cost by age do.
+      const on = set === FIXED_RESEARCH_COSTS;
+
+      expect(game.ruleSets.state(set), set).to.equal(on ? 'on' : 'off');
+      expect(enabled(game, civ1Rule), civ1Rule).to.equal(!on);
+      expect(enabled(game, rule), rule).to.equal(on);
     });
-    expect(game.ruleSets.state(AGES)).to.equal('off');
+    expect(game.ruleSets.state(AGES)).to.equal('on');
     ageRules.forEach((id: string): void => {
-      expect(enabled(game, id), id).false;
+      expect(enabled(game, id), id).true;
     });
+    expect(game.ruleSets.state(RESEARCH_COST_BY_AGE)).to.equal('on');
     byAge.forEach(([civ1Rule, rule]): void => {
-      expect(enabled(game, civ1Rule), civ1Rule).true;
-      expect(enabled(game, rule), rule).false;
+      expect(enabled(game, civ1Rule), civ1Rule).false;
+      expect(enabled(game, rule), rule).true;
     });
 
     // Nothing differs from the defaults, so a save keeps nothing.
@@ -512,8 +516,8 @@ describe('registerRules', (): void => {
     const choices = game.ruleSets.choices(),
       restored = loadGame(everyPackage);
 
-    // The Hydro Plant's, SDI Defense's, the defectors' and the research costs' sets already start off, so the parent switched off differs
-    //  from the defaults in the others.
+    // The Hydro Plant's, SDI Defense's and the defectors' sets already start off, so the parent switched off differs
+    //  from the defaults in the others, the research sets that start on (fixed costs, ages, cost by age) among them.
     expect(choices).to.eql([
       { id: BARBARIAN_LEADER_RANSOM, value: false },
       { id: OBSOLETE_BUILDS, value: false },
@@ -524,6 +528,9 @@ describe('registerRules', (): void => {
       { id: UNITED_NATIONS_STOPS_COMPUTER_WARS, value: false },
       { id: EVEN_ADVANCE_STEALING, value: false },
       { id: SETTLERS_WAIT_FOR_SIZE_TWO, value: false },
+      { id: FIXED_RESEARCH_COSTS, value: false },
+      { id: AGES, value: false },
+      { id: RESEARCH_COST_BY_AGE, value: false },
       { id: STARTING_ADVANCES_COUNT, value: false },
       { id: RAILROADS_IN_CITIES, value: false },
       { id: COASTAL_WONDERS, value: false },
