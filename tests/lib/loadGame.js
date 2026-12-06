@@ -25,6 +25,9 @@ const registers = {
     },
     'civ1-unit': registerRules_5.default,
     'civ1-wonder': registerRules_6.default,
+    // Required only when asked for, as `civ1-science` is: importing `registerRules` registers its rules into the default
+    //  game, which other tests use.
+    'civ1-world': (game) => require('@civ-clone/civ1-world/registerRules').register(game),
 };
 /** The order the plugin loader registers packages in: by name. */
 exports.pluginOrder = Object.keys(registers).sort();
@@ -35,6 +38,7 @@ exports.civ1Packages = [
     'civ1-city-improvement',
     'civ1-unit',
     'civ1-wonder',
+    'civ1-world',
 ];
 /**
  * Those and `civ1-science`, whose cost rule `FIXED_RESEARCH_COSTS` takes the place of: for the tests of every set

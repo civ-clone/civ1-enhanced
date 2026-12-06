@@ -7,7 +7,8 @@ export type Civ1Package =
   | 'civ1-city-improvement'
   | 'civ1-science'
   | 'civ1-unit'
-  | 'civ1-wonder';
+  | 'civ1-wonder'
+  | 'civ1-world';
 export type Package = Civ1Package | 'civ1-enhanced';
 /** The order the plugin loader registers packages in: by name. */
 export declare const pluginOrder: Package[];

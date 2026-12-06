@@ -17,7 +17,8 @@ export type Civ1Package =
   | 'civ1-city-improvement'
   | 'civ1-science'
   | 'civ1-unit'
-  | 'civ1-wonder';
+  | 'civ1-wonder'
+  | 'civ1-world';
 
 export type Package = Civ1Package | 'civ1-enhanced';
 
@@ -34,6 +35,10 @@ const registers: { [name in Package]: (game: Game) => void } = {
   },
   'civ1-unit': registerUnit,
   'civ1-wonder': registerWonder,
+  // Required only when asked for, as `civ1-science` is: importing `registerRules` registers its rules into the default
+  //  game, which other tests use.
+  'civ1-world': (game: Game): void =>
+    require('@civ-clone/civ1-world/registerRules').register(game),
 };
 
 /** The order the plugin loader registers packages in: by name. */
@@ -48,6 +53,7 @@ export const civ1Packages: Civ1Package[] = [
   'civ1-city-improvement',
   'civ1-unit',
   'civ1-wonder',
+  'civ1-world',
 ];
 
 /**
