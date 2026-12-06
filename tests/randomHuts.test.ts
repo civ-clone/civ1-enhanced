@@ -11,14 +11,19 @@ import Terrain from '@civ-clone/core-terrain/Terrain';
 import Tile from '@civ-clone/core-world/Tile';
 import World from '@civ-clone/core-world/World';
 import { expect } from 'chai';
-import loadGame from './lib/loadGame';
+import loadGame, { scriptedRng } from './lib/loadGame';
 import { patternedHut } from '@civ-clone/civ1-goody-hut/lib/patterned';
 import PlayerResearch from '@civ-clone/core-science/PlayerResearch';
 
 // civ-clone/web-renderer#1630 and #655: with each set on, huts are placed and give as the game always has; with it
 //  off, civ1-goody-hut places them by position and gives one of v474.05's four slots.
-const play = async (random: boolean): Promise<[Game, World, number]> => {
-  const game = loadGame(['civ1-world', 'civ1-goody-hut']);
+const play = async (
+  random: boolean,
+  roll: number = 0.5
+): Promise<[Game, World, number]> => {
+  const game = loadGame(['civ1-world', 'civ1-goody-hut'], undefined, {
+    rng: scriptedRng([], roll),
+  });
 
   game.ruleSets.set(RANDOM_HUTS, random);
 
@@ -55,11 +60,29 @@ describe('huts at random (civ-clone/web-renderer#1630)', (): void => {
     );
   });
 
-  it('rolls for a hut on land, when on', async (): Promise<void> => {
-    const [, , draws] = await play(true);
+  it('rolls once for each land square with no hut within 3, and puts a hut on 1 in 20, when on', async (): Promise<void> => {
+    // Every roll fails: one for each of the 256 squares, and no huts.
+    const [none, , missed] = await play(true, 0.05);
 
-    // civ1-goody-hut's pattern rolls nothing, so a roll is the random rules at work.
-    expect(draws).to.be.above(0);
+    expect(huts(none)).to.deep.equal([]);
+    expect(missed).to.equal(256);
+
+    // Every roll succeeds: a hut on each square rolled for, and none within 3 of another.
+    const [game, , draws] = await play(true, 0.04);
+
+    expect(huts(game).length).to.be.above(1);
+    expect(draws).to.equal(huts(game).length);
+
+    game.goodyHuts.entries().forEach((hut: GoodyHut): void => {
+      expect(
+        hut
+          .tile()
+          .getSurroundingArea(3)
+          .filter(
+            (tile: Tile): boolean => game.goodyHuts.getByTile(tile) !== null
+          )
+      ).to.deep.equal([hut.tile()]);
+    });
   });
 
   it('puts a hut on each square the pattern picks, rolling nothing, when off', async (): Promise<void> => {

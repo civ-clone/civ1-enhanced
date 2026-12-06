@@ -348,7 +348,13 @@ export const register = (game: Game): void => {
     ...randomHuts(game.goodyHuts, game.rules),
     ...hutDistribution(game.goodyHuts, game.rng),
     // civ-clone/web-renderer#655
-    ...anyHutOutcomes(game.playerResearch, game.cities, game.rules)
+    ...anyHutOutcomes(
+      game.playerResearch,
+      game.cities,
+      game.rules,
+      game.playerTreasuries,
+      game.rng
+    )
   );
 
   // The entries for the Hydro Plant's site rule and the coastal Wonders' rules, which are written by hand: each in force
