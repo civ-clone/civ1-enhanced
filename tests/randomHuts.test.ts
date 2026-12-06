@@ -1,0 +1,130 @@
+import { ANY_HUT_OUTCOME, RANDOM_HUTS } from '../RuleSets';
+import ActionRule from '@civ-clone/core-goody-hut/Rules/Action';
+import { Desert } from '@civ-clone/civ1-world/Terrains';
+import { Game } from '@civ-clone/core-game/Game';
+import Generator from '@civ-clone/core-world-generator/Generator';
+import GoodyHut from '@civ-clone/core-goody-hut/GoodyHut';
+import GoodyHutAction from '@civ-clone/core-goody-hut/Action';
+import Player from '@civ-clone/core-player/Player';
+import PlayerUnit from '@civ-clone/core-unit/Unit';
+import Terrain from '@civ-clone/core-terrain/Terrain';
+import Tile from '@civ-clone/core-world/Tile';
+import World from '@civ-clone/core-world/World';
+import { expect } from 'chai';
+import loadGame from './lib/loadGame';
+import { patternedHut } from '@civ-clone/civ1-goody-hut/lib/patterned';
+import PlayerResearch from '@civ-clone/core-science/PlayerResearch';
+
+// civ-clone/web-renderer#1630 and #655: with each set on, huts are placed and give as the game always has; with it
+//  off, civ1-goody-hut places them by position and gives one of v474.05's four slots.
+const play = async (random: boolean): Promise<[Game, World, number]> => {
+  const game = loadGame(['civ1-world', 'civ1-goody-hut']);
+
+  game.ruleSets.set(RANDOM_HUTS, random);
+
+  class Fill extends Generator {
+    generate(): Promise<Terrain[]> {
+      return Promise.resolve(
+        Array.from({ length: 16 * 16 }, (): Terrain => new Desert())
+      );
+    }
+  }
+
+  const world = new World(new Fill(16, 16), game.rules);
+
+  // The seed, drawn ahead, so only what the huts draw is counted.
+  world.seed((): number => 0);
+
+  const calls = game.rng.calls();
+
+  await world.build();
+
+  return [game, world, game.rng.calls() - calls];
+};
+
+const huts = (game: Game): string[] =>
+  game.goodyHuts
+    .entries()
+    .map((hut: GoodyHut): string => `${hut.tile().x()},${hut.tile().y()}`)
+    .sort();
+
+describe('huts at random (civ-clone/web-renderer#1630)', (): void => {
+  it('is on to start with', (): void => {
+    expect(loadGame(['civ1-goody-hut']).ruleSets.state(RANDOM_HUTS)).to.equal(
+      'on'
+    );
+  });
+
+  it('rolls for a hut on land, when on', async (): Promise<void> => {
+    const [game, , draws] = await play(true);
+
+    expect(draws).to.be.above(0);
+    expect(huts(game).length).to.be.within(0, 256);
+  });
+
+  it('puts a hut on each square the pattern picks, rolling nothing, when off', async (): Promise<void> => {
+    const [game, world, draws] = await play(false);
+
+    expect(draws).to.equal(0);
+    expect(huts(game)).to.deep.equal(
+      world
+        .entries()
+        .filter((tile: Tile): boolean =>
+          patternedHut(tile.x(), tile.y(), world.height(), 0)
+        )
+        .map((tile: Tile): string => `${tile.x()},${tile.y()}`)
+        .sort()
+    );
+    expect(huts(game).length).to.be.above(0);
+  });
+});
+
+describe('any hut outcome (civ-clone/web-renderer#655)', (): void => {
+  const offered = (any: boolean): string[] => {
+    const game = loadGame(['civ1-world', 'civ1-goody-hut']),
+      tile = {
+        terrain: () => new Desert(),
+        getSurroundingArea: () => Object.assign([], { score: (): number => 0 }),
+        map: () => ({
+          topology: () => ({
+            logicalDelta: (): number[] => [0, 0],
+          }),
+        }),
+        x: () => 0,
+        y: () => 0,
+      } as unknown as Tile,
+      player = new Player(game.rules),
+      unit = { player: () => player } as unknown as PlayerUnit;
+
+    // Nothing to learn: no advances are registered.
+    game.playerResearch.register(
+      new PlayerResearch(player, game.advances, game.rules)
+    );
+
+    game.ruleSets.set(ANY_HUT_OUTCOME, any);
+
+    return (
+      game.rules.process(
+        ActionRule,
+        new GoodyHut(tile, game.rules),
+        unit
+      ) as GoodyHutAction[]
+    ).map((action): string => action.constructor.name);
+  };
+
+  it('is on to start with', (): void => {
+    expect(
+      loadGame(['civ1-goody-hut']).ruleSets.state(ANY_HUT_OUTCOME)
+    ).to.equal('on');
+  });
+
+  it('offers only the outcomes whose conditions hold, when on', (): void => {
+    // No advance to learn and no city site on Desert: gold, or mercenaries before the player has a city.
+    expect(offered(true)).to.deep.equal(['Gold', 'Unit']);
+  });
+
+  it("offers v474.05's four slots, each falling back, when off", (): void => {
+    // A poor site's tribe and the scrolls with nothing to learn are gold.
+    expect(offered(false)).to.deep.equal(['Gold', 'Gold', 'Gold', 'Unit']);
+  });
+});

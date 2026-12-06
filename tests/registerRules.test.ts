@@ -21,6 +21,8 @@ import {
   RAILROADS_FOR_EVERYONE,
   COASTAL_WONDERS,
   RANDOM_SPECIAL_RESOURCES,
+  RANDOM_HUTS,
+  ANY_HUT_OUTCOME,
 } from '../RuleSets';
 // The Civ1 rules this package's sets change, and the rules they change them with (civ-clone/web-renderer#954).
 import { Game } from '@civ-clone/core-game/Game';
@@ -84,6 +86,13 @@ import {
 import { FEATURE_RULES } from '@civ-clone/civ1-world/Rules/Terrain/feature';
 import { PATTERNED_FEATURES as CIV1_PATTERNED_FEATURES } from '@civ-clone/civ1-world/Rules/World/built';
 import {
+  ANY_OUTCOME_RULES,
+  DISTRIBUTION_RULES,
+  PATTERNED_HUTS_RULE as CIV1_PATTERNED_HUTS,
+  RANDOM_HUTS_RULE,
+  SLOT_RULES as CIV1_SLOTS,
+} from '@civ-clone/civ1-goody-hut/RuleIds';
+import {
   ADVANCE_COUNT_RULE as CIV1_ADVANCE_COUNT,
   CATCH_UP_RULE as CIV1_CATCH_UP,
   COST_RULE as CIV1_COST,
@@ -119,7 +128,19 @@ const replacements: [string, string, string][] = [
     'civ1-world:terrain/feature/shield-on-grassland',
   ],
   [RANDOM_SPECIAL_RESOURCES, CIV1_PATTERNED_TERRAIN_CHANGED, TO_GRASSLAND],
+  // civ-clone/web-renderer#1630: civ1-goody-hut's random placement, which it no longer registers, in place of its
+  //  patterned huts.
+  [RANDOM_HUTS, CIV1_PATTERNED_HUTS, RANDOM_HUTS_RULE],
+  // civ-clone/web-renderer#655: civ1-goody-hut's outcomes, picked evenly, which it no longer registers, in place of its
+  //  four slots.
+  [ANY_HUT_OUTCOME, CIV1_SLOTS.TRIBE, ANY_OUTCOME_RULES.ADVANCE],
+  [ANY_HUT_OUTCOME, CIV1_SLOTS.SCROLLS, ANY_OUTCOME_RULES.CITY],
+  [ANY_HUT_OUTCOME, CIV1_SLOTS.GOLD, ANY_OUTCOME_RULES.GOLD],
+  [ANY_HUT_OUTCOME, CIV1_SLOTS.BARBARIANS, ANY_OUTCOME_RULES.BARBARIANS],
 ];
+
+// The random huts' members: the rule that places them, and where it may.
+const randomHuts = [RANDOM_HUTS_RULE, ...Object.values(DISTRIBUTION_RULES)];
 
 // The random special resources' members, civ1-world's random rolls and the rules that carry a square's special onto
 //  its new terrain: more than the one own rule `replacements` gives each of the two patterned rules it supersedes.
@@ -178,7 +199,7 @@ describe('registerRules', (): void => {
     expect((): void => register(game)).not.to.throw();
   });
 
-  it('should hold its twenty-one sets under one parent, with the ids exported', (): void => {
+  it('should hold its twenty-three sets under one parent, with the ids exported', (): void => {
     const game = loadGame(everyPackage);
 
     expect(ENHANCED).to.equal('civ1-enhanced');
@@ -225,6 +246,8 @@ describe('registerRules', (): void => {
     expect(RANDOM_SPECIAL_RESOURCES).to.equal(
       'civ1-enhanced:random-special-resources'
     );
+    expect(RANDOM_HUTS).to.equal('civ1-enhanced:random-huts');
+    expect(ANY_HUT_OUTCOME).to.equal('civ1-enhanced:any-hut-outcome');
     expect(game.ruleSets.get(ENHANCED)!.memberIds()).to.eql([
       HYDRO_PLANT_SITE,
       BARBARIAN_LEADER_RANSOM,
@@ -247,6 +270,8 @@ describe('registerRules', (): void => {
       RAILROADS_FOR_EVERYONE,
       COASTAL_WONDERS,
       RANDOM_SPECIAL_RESOURCES,
+      RANDOM_HUTS,
+      ANY_HUT_OUTCOME,
     ]);
     expect(game.ruleSets.get(RESEARCH_COST_BY_AGE)!.supersedes()).to.eql(
       byAge.map(([civ1Rule]) => civ1Rule)
@@ -287,6 +312,8 @@ describe('registerRules', (): void => {
       expect(game.ruleSets.get(set)!.memberIds(), set).to.eql(
         set === RANDOM_SPECIAL_RESOURCES
           ? randomSpecials
+          : set === RANDOM_HUTS
+          ? randomHuts
           : own.map(([, , rule]) => rule)
       );
     });
@@ -405,6 +432,8 @@ describe('registerRules', (): void => {
       CIV1_RAILROAD_BY_HAND,
       CIV1_PATTERNED_FEATURES,
       CIV1_PATTERNED_TERRAIN_CHANGED,
+      CIV1_PATTERNED_HUTS,
+      ...Object.values(CIV1_SLOTS),
     ]);
     superseded.forEach((id: string): void => {
       expect(game.rules.getById(id), id).not.to.be.null;
@@ -490,6 +519,16 @@ describe('registerRules', (): void => {
         ids: [RANDOM_SPECIAL_RESOURCES, CIV1_PATTERNED_TERRAIN_CHANGED],
         blocking: false,
       },
+      {
+        kind: 'unknown-superseded',
+        ids: [RANDOM_HUTS, CIV1_PATTERNED_HUTS],
+        blocking: false,
+      },
+      ...Object.values(CIV1_SLOTS).map((slot: string) => ({
+        kind: 'unknown-superseded',
+        ids: [ANY_HUT_OUTCOME, slot],
+        blocking: false,
+      })),
     ]);
     expect((): void => game.ruleSets.check()).not.to.throw();
   });
@@ -590,6 +629,8 @@ describe('registerRules', (): void => {
       { id: RAILROADS_FOR_EVERYONE, value: false },
       { id: COASTAL_WONDERS, value: false },
       { id: RANDOM_SPECIAL_RESOURCES, value: false },
+      { id: RANDOM_HUTS, value: false },
+      { id: ANY_HUT_OUTCOME, value: false },
     ]);
     expect(restored.ruleSets.restore(choices)).to.eql([]);
     expect(restored.ruleSets.state(ENHANCED)).to.equal('off');
@@ -632,6 +673,7 @@ describe('registerRules', (): void => {
         'civ1-city',
         'civ1-city-improvement',
         'civ1-enhanced',
+        'civ1-goody-hut',
         'civ1-science',
         'civ1-unit',
         'civ1-wonder',

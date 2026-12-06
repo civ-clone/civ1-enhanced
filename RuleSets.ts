@@ -156,3 +156,19 @@ export const COASTAL_WONDERS = 'civ1-enhanced:coastal-wonders';
  */
 export const RANDOM_SPECIAL_RESOURCES =
   'civ1-enhanced:random-special-resources';
+
+/**
+ * Huts are placed at random, on 1 in 20 land squares and no nearer than 3 to another, as the game always has
+ * (civ-clone/web-renderer#1630). v474.05 places them from the world's seed instead, as it does special resources
+ * (civ1-goody-hut's `lib/patterned`). Registers civ1-goody-hut's random placement, in place of its patterned one. On to
+ * start with (Dom, 2026-12-06).
+ */
+export const RANDOM_HUTS = 'civ1-enhanced:random-huts';
+
+/**
+ * A hut gives one of the outcomes whose conditions hold, each as likely, as the game always has
+ * (civ-clone/web-renderer#655). v474.05 rolls one of four slots, each as likely, and gives that slot's own fallback
+ * when its outcome can't be had, so gold comes more often and an advance never after 1000 AD (civ1-goody-hut's four
+ * slot rules). Registers civ1-goody-hut's outcomes, in place of its slots. On to start with (Dom, 2026-12-06).
+ */
+export const ANY_HUT_OUTCOME = 'civ1-enhanced:any-hut-outcome';

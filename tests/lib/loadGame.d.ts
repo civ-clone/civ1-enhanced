@@ -5,6 +5,7 @@ export type Civ1Package =
   | 'civ1-barbarians'
   | 'civ1-city'
   | 'civ1-city-improvement'
+  | 'civ1-goody-hut'
   | 'civ1-science'
   | 'civ1-unit'
   | 'civ1-wonder'
