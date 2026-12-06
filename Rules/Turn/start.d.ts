@@ -7,4 +7,9 @@ import Start from '@civ-clone/core-turn-based-game/Rules/Start';
  * place of while `BARBARIAN_UPRISINGS` is on: civ-clone/web-renderer#954).
  */
 export declare const getRules: (game: LandUprisingGame) => Start[];
+/**
+ * In place of civ1-city-disaster's draw while `NO_CITY_DISASTERS` is on (civ-clone/web-renderer#150): no disaster, and
+ *  no random number drawn for one.
+ */
+export declare const getNoDisasterRules: () => Start[];
 export default getRules;

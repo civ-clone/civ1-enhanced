@@ -3,7 +3,7 @@ import landUprising, {
 } from '@civ-clone/civ1-barbarians/lib/landUprising';
 import Criterion from '@civ-clone/core-rule/Criterion';
 import Effect from '@civ-clone/core-rule/Effect';
-import { LAND_UPRISING_RULE } from '../../RuleIds';
+import { LAND_UPRISING_RULE, NO_DISASTER_RULE } from '../../RuleIds';
 import Start from '@civ-clone/core-turn-based-game/Rules/Start';
 import Turn from '@civ-clone/core-turn-based-game/Turn';
 import spawning from '@civ-clone/civ1-barbarians/lib/spawning';
@@ -20,6 +20,14 @@ export const getRules = (game: LandUprisingGame): Start[] => [
     new Criterion((turn: Turn): boolean => spawning(game.rules, turn)),
     new Effect((): void => landUprising(game, (): boolean => true))
   ),
+];
+
+/**
+ * In place of civ1-city-disaster's draw while `NO_CITY_DISASTERS` is on (civ-clone/web-renderer#150): no disaster, and
+ *  no random number drawn for one.
+ */
+export const getNoDisasterRules = (): Start[] => [
+  new Start(NO_DISASTER_RULE, new Effect((): void => {})),
 ];
 
 export default getRules;

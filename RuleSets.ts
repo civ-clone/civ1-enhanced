@@ -174,8 +174,9 @@ export const RANDOM_HUTS = 'civ1-enhanced:random-huts';
 export const ANY_HUT_OUTCOME = 'civ1-enhanced:any-hut-outcome';
 
 /**
- * Cities suffer v474.05's disasters: earthquakes, plague, floods, volcanoes, famine, fire, pirates and riots, each
- * prevented by its own improvement (civ1-city-disaster, civ-clone/web-renderer#150). The game had none before, so off
- * to start with, which keeps a Civ1 Enhanced game as it was; a game with Civ1's own rules always has them.
+ * Cities are spared v474.05's disasters (civ1-city-disaster, civ-clone/web-renderer#150): earthquakes, plague, floods,
+ * volcanoes, famine, fire, pirates and riots, each prevented by its own improvement. The game had none before, so on
+ * to start with, which keeps a Civ1 Enhanced game as it was. Unticked, or with the Enhanced rules unticked as a whole,
+ * the original's disasters strike, as they do in a game with Civ1's own rules.
  */
-export const CITY_DISASTERS = 'civ1-enhanced:city-disasters';
+export const NO_CITY_DISASTERS = 'civ1-enhanced:no-city-disasters';
