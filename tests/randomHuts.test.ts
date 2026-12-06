@@ -68,10 +68,15 @@ describe('huts at random (civ-clone/web-renderer#1630)', (): void => {
     expect(missed).to.equal(256);
 
     // Every roll succeeds: a hut on each square rolled for, and none within 3 of another.
-    const [game, , draws] = await play(true, 0.04);
+    const [game, , draws] = await play(true, 0.0499);
 
     expect(huts(game).length).to.be.above(1);
     expect(draws).to.equal(huts(game).length);
+
+    // Each with the game's rules, which decide what it gives.
+    game.goodyHuts.entries().forEach((hut: GoodyHut): void => {
+      expect((hut as any)._ruleRegistry).to.equal(game.rules);
+    });
 
     game.goodyHuts.entries().forEach((hut: GoodyHut): void => {
       expect(
@@ -126,13 +131,25 @@ describe('any hut outcome (civ-clone/web-renderer#655)', (): void => {
 
     game.ruleSets.set(ANY_HUT_OUTCOME, any);
 
-    return (
-      game.rules.process(
-        ActionRule,
-        new GoodyHut(tile, game.rules),
-        unit
-      ) as GoodyHutAction[]
-    ).map((action): string => action.constructor.name);
+    const actions = game.rules.process(
+      ActionRule,
+      new GoodyHut(tile, game.rules),
+      unit
+    ) as GoodyHutAction[];
+
+    // Each outcome is given the game's treasuries and random source, not the defaults.
+    actions.forEach((action: any): void => {
+      if (action.constructor.name === 'Gold') {
+        expect(action._playerTreasuryRegistry).to.equal(game.playerTreasuries);
+      }
+
+      if (action.constructor.name === 'Unit') {
+        expect(action._randomNumberGenerator).to.equal(game.rng);
+        expect(action._ruleRegistry).to.equal(game.rules);
+      }
+    });
+
+    return actions.map((action): string => action.constructor.name);
   };
 
   it('is on to start with', (): void => {
