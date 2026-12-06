@@ -113,7 +113,9 @@ describe('any hut outcome (civ-clone/web-renderer#655)', (): void => {
       tile = {
         terrain: () => new Desert(),
         getSurroundingArea: () => Object.assign([], { score: (): number => 0 }),
+        // civ1-world's `siteValue` reads the map's height (civ-clone/web-renderer#289).
         map: () => ({
+          height: (): number => 50,
           topology: () => ({
             logicalDelta: (): number[] => [0, 0],
           }),
