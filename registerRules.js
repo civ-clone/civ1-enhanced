@@ -65,6 +65,12 @@ const terrain_changed_1 = require("@civ-clone/civ1-world/Rules/Tile/terrain-chan
 const feature_1 = require("@civ-clone/civ1-world/Rules/Terrain/feature");
 const built_1 = require("@civ-clone/civ1-world/Rules/World/built");
 const RuleSets_10 = require("./RuleSets");
+// civ-clone/web-renderer#1630, #655
+const RuleIds_19 = require("@civ-clone/civ1-goody-hut/RuleIds");
+const RuleSets_11 = require("./RuleSets");
+const action_1 = require("@civ-clone/civ1-goody-hut/Rules/GoodyHut/action");
+const distribution_1 = require("@civ-clone/civ1-goody-hut/Rules/GoodyHut/distribution");
+const built_2 = require("@civ-clone/civ1-goody-hut/Rules/World/built");
 const register = (game) => {
     // The ids superseded are imported from their packages, so renaming one breaks this build rather than leaving both
     //  rules running. The sets before their rules, so each rule is switched as it arrives: the Hydro Plant's starts off.
@@ -110,7 +116,13 @@ const register = (game) => {
     new RuleSet_1.default(RuleSets_9.COASTAL_WONDERS, ...Object.values(RuleIds_18.COASTAL_WONDER_RULES)), 
     // civ-clone/web-renderer#1307: today's special resources, rolled at random, so on to start with (Dom,
     //  2026-12-06). civ1-world's own rules, which it no longer registers, in place of its patterned ones.
-    new RuleSet_1.default(RuleSets_10.RANDOM_SPECIAL_RESOURCES, { supersedes: [built_1.PATTERNED_FEATURES, terrain_changed_1.PATTERNED_TERRAIN_CHANGED] }, ...Object.keys(feature_1.FEATURE_RULES), terrain_changed_1.FOREST_TO_PLAINS, terrain_changed_1.TO_FOREST, terrain_changed_1.TO_GRASSLAND)));
+    new RuleSet_1.default(RuleSets_10.RANDOM_SPECIAL_RESOURCES, { supersedes: [built_1.PATTERNED_FEATURES, terrain_changed_1.PATTERNED_TERRAIN_CHANGED] }, ...Object.keys(feature_1.FEATURE_RULES), terrain_changed_1.FOREST_TO_PLAINS, terrain_changed_1.TO_FOREST, terrain_changed_1.TO_GRASSLAND), 
+    // civ-clone/web-renderer#1630: today's huts, placed at random, so on to start with (Dom, 2026-12-06).
+    //  civ1-goody-hut's own rules, which it no longer registers, in place of its patterned one.
+    new RuleSet_1.default(RuleSets_11.RANDOM_HUTS, { supersedes: [RuleIds_19.PATTERNED_HUTS_RULE] }, RuleIds_19.RANDOM_HUTS_RULE, ...Object.values(RuleIds_19.DISTRIBUTION_RULES)), 
+    // civ-clone/web-renderer#655: today's odds, any outcome a hut can give, each as likely, so on to start with (Dom,
+    //  2026-12-06). civ1-goody-hut's own rules, which it no longer registers, in place of its four slots.
+    new RuleSet_1.default(RuleSets_11.ANY_HUT_OUTCOME, { supersedes: Object.values(RuleIds_19.SLOT_RULES) }, ...Object.values(RuleIds_19.ANY_OUTCOME_RULES))));
     game.rules.register(...(0, build_1.default)(game), ...(0, captured_1.default)(game), ...(0, processYield_1.default)(game), ...(0, researchComplete_1.default)(game), ...(0, start_1.default)(game), ...(0, destroyed_1.default)(game), 
     // civ-clone/web-renderer#960
     ...(0, pacified_1.default)(game), ...(0, technologyStolen_1.default)(game), ...(0, detonated_1.default)(game), ...(0, transferred_1.default)(game), 
@@ -133,7 +145,11 @@ const register = (game) => {
     // civ-clone/web-renderer#1134
     ...(0, railroadsForEveryone_1.default)(), 
     // civ-clone/web-renderer#1307: on the game’s own feature registry, drawing from the random source they always have.
-    ...(0, feature_1.default)(game.terrainFeatures), ...(0, terrain_changed_1.getRandomFeatureRules)(game.terrainFeatures));
+    ...(0, feature_1.default)(game.terrainFeatures), ...(0, terrain_changed_1.getRandomFeatureRules)(game.terrainFeatures), 
+    // civ-clone/web-renderer#1630: on the game's own registries and random source, as civ1-goody-hut registered them.
+    ...(0, built_2.getRandomRules)(game.goodyHuts, game.rules), ...(0, distribution_1.default)(game.goodyHuts, game.rng), 
+    // civ-clone/web-renderer#655
+    ...(0, action_1.getAnyOutcomeRules)(game.playerResearch, game.cities, game.rules, game.playerTreasuries, game.rng));
     // The entries for the Hydro Plant's site rule and the coastal Wonders' rules, which are written by hand: each in force
     //  while its rule is on, as the civilopedia and the reasons a city can't build something follow the rule with the
     //  entry's id.

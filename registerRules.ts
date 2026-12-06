@@ -134,6 +134,18 @@ import randomFeatures, {
 } from '@civ-clone/civ1-world/Rules/Terrain/feature';
 import { PATTERNED_FEATURES } from '@civ-clone/civ1-world/Rules/World/built';
 import { RANDOM_SPECIAL_RESOURCES } from './RuleSets';
+// civ-clone/web-renderer#1630, #655
+import {
+  ANY_OUTCOME_RULES,
+  DISTRIBUTION_RULES,
+  PATTERNED_HUTS_RULE,
+  RANDOM_HUTS_RULE,
+  SLOT_RULES,
+} from '@civ-clone/civ1-goody-hut/RuleIds';
+import { ANY_HUT_OUTCOME, RANDOM_HUTS } from './RuleSets';
+import { getAnyOutcomeRules as anyHutOutcomes } from '@civ-clone/civ1-goody-hut/Rules/GoodyHut/action';
+import hutDistribution from '@civ-clone/civ1-goody-hut/Rules/GoodyHut/distribution';
+import { getRandomRules as randomHuts } from '@civ-clone/civ1-goody-hut/Rules/World/built';
 
 export const register = (game: Game): void => {
   // The ids superseded are imported from their packages, so renaming one breaks this build rather than leaving both
@@ -279,6 +291,21 @@ export const register = (game: Game): void => {
         FOREST_TO_PLAINS,
         TO_FOREST,
         TO_GRASSLAND
+      ),
+      // civ-clone/web-renderer#1630: today's huts, placed at random, so on to start with (Dom, 2026-12-06).
+      //  civ1-goody-hut's own rules, which it no longer registers, in place of its patterned one.
+      new RuleSet(
+        RANDOM_HUTS,
+        { supersedes: [PATTERNED_HUTS_RULE] },
+        RANDOM_HUTS_RULE,
+        ...Object.values(DISTRIBUTION_RULES)
+      ),
+      // civ-clone/web-renderer#655: today's odds, any outcome a hut can give, each as likely, so on to start with (Dom,
+      //  2026-12-06). civ1-goody-hut's own rules, which it no longer registers, in place of its four slots.
+      new RuleSet(
+        ANY_HUT_OUTCOME,
+        { supersedes: Object.values(SLOT_RULES) },
+        ...Object.values(ANY_OUTCOME_RULES)
       )
     )
   );
@@ -316,7 +343,18 @@ export const register = (game: Game): void => {
     ...railroadsForEveryone(),
     // civ-clone/web-renderer#1307: on the game’s own feature registry, drawing from the random source they always have.
     ...randomFeatures(game.terrainFeatures),
-    ...getRandomFeatureRules(game.terrainFeatures)
+    ...getRandomFeatureRules(game.terrainFeatures),
+    // civ-clone/web-renderer#1630: on the game's own registries and random source, as civ1-goody-hut registered them.
+    ...randomHuts(game.goodyHuts, game.rules),
+    ...hutDistribution(game.goodyHuts, game.rng),
+    // civ-clone/web-renderer#655
+    ...anyHutOutcomes(
+      game.playerResearch,
+      game.cities,
+      game.rules,
+      game.playerTreasuries,
+      game.rng
+    )
   );
 
   // The entries for the Hydro Plant's site rule and the coastal Wonders' rules, which are written by hand: each in force

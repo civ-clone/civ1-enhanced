@@ -12,11 +12,15 @@ const Advances = require("@civ-clone/civ1-science/Advances");
 const registerRules_4 = require("../../registerRules");
 const registerRules_5 = require("@civ-clone/civ1-unit/registerRules");
 const registerRules_6 = require("@civ-clone/civ1-wonder/registerRules");
+const RuleIds_1 = require("@civ-clone/civ1-goody-hut/RuleIds");
 const registers = {
     'civ1-barbarians': registerRules_1.default,
     'civ1-city': registerRules_2.default,
     'civ1-city-improvement': registerRules_3.default,
     'civ1-enhanced': registerRules_4.default,
+    // Required only when asked for, as `civ1-world` is: importing `registerRules` registers its rules into the default
+    //  game, which other tests use.
+    'civ1-goody-hut': (game) => require('@civ-clone/civ1-goody-hut/registerRules').register(game),
     // Its advances too, which the package registers into the default game's registry when imported. Required only
     //  when asked for: importing `registerRules` registers its rules into the default game, which other tests use.
     'civ1-science': (game) => {
@@ -44,7 +48,12 @@ exports.civ1Packages = [
  * Those and `civ1-science`, whose cost rule `FIXED_RESEARCH_COSTS` takes the place of: for the tests of every set
  * together. Not loaded by the others, as its rule giving each player added research would clash with theirs.
  */
-exports.everyPackage = [...exports.civ1Packages, 'civ1-science'];
+exports.everyPackage = [
+    ...exports.civ1Packages,
+    // civ-clone/web-renderer#1630, #655: only here, as a world it builds draws for its huts.
+    'civ1-goody-hut',
+    'civ1-science',
+];
 /**
  * A game with the Civ1 packages named (all of them unless told otherwise) and this one registered against it, in the
  * order given: the plugin loader's, by name, unless told otherwise. `slots` are the game's own, such as its `rng`.
@@ -54,6 +63,15 @@ const loadGame = (packages = exports.civ1Packages, order = exports.pluginOrder, 
     order
         .filter((name) => name === 'civ1-enhanced' || packages.includes(name))
         .forEach((name) => registers[name](game));
+    // Without civ1-goody-hut there are no huts, which no game is without: civ1-goody-hut's random placement, which this
+    //  package registers, is switched off for good, so a world built here draws nothing for huts
+    //  (civ-clone/web-renderer#1630). Switched off, not taken out: the set it belongs to would otherwise hold nothing.
+    if (!packages.includes('civ1-goody-hut')) {
+        [RuleIds_1.RANDOM_HUTS_RULE, ...Object.values(RuleIds_1.DISTRIBUTION_RULES)].forEach((id) => {
+            var _a;
+            (_a = game.rules.getById(id)) === null || _a === void 0 ? void 0 : _a.disable();
+        });
+    }
     return game;
 };
 exports.loadGame = loadGame;
