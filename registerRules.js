@@ -60,6 +60,11 @@ const RuleIds_18 = require("./RuleIds");
 const RuleSets_9 = require("./RuleSets");
 const railroadsForEveryone_1 = require("./Rules/Unit/railroadsForEveryone");
 const railroadsInCities_1 = require("./Rules/Unit/railroadsInCities");
+// civ-clone/web-renderer#1307
+const terrain_changed_1 = require("@civ-clone/civ1-world/Rules/Tile/terrain-changed");
+const feature_1 = require("@civ-clone/civ1-world/Rules/Terrain/feature");
+const built_1 = require("@civ-clone/civ1-world/Rules/World/built");
+const RuleSets_10 = require("./RuleSets");
 const register = (game) => {
     // The ids superseded are imported from their packages, so renaming one breaks this build rather than leaving both
     //  rules running. The sets before their rules, so each rule is switched as it arrives: the Hydro Plant's starts off.
@@ -102,7 +107,10 @@ const register = (game) => {
     new RuleSet_1.default(RuleSets_9.RAILROADS_FOR_EVERYONE, { supersedes: [RuleIds_17.RAILROAD_BY_HAND_RULE] }, RuleIds_18.RAILROAD_FOR_EVERYONE_RULE), 
     // civ-clone/web-renderer#847: rules added to Civ1's, so nothing to supersede. Not a Civ1 rule, but on to start
     //  with (Dom, 2026-12-05).
-    new RuleSet_1.default(RuleSets_9.COASTAL_WONDERS, ...Object.values(RuleIds_18.COASTAL_WONDER_RULES))));
+    new RuleSet_1.default(RuleSets_9.COASTAL_WONDERS, ...Object.values(RuleIds_18.COASTAL_WONDER_RULES)), 
+    // civ-clone/web-renderer#1307: today's special resources, rolled at random, so on to start with (Dom,
+    //  2026-12-06). civ1-world's own rules, which it no longer registers, in place of its patterned ones.
+    new RuleSet_1.default(RuleSets_10.RANDOM_SPECIAL_RESOURCES, { supersedes: [built_1.PATTERNED_FEATURES, terrain_changed_1.PATTERNED_TERRAIN_CHANGED] }, ...Object.keys(feature_1.FEATURE_RULES), terrain_changed_1.FOREST_TO_PLAINS, terrain_changed_1.TO_FOREST, terrain_changed_1.TO_GRASSLAND)));
     game.rules.register(...(0, build_1.default)(game), ...(0, captured_1.default)(game), ...(0, processYield_1.default)(game), ...(0, researchComplete_1.default)(game), ...(0, start_1.default)(game), ...(0, destroyed_1.default)(game), 
     // civ-clone/web-renderer#960
     ...(0, pacified_1.default)(game), ...(0, technologyStolen_1.default)(game), ...(0, detonated_1.default)(game), ...(0, transferred_1.default)(game), 
@@ -123,7 +131,9 @@ const register = (game) => {
     // civ-clone/web-renderer#1029
     ...(0, railroadsInCities_1.default)(game), 
     // civ-clone/web-renderer#1134
-    ...(0, railroadsForEveryone_1.default)());
+    ...(0, railroadsForEveryone_1.default)(), 
+    // civ-clone/web-renderer#1307: on the game’s own feature registry, drawing from the random source they always have.
+    ...(0, feature_1.default)(game.terrainFeatures), ...(0, terrain_changed_1.getRandomFeatureRules)(game.terrainFeatures));
     // The entries for the Hydro Plant's site rule and the coastal Wonders' rules, which are written by hand: each in force
     //  while its rule is on, as the civilopedia and the reasons a city can't build something follow the rule with the
     //  entry's id.

@@ -121,6 +121,19 @@ import {
 } from './RuleSets';
 import railroadsForEveryone from './Rules/Unit/railroadsForEveryone';
 import railroadsInCities from './Rules/Unit/railroadsInCities';
+// civ-clone/web-renderer#1307
+import {
+  FOREST_TO_PLAINS,
+  PATTERNED_TERRAIN_CHANGED,
+  TO_FOREST,
+  TO_GRASSLAND,
+  getRandomFeatureRules,
+} from '@civ-clone/civ1-world/Rules/Tile/terrain-changed';
+import randomFeatures, {
+  FEATURE_RULES,
+} from '@civ-clone/civ1-world/Rules/Terrain/feature';
+import { PATTERNED_FEATURES } from '@civ-clone/civ1-world/Rules/World/built';
+import { RANDOM_SPECIAL_RESOURCES } from './RuleSets';
 
 export const register = (game: Game): void => {
   // The ids superseded are imported from their packages, so renaming one breaks this build rather than leaving both
@@ -256,7 +269,17 @@ export const register = (game: Game): void => {
       ),
       // civ-clone/web-renderer#847: rules added to Civ1's, so nothing to supersede. Not a Civ1 rule, but on to start
       //  with (Dom, 2026-12-05).
-      new RuleSet(COASTAL_WONDERS, ...Object.values(COASTAL_WONDER_RULES))
+      new RuleSet(COASTAL_WONDERS, ...Object.values(COASTAL_WONDER_RULES)),
+      // civ-clone/web-renderer#1307: today's special resources, rolled at random, so on to start with (Dom,
+      //  2026-12-06). civ1-world's own rules, which it no longer registers, in place of its patterned ones.
+      new RuleSet(
+        RANDOM_SPECIAL_RESOURCES,
+        { supersedes: [PATTERNED_FEATURES, PATTERNED_TERRAIN_CHANGED] },
+        ...Object.keys(FEATURE_RULES),
+        FOREST_TO_PLAINS,
+        TO_FOREST,
+        TO_GRASSLAND
+      )
     )
   );
 
@@ -290,7 +313,10 @@ export const register = (game: Game): void => {
     // civ-clone/web-renderer#1029
     ...railroadsInCities(game),
     // civ-clone/web-renderer#1134
-    ...railroadsForEveryone()
+    ...railroadsForEveryone(),
+    // civ-clone/web-renderer#1307: on the game’s own feature registry, drawing from the random source they always have.
+    ...randomFeatures(game.terrainFeatures),
+    ...getRandomFeatureRules(game.terrainFeatures)
   );
 
   // The entries for the Hydro Plant's site rule and the coastal Wonders' rules, which are written by hand: each in force
