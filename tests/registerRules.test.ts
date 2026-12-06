@@ -23,7 +23,9 @@ import {
   RANDOM_SPECIAL_RESOURCES,
   RANDOM_HUTS,
   ANY_HUT_OUTCOME,
+  NO_CITY_DISASTERS,
 } from '../RuleSets';
+import { DISASTER_RULES } from '@civ-clone/civ1-city-disaster/RuleIds';
 // The Civ1 rules this package's sets change, and the rules they change them with (civ-clone/web-renderer#954).
 import { Game } from '@civ-clone/core-game/Game';
 import { expect } from 'chai';
@@ -56,6 +58,7 @@ import {
   RAILROAD_IN_CITIES_RULE,
   RAILROAD_ON_BOTH_SQUARES_RULE,
   RAILROAD_FOR_EVERYONE_RULE,
+  NO_DISASTER_RULE,
 } from '../RuleIds';
 import {
   CHIEFTAIN_SETTLERS_RULE as CIV1_CHIEFTAIN_SETTLERS,
@@ -199,7 +202,7 @@ describe('registerRules', (): void => {
     expect((): void => register(game)).not.to.throw();
   });
 
-  it('should hold its twenty-three sets under one parent, with the ids exported', (): void => {
+  it('should hold its twenty-four sets under one parent, with the ids exported', (): void => {
     const game = loadGame(everyPackage);
 
     expect(ENHANCED).to.equal('civ1-enhanced');
@@ -248,6 +251,7 @@ describe('registerRules', (): void => {
     );
     expect(RANDOM_HUTS).to.equal('civ1-enhanced:random-huts');
     expect(ANY_HUT_OUTCOME).to.equal('civ1-enhanced:any-hut-outcome');
+    expect(NO_CITY_DISASTERS).to.equal('civ1-enhanced:no-city-disasters');
     expect(game.ruleSets.get(ENHANCED)!.memberIds()).to.eql([
       HYDRO_PLANT_SITE,
       BARBARIAN_LEADER_RANSOM,
@@ -272,6 +276,7 @@ describe('registerRules', (): void => {
       RANDOM_SPECIAL_RESOURCES,
       RANDOM_HUTS,
       ANY_HUT_OUTCOME,
+      NO_CITY_DISASTERS,
     ]);
     expect(game.ruleSets.get(RESEARCH_COST_BY_AGE)!.supersedes()).to.eql(
       byAge.map(([civ1Rule]) => civ1Rule)
@@ -434,6 +439,7 @@ describe('registerRules', (): void => {
       CIV1_PATTERNED_TERRAIN_CHANGED,
       CIV1_PATTERNED_HUTS,
       ...Object.values(CIV1_SLOTS),
+      ...DISASTER_RULES,
     ]);
     superseded.forEach((id: string): void => {
       expect(game.rules.getById(id), id).not.to.be.null;
@@ -527,6 +533,12 @@ describe('registerRules', (): void => {
       ...Object.values(CIV1_SLOTS).map((slot: string) => ({
         kind: 'unknown-superseded',
         ids: [ANY_HUT_OUTCOME, slot],
+        blocking: false,
+      })),
+      // civ-clone/web-renderer#150
+      ...DISASTER_RULES.map((id: string) => ({
+        kind: 'unknown-superseded',
+        ids: [NO_CITY_DISASTERS, id],
         blocking: false,
       })),
     ]);
@@ -631,6 +643,7 @@ describe('registerRules', (): void => {
       { id: RANDOM_SPECIAL_RESOURCES, value: false },
       { id: RANDOM_HUTS, value: false },
       { id: ANY_HUT_OUTCOME, value: false },
+      { id: NO_CITY_DISASTERS, value: false },
     ]);
     expect(restored.ruleSets.restore(choices)).to.eql([]);
     expect(restored.ruleSets.state(ENHANCED)).to.equal('off');
@@ -671,6 +684,7 @@ describe('registerRules', (): void => {
       expect(pluginOrder).to.eql([
         'civ1-barbarians',
         'civ1-city',
+        'civ1-city-disaster',
         'civ1-city-improvement',
         'civ1-enhanced',
         'civ1-goody-hut',
@@ -697,6 +711,37 @@ describe('registerRules', (): void => {
 
         expect(other.ruleSets.validate()).to.eql([]);
       });
+    });
+  });
+
+  // civ-clone/web-renderer#150: no city disasters, as the game had none before, on to start with; unticked, or with the
+  //  Enhanced rules unticked as a whole, v474.05's disasters strike, as in a game with Civ1's own rules.
+  it("spares cities civ1-city-disaster's disasters, until it or the Enhanced rules are unticked", (): void => {
+    const game = loadGame(everyPackage);
+
+    expect(game.ruleSets.get(NO_CITY_DISASTERS)!.supersedes()).to.eql(
+      DISASTER_RULES
+    );
+    expect(game.ruleSets.get(NO_CITY_DISASTERS)!.memberIds()).to.eql([
+      NO_DISASTER_RULE,
+    ]);
+    expect(enabled(game, NO_DISASTER_RULE)).to.equal(true);
+    DISASTER_RULES.forEach((id: string): void => {
+      expect(enabled(game, id), id).to.equal(false);
+    });
+
+    game.ruleSets.set(NO_CITY_DISASTERS, false);
+
+    expect(enabled(game, NO_DISASTER_RULE)).to.equal(false);
+    DISASTER_RULES.forEach((id: string): void => {
+      expect(enabled(game, id), id).to.equal(true);
+    });
+
+    game.ruleSets.set(NO_CITY_DISASTERS, true);
+    game.ruleSets.set(ENHANCED, false);
+
+    DISASTER_RULES.forEach((id: string): void => {
+      expect(enabled(game, id), id).to.equal(true);
     });
   });
 });

@@ -16,6 +16,9 @@ const RuleIds_1 = require("@civ-clone/civ1-goody-hut/RuleIds");
 const registers = {
     'civ1-barbarians': registerRules_1.default,
     'civ1-city': registerRules_2.default,
+    // Required only when asked for, as `civ1-world` is: importing `registerRules` registers its rules into the default
+    //  game, which other tests use.
+    'civ1-city-disaster': (game) => require('@civ-clone/civ1-city-disaster/registerRules').register(game),
     'civ1-city-improvement': registerRules_3.default,
     'civ1-enhanced': registerRules_4.default,
     // Required only when asked for, as `civ1-world` is: importing `registerRules` registers its rules into the default
@@ -50,6 +53,8 @@ exports.civ1Packages = [
  */
 exports.everyPackage = [
     ...exports.civ1Packages,
+    // civ-clone/web-renderer#150
+    'civ1-city-disaster',
     // civ-clone/web-renderer#1630, #655: only here, as a world it builds draws for its huts.
     'civ1-goody-hut',
     'civ1-science',

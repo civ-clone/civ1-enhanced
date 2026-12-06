@@ -172,3 +172,11 @@ export const RANDOM_HUTS = 'civ1-enhanced:random-huts';
  * slot rules). Registers civ1-goody-hut's outcomes, in place of its slots. On to start with (Dom, 2026-12-06).
  */
 export const ANY_HUT_OUTCOME = 'civ1-enhanced:any-hut-outcome';
+
+/**
+ * Cities are spared v474.05's disasters (civ1-city-disaster, civ-clone/web-renderer#150): earthquakes, plague, floods,
+ * volcanoes, famine, fire, pirates and riots, most of which an improvement keeps away. The game had none before, so on
+ * to start with, which keeps a Civ1 Enhanced game as it was. Unticked, or with the Enhanced rules unticked as a whole,
+ * the original's disasters strike, as they do in a game with Civ1's own rules.
+ */
+export const NO_CITY_DISASTERS = 'civ1-enhanced:no-city-disasters';

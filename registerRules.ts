@@ -36,7 +36,7 @@ import cityLostImprovements from './Rules/City/lostImprovements';
 import cityProcessYield from './Rules/City/processYield';
 import { describedRequirements } from './Requirements';
 import playerResearchComplete from './Rules/Player/researchComplete';
-import turnStart from './Rules/Turn/start';
+import turnStart, { getNoDisasterRules } from './Rules/Turn/start';
 import unitDestroyed from './Rules/Unit/destroyed';
 // civ-clone/web-renderer#960
 import {
@@ -142,7 +142,9 @@ import {
   RANDOM_HUTS_RULE,
   SLOT_RULES,
 } from '@civ-clone/civ1-goody-hut/RuleIds';
-import { ANY_HUT_OUTCOME, RANDOM_HUTS } from './RuleSets';
+import { ANY_HUT_OUTCOME, NO_CITY_DISASTERS, RANDOM_HUTS } from './RuleSets';
+import { NO_DISASTER_RULE } from './RuleIds';
+import { DISASTER_RULES } from '@civ-clone/civ1-city-disaster/RuleIds';
 import { getAnyOutcomeRules as anyHutOutcomes } from '@civ-clone/civ1-goody-hut/Rules/GoodyHut/action';
 import hutDistribution from '@civ-clone/civ1-goody-hut/Rules/GoodyHut/distribution';
 import { getRandomRules as randomHuts } from '@civ-clone/civ1-goody-hut/Rules/World/built';
@@ -306,6 +308,13 @@ export const register = (game: Game): void => {
         ANY_HUT_OUTCOME,
         { supersedes: Object.values(SLOT_RULES) },
         ...Object.values(ANY_OUTCOME_RULES)
+      ),
+      // civ-clone/web-renderer#150: no city disasters, as the game had none before, on to start with, in place of
+      //  v474.05's (civ1-city-disaster's).
+      new RuleSet(
+        NO_CITY_DISASTERS,
+        { supersedes: DISASTER_RULES },
+        NO_DISASTER_RULE
       )
     )
   );
@@ -316,6 +325,7 @@ export const register = (game: Game): void => {
     ...cityProcessYield(game),
     ...playerResearchComplete(game),
     ...turnStart(game),
+    ...getNoDisasterRules(),
     ...unitDestroyed(game),
     // civ-clone/web-renderer#960
     ...playerPacified(game),
