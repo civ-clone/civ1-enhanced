@@ -4,6 +4,7 @@ import World from '@civ-clone/core-world/World';
 export type Civ1Package =
   | 'civ1-barbarians'
   | 'civ1-city'
+  | 'civ1-city-disaster'
   | 'civ1-city-improvement'
   | 'civ1-goody-hut'
   | 'civ1-science'

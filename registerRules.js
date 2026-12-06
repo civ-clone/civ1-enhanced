@@ -68,6 +68,7 @@ const RuleSets_10 = require("./RuleSets");
 // civ-clone/web-renderer#1630, #655
 const RuleIds_19 = require("@civ-clone/civ1-goody-hut/RuleIds");
 const RuleSets_11 = require("./RuleSets");
+const RuleIds_20 = require("@civ-clone/civ1-city-disaster/RuleIds");
 const action_1 = require("@civ-clone/civ1-goody-hut/Rules/GoodyHut/action");
 const distribution_1 = require("@civ-clone/civ1-goody-hut/Rules/GoodyHut/distribution");
 const built_2 = require("@civ-clone/civ1-goody-hut/Rules/World/built");
@@ -122,7 +123,10 @@ const register = (game) => {
     new RuleSet_1.default(RuleSets_11.RANDOM_HUTS, { supersedes: [RuleIds_19.PATTERNED_HUTS_RULE] }, RuleIds_19.RANDOM_HUTS_RULE, ...Object.values(RuleIds_19.DISTRIBUTION_RULES)), 
     // civ-clone/web-renderer#655: today's odds, any outcome a hut can give, each as likely, so on to start with (Dom,
     //  2026-12-06). civ1-goody-hut's own rules, which it no longer registers, in place of its four slots.
-    new RuleSet_1.default(RuleSets_11.ANY_HUT_OUTCOME, { supersedes: Object.values(RuleIds_19.SLOT_RULES) }, ...Object.values(RuleIds_19.ANY_OUTCOME_RULES))));
+    new RuleSet_1.default(RuleSets_11.ANY_HUT_OUTCOME, { supersedes: Object.values(RuleIds_19.SLOT_RULES) }, ...Object.values(RuleIds_19.ANY_OUTCOME_RULES)), 
+    // civ-clone/web-renderer#150: v474.05's disasters, which the game didn't have, so off to start with.
+    //  civ1-city-disaster's own rules, added to Civ1's, so nothing to supersede.
+    new RuleSet_1.default(RuleSets_11.CITY_DISASTERS, { enabled: false }, ...RuleIds_20.DISASTER_RULES)));
     game.rules.register(...(0, build_1.default)(game), ...(0, captured_1.default)(game), ...(0, processYield_1.default)(game), ...(0, researchComplete_1.default)(game), ...(0, start_1.default)(game), ...(0, destroyed_1.default)(game), 
     // civ-clone/web-renderer#960
     ...(0, pacified_1.default)(game), ...(0, technologyStolen_1.default)(game), ...(0, detonated_1.default)(game), ...(0, transferred_1.default)(game), 

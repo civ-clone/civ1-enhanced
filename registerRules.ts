@@ -142,7 +142,8 @@ import {
   RANDOM_HUTS_RULE,
   SLOT_RULES,
 } from '@civ-clone/civ1-goody-hut/RuleIds';
-import { ANY_HUT_OUTCOME, RANDOM_HUTS } from './RuleSets';
+import { ANY_HUT_OUTCOME, CITY_DISASTERS, RANDOM_HUTS } from './RuleSets';
+import { DISASTER_RULES } from '@civ-clone/civ1-city-disaster/RuleIds';
 import { getAnyOutcomeRules as anyHutOutcomes } from '@civ-clone/civ1-goody-hut/Rules/GoodyHut/action';
 import hutDistribution from '@civ-clone/civ1-goody-hut/Rules/GoodyHut/distribution';
 import { getRandomRules as randomHuts } from '@civ-clone/civ1-goody-hut/Rules/World/built';
@@ -306,7 +307,10 @@ export const register = (game: Game): void => {
         ANY_HUT_OUTCOME,
         { supersedes: Object.values(SLOT_RULES) },
         ...Object.values(ANY_OUTCOME_RULES)
-      )
+      ),
+      // civ-clone/web-renderer#150: v474.05's disasters, which the game didn't have, so off to start with.
+      //  civ1-city-disaster's own rules, added to Civ1's, so nothing to supersede.
+      new RuleSet(CITY_DISASTERS, { enabled: false }, ...DISASTER_RULES)
     )
   );
 

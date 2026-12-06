@@ -23,7 +23,9 @@ import {
   RANDOM_SPECIAL_RESOURCES,
   RANDOM_HUTS,
   ANY_HUT_OUTCOME,
+  CITY_DISASTERS,
 } from '../RuleSets';
+import { DISASTER_RULES } from '@civ-clone/civ1-city-disaster/RuleIds';
 // The Civ1 rules this package's sets change, and the rules they change them with (civ-clone/web-renderer#954).
 import { Game } from '@civ-clone/core-game/Game';
 import { expect } from 'chai';
@@ -199,7 +201,7 @@ describe('registerRules', (): void => {
     expect((): void => register(game)).not.to.throw();
   });
 
-  it('should hold its twenty-three sets under one parent, with the ids exported', (): void => {
+  it('should hold its twenty-four sets under one parent, with the ids exported', (): void => {
     const game = loadGame(everyPackage);
 
     expect(ENHANCED).to.equal('civ1-enhanced');
@@ -248,6 +250,7 @@ describe('registerRules', (): void => {
     );
     expect(RANDOM_HUTS).to.equal('civ1-enhanced:random-huts');
     expect(ANY_HUT_OUTCOME).to.equal('civ1-enhanced:any-hut-outcome');
+    expect(CITY_DISASTERS).to.equal('civ1-enhanced:city-disasters');
     expect(game.ruleSets.get(ENHANCED)!.memberIds()).to.eql([
       HYDRO_PLANT_SITE,
       BARBARIAN_LEADER_RANSOM,
@@ -272,6 +275,7 @@ describe('registerRules', (): void => {
       RANDOM_SPECIAL_RESOURCES,
       RANDOM_HUTS,
       ANY_HUT_OUTCOME,
+      CITY_DISASTERS,
     ]);
     expect(game.ruleSets.get(RESEARCH_COST_BY_AGE)!.supersedes()).to.eql(
       byAge.map(([civ1Rule]) => civ1Rule)
@@ -459,6 +463,12 @@ describe('registerRules', (): void => {
     expect(
       problems.map(({ kind, ids, blocking }) => ({ kind, ids, blocking }))
     ).to.eql([
+      // civ-clone/web-renderer#150: civ1-city-disaster's rules, which it registers itself, so unknown without it.
+      ...DISASTER_RULES.map((id: string) => ({
+        kind: 'unknown-member',
+        ids: [CITY_DISASTERS, id],
+        blocking: false,
+      })),
       {
         kind: 'unknown-superseded',
         ids: [HYDRO_PLANT_SITE, CIV1_HYDRO_PLANT_SITE],
@@ -537,10 +547,15 @@ describe('registerRules', (): void => {
     const game = loadGame([]);
 
     expect(game.ruleSets.validate().every(({ blocking }) => !blocking)).true;
+    // civ1-city-disaster's rules are members of a set, not superseded (civ-clone/web-renderer#150).
     expect(
       game.ruleSets
         .validate()
-        .every(({ kind }) => kind === 'unknown-superseded')
+        .every(
+          ({ kind, ids }) =>
+            kind === 'unknown-superseded' ||
+            (kind === 'unknown-member' && ids[0] === CITY_DISASTERS)
+        )
     ).true;
   });
 
@@ -671,6 +686,7 @@ describe('registerRules', (): void => {
       expect(pluginOrder).to.eql([
         'civ1-barbarians',
         'civ1-city',
+        'civ1-city-disaster',
         'civ1-city-improvement',
         'civ1-enhanced',
         'civ1-goody-hut',
@@ -697,6 +713,25 @@ describe('registerRules', (): void => {
 
         expect(other.ruleSets.validate()).to.eql([]);
       });
+    });
+  });
+
+  // civ-clone/web-renderer#150: v474.05's disasters, which the game didn't have before, so off to start with.
+  it("holds civ1-city-disaster's rules, off to start with, and on once the set is", (): void => {
+    const game = loadGame(everyPackage);
+
+    expect(game.ruleSets.get(CITY_DISASTERS)!.supersedes()).to.eql([]);
+    expect(game.ruleSets.get(CITY_DISASTERS)!.memberIds()).to.eql(
+      DISASTER_RULES
+    );
+    DISASTER_RULES.forEach((id: string): void => {
+      expect(enabled(game, id), id).to.equal(false);
+    });
+
+    game.ruleSets.set(CITY_DISASTERS, true);
+
+    DISASTER_RULES.forEach((id: string): void => {
+      expect(enabled(game, id), id).to.equal(true);
     });
   });
 });
