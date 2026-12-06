@@ -154,12 +154,12 @@ switching those sets off there means no pollution and no uprisings at all, and t
   and switching a set off doesn't reach into a choice, so with this set off (or the parent) nothing answers and the
   barbarians are v474.05's whatever level is chosen. Rules added to Civ1's, so it supersedes nothing.
 
-  | | Dormant | Sporadic | Active | Fierce |
-  | --- | --- | --- | --- | --- |
-  | First barbarians, turn (5 − level) × | never | 33 | 30 | 27 |
-  | Sea landings, every | never | 16th turn | 8th turn | 8th turn |
-  | Raiders at sea, one more every | | 200 turns | 150 turns | 100 turns, and 1 more |
-  | Uprisings | never | half as likely | | 1 unit more |
+  |                                      | Dormant | Sporadic       | Active    | Fierce                |
+  | ------------------------------------ | ------- | -------------- | --------- | --------------------- |
+  | First barbarians, turn (5 − level) × | never   | 33             | 30        | 27                    |
+  | Sea landings, every                  | never   | 16th turn      | 8th turn  | 8th turn              |
+  | Raiders at sea, one more every       |         | 200 turns      | 150 turns | 100 turns, and 1 more |
+  | Uprisings                            | never   | half as likely |           | 1 unit more           |
 
   Active is v474.05's numbers exactly (`CLASSIC_ACTIVITY`). Each step is about as far as Civilization II moves its own
   from one level to the next: its onset moves by 3 a level, its raids come every 16th turn at its second level and every
@@ -173,6 +173,7 @@ switching those sets off there means no pollution and no uprisings at all, and t
   Dormant or Sporadic on Chieftain, Sporadic or Active on Lord, and Sporadic, Active or Fierce from Prince to Emperor,
   each as likely as the others. It's kept in a `PendingEffect` (`civ1-enhanced:barbarian-activity`, no target) in the
   game's pending effects, so a save keeps it, and a game that never chooses it draws and keeps nothing.
+
 - `civ1-enhanced:railroads-in-cities` (`RAILROADS_IN_CITIES`), on to start with: Settlers may build a Railroad on a
   city's square (`civ1-enhanced:tile-improvement/build-on-city-square/railroad`), and a land unit moves for nothing only
   between two squares that both have a Railroad (`civ1-enhanced:unit/movement-cost/railroad-on-both-squares`), as the
@@ -186,3 +187,17 @@ switching those sets off there means no pollution and no uprisings at all, and t
   described requirement of civ1-unit's coastal city (civ-clone/web-renderer#847). They add to Civ1's rules, so the set
   supersedes nothing: with it off, as in v474.05, any city can build them. A city already building one inland when the
   set comes on finishes it.
+- `civ1-enhanced:railroads-for-everyone` (`RAILROADS_FOR_EVERYONE`), on to start with: every unit moves for nothing
+  along a railroad, a computer player's and one on a GoTo or a road order too
+  (`civ1-enhanced:unit/free-railroad-move/everyone`), as the game always has (civ-clone/web-renderer#1134). It takes the
+  place of `civ1-unit`'s `civ1-unit:unit/free-railroad-move/human-by-hand`: with this set off, as in v474.05, only the
+  human's units moved by hand go for nothing, and every other unit pays a road move for each step.
+- `civ1-enhanced:random-special-resources` (`RANDOM_SPECIAL_RESOURCES`), on to start with: each terrain rolls for its
+  special resource as it is made, a Grassland or River for its Shield, and a square's special follows it when Settlers
+  change its terrain, as the game always has (civ-clone/web-renderer#1307). Its members are `civ1-world`'s own rules,
+  which `civ1-world` no longer registers: the rolls (`civ1-world:terrain/feature/…`, `FEATURE_RULES`) and the rules
+  that carry a special onto the new terrain (`FOREST_TO_PLAINS`, `TO_FOREST`, `TO_GRASSLAND`). It takes the place of
+  `civ1-world`'s `civ1-world:world/built/patterned-features` and `civ1-world:terrain-changed/patterned-features`: with
+  this set off, as in v474.05, a square's special and a Grassland's Shield are worked out from where the square is, the
+  specials by a seed drawn for the game and saved with the world, and nothing is rolled. Switching it off part-way
+  through a game leaves the features already rolled, until a square's terrain changes.

@@ -20,6 +20,7 @@ import {
   RAILROADS_IN_CITIES,
   RAILROADS_FOR_EVERYONE,
   COASTAL_WONDERS,
+  RANDOM_SPECIAL_RESOURCES,
 } from '../RuleSets';
 // The Civ1 rules this package's sets change, and the rules they change them with (civ-clone/web-renderer#954).
 import { Game } from '@civ-clone/core-game/Game';
@@ -75,6 +76,14 @@ import {
 } from '@civ-clone/civ1-barbarians/RuleIds';
 import { KEEP_BUILD_RULE as CIV1_KEEP_BUILD } from '@civ-clone/civ1-city/RuleIds';
 import {
+  FOREST_TO_PLAINS,
+  PATTERNED_TERRAIN_CHANGED as CIV1_PATTERNED_TERRAIN_CHANGED,
+  TO_FOREST,
+  TO_GRASSLAND,
+} from '@civ-clone/civ1-world/Rules/Tile/terrain-changed';
+import { FEATURE_RULES } from '@civ-clone/civ1-world/Rules/Terrain/feature';
+import { PATTERNED_FEATURES as CIV1_PATTERNED_FEATURES } from '@civ-clone/civ1-world/Rules/World/built';
+import {
   ADVANCE_COUNT_RULE as CIV1_ADVANCE_COUNT,
   CATCH_UP_RULE as CIV1_CATCH_UP,
   COST_RULE as CIV1_COST,
@@ -102,6 +111,23 @@ const replacements: [string, string, string][] = [
   [RAILROADS_IN_CITIES, CIV1_RAILROAD_MOVEMENT, RAILROAD_ON_BOTH_SQUARES_RULE],
   // civ-clone/web-renderer#1134
   [RAILROADS_FOR_EVERYONE, CIV1_RAILROAD_BY_HAND, RAILROAD_FOR_EVERYONE_RULE],
+  // civ-clone/web-renderer#1307: civ1-world's random rolls and carry-over rules, which it no longer registers, in place
+  //  of its patterned rules.
+  [
+    RANDOM_SPECIAL_RESOURCES,
+    CIV1_PATTERNED_FEATURES,
+    'civ1-world:terrain/feature/shield-on-grassland',
+  ],
+  [RANDOM_SPECIAL_RESOURCES, CIV1_PATTERNED_TERRAIN_CHANGED, TO_GRASSLAND],
+];
+
+// The random special resources' members, civ1-world's random rolls and the rules that carry a square's special onto
+//  its new terrain: more than the one own rule `replacements` gives each of the two patterned rules it supersedes.
+const randomSpecials = [
+  ...Object.keys(FEATURE_RULES),
+  FOREST_TO_PLAINS,
+  TO_FOREST,
+  TO_GRASSLAND,
 ];
 
 // Each new variant that takes the place of a Civ1 rule, the rule it takes the place of, and its own: all off to start
@@ -152,7 +178,7 @@ describe('registerRules', (): void => {
     expect((): void => register(game)).not.to.throw();
   });
 
-  it('should hold its twenty sets under one parent, with the ids exported', (): void => {
+  it('should hold its twenty-one sets under one parent, with the ids exported', (): void => {
     const game = loadGame(everyPackage);
 
     expect(ENHANCED).to.equal('civ1-enhanced');
@@ -196,6 +222,9 @@ describe('registerRules', (): void => {
       'civ1-enhanced:railroads-for-everyone'
     );
     expect(COASTAL_WONDERS).to.equal('civ1-enhanced:coastal-wonders');
+    expect(RANDOM_SPECIAL_RESOURCES).to.equal(
+      'civ1-enhanced:random-special-resources'
+    );
     expect(game.ruleSets.get(ENHANCED)!.memberIds()).to.eql([
       HYDRO_PLANT_SITE,
       BARBARIAN_LEADER_RANSOM,
@@ -217,6 +246,7 @@ describe('registerRules', (): void => {
       RAILROADS_IN_CITIES,
       RAILROADS_FOR_EVERYONE,
       COASTAL_WONDERS,
+      RANDOM_SPECIAL_RESOURCES,
     ]);
     expect(game.ruleSets.get(RESEARCH_COST_BY_AGE)!.supersedes()).to.eql(
       byAge.map(([civ1Rule]) => civ1Rule)
@@ -255,7 +285,9 @@ describe('registerRules', (): void => {
         own.map(([, civ1Rule]) => civ1Rule)
       );
       expect(game.ruleSets.get(set)!.memberIds(), set).to.eql(
-        own.map(([, , rule]) => rule)
+        set === RANDOM_SPECIAL_RESOURCES
+          ? randomSpecials
+          : own.map(([, , rule]) => rule)
       );
     });
   });
@@ -297,7 +329,7 @@ describe('registerRules', (): void => {
     expect(game.ruleSets.choices()).to.eql([]);
   });
 
-  it('should show the parent as mixed, and leave exactly the v474.05 rules running for all seventeen it supersedes when it is switched off', (): void => {
+  it('should show the parent as mixed, and leave exactly the v474.05 rules running for all nineteen it supersedes when it is switched off', (): void => {
     const game = loadGame(everyPackage);
 
     expect(game.ruleSets.state(ENHANCED)).to.equal('mixed');
@@ -371,6 +403,8 @@ describe('registerRules', (): void => {
       CIV1_NO_RAILROAD_IN_CITIES,
       CIV1_RAILROAD_MOVEMENT,
       CIV1_RAILROAD_BY_HAND,
+      CIV1_PATTERNED_FEATURES,
+      CIV1_PATTERNED_TERRAIN_CHANGED,
     ]);
     superseded.forEach((id: string): void => {
       expect(game.rules.getById(id), id).not.to.be.null;
@@ -444,6 +478,16 @@ describe('registerRules', (): void => {
       {
         kind: 'unknown-superseded',
         ids: [STARTING_ADVANCES_COUNT, CIV1_ADVANCE_COUNT],
+        blocking: false,
+      },
+      {
+        kind: 'unknown-superseded',
+        ids: [RANDOM_SPECIAL_RESOURCES, CIV1_PATTERNED_FEATURES],
+        blocking: false,
+      },
+      {
+        kind: 'unknown-superseded',
+        ids: [RANDOM_SPECIAL_RESOURCES, CIV1_PATTERNED_TERRAIN_CHANGED],
         blocking: false,
       },
     ]);
@@ -545,6 +589,7 @@ describe('registerRules', (): void => {
       { id: RAILROADS_IN_CITIES, value: false },
       { id: RAILROADS_FOR_EVERYONE, value: false },
       { id: COASTAL_WONDERS, value: false },
+      { id: RANDOM_SPECIAL_RESOURCES, value: false },
     ]);
     expect(restored.ruleSets.restore(choices)).to.eql([]);
     expect(restored.ruleSets.state(ENHANCED)).to.equal('off');
@@ -590,6 +635,7 @@ describe('registerRules', (): void => {
         'civ1-science',
         'civ1-unit',
         'civ1-wonder',
+        'civ1-world',
       ]);
     });
 

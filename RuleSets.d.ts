@@ -131,3 +131,12 @@ export declare const RAILROADS_FOR_EVERYONE =
  * nothing to supersede. On to start with.
  */
 export declare const COASTAL_WONDERS = 'civ1-enhanced:coastal-wonders';
+/**
+ * Each terrain rolls for its special resource when it is made, and a Grassland or River for its Shield, as the game
+ * always has, and a square's special follows it when Settlers change its terrain (civ-clone/web-renderer#1307).
+ * v474.05 works them out from the square's position instead, the specials by a seed drawn for the game (civ1-world's
+ * `lib/patterned`). Registers civ1-world's random rolls and the rules that carry a square's special onto its new terrain,
+ * in place of civ1-world's patterned rules. On to start with.
+ */
+export declare const RANDOM_SPECIAL_RESOURCES =
+  'civ1-enhanced:random-special-resources';
