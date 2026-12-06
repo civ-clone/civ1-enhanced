@@ -58,6 +58,7 @@ const activity_1 = require("./Rules/Barbarians/activity");
 const RuleIds_17 = require("@civ-clone/civ1-unit/RuleIds");
 const RuleIds_18 = require("./RuleIds");
 const RuleSets_9 = require("./RuleSets");
+const railroadsForEveryone_1 = require("./Rules/Unit/railroadsForEveryone");
 const railroadsInCities_1 = require("./Rules/Unit/railroadsInCities");
 const register = (game) => {
     // The ids superseded are imported from their packages, so renaming one breaks this build rather than leaving both
@@ -97,6 +98,8 @@ const register = (game) => {
             RuleIds_17.RAILROAD_MOVEMENT_RULE,
         ],
     }, RuleIds_18.RAILROAD_IN_CITIES_RULE, RuleIds_18.RAILROAD_ON_BOTH_SQUARES_RULE), 
+    // civ-clone/web-renderer#1134: today's railroads, for everyone, so on to start with (Dom, 2026-12-06).
+    new RuleSet_1.default(RuleSets_9.RAILROADS_FOR_EVERYONE, { supersedes: [RuleIds_17.RAILROAD_BY_HAND_RULE] }, RuleIds_18.RAILROAD_FOR_EVERYONE_RULE), 
     // civ-clone/web-renderer#847: rules added to Civ1's, so nothing to supersede. Not a Civ1 rule, but on to start
     //  with (Dom, 2026-12-05).
     new RuleSet_1.default(RuleSets_9.COASTAL_WONDERS, ...Object.values(RuleIds_18.COASTAL_WONDER_RULES))));
@@ -118,7 +121,9 @@ const register = (game) => {
     // civ-clone/web-renderer#1008
     ...(0, activity_1.default)(game), 
     // civ-clone/web-renderer#1029
-    ...(0, railroadsInCities_1.default)(game));
+    ...(0, railroadsInCities_1.default)(game), 
+    // civ-clone/web-renderer#1134
+    ...(0, railroadsForEveryone_1.default)());
     // The entries for the Hydro Plant's site rule and the coastal Wonders' rules, which are written by hand: each in force
     //  while its rule is on, as the civilopedia and the reasons a city can't build something follow the rule with the
     //  entry's id.

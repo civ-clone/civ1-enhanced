@@ -18,6 +18,7 @@ import {
   RESEARCH_COST_BY_AGE,
   STARTING_ADVANCES_COUNT,
   RAILROADS_IN_CITIES,
+  RAILROADS_FOR_EVERYONE,
   COASTAL_WONDERS,
 } from '../RuleSets';
 // The Civ1 rules this package's sets change, and the rules they change them with (civ-clone/web-renderer#954).
@@ -51,11 +52,13 @@ import {
   EVERY_ADVANCE_COUNT_RULE,
   RAILROAD_IN_CITIES_RULE,
   RAILROAD_ON_BOTH_SQUARES_RULE,
+  RAILROAD_FOR_EVERYONE_RULE,
 } from '../RuleIds';
 import {
   CHIEFTAIN_SETTLERS_RULE as CIV1_CHIEFTAIN_SETTLERS,
   HALVE_CITIES_RULE as CIV1_HALVE_CITIES,
   NO_RAILROAD_IN_CITIES_RULE as CIV1_NO_RAILROAD_IN_CITIES,
+  RAILROAD_BY_HAND_RULE as CIV1_RAILROAD_BY_HAND,
   RAILROAD_MOVEMENT_RULE as CIV1_RAILROAD_MOVEMENT,
   START_AFRESH_RULE as CIV1_START_AFRESH,
   STEAL_RULE as CIV1_STEAL,
@@ -97,6 +100,8 @@ const replacements: [string, string, string][] = [
   // civ-clone/web-renderer#1029
   [RAILROADS_IN_CITIES, CIV1_NO_RAILROAD_IN_CITIES, RAILROAD_IN_CITIES_RULE],
   [RAILROADS_IN_CITIES, CIV1_RAILROAD_MOVEMENT, RAILROAD_ON_BOTH_SQUARES_RULE],
+  // civ-clone/web-renderer#1134
+  [RAILROADS_FOR_EVERYONE, CIV1_RAILROAD_BY_HAND, RAILROAD_FOR_EVERYONE_RULE],
 ];
 
 // Each new variant that takes the place of a Civ1 rule, the rule it takes the place of, and its own: all off to start
@@ -147,7 +152,7 @@ describe('registerRules', (): void => {
     expect((): void => register(game)).not.to.throw();
   });
 
-  it('should hold its nineteen sets under one parent, with the ids exported', (): void => {
+  it('should hold its twenty sets under one parent, with the ids exported', (): void => {
     const game = loadGame(everyPackage);
 
     expect(ENHANCED).to.equal('civ1-enhanced');
@@ -187,6 +192,9 @@ describe('registerRules', (): void => {
     );
     expect(BARBARIAN_ACTIVITY).to.equal('civ1-enhanced:barbarian-activity');
     expect(RAILROADS_IN_CITIES).to.equal('civ1-enhanced:railroads-in-cities');
+    expect(RAILROADS_FOR_EVERYONE).to.equal(
+      'civ1-enhanced:railroads-for-everyone'
+    );
     expect(COASTAL_WONDERS).to.equal('civ1-enhanced:coastal-wonders');
     expect(game.ruleSets.get(ENHANCED)!.memberIds()).to.eql([
       HYDRO_PLANT_SITE,
@@ -207,6 +215,7 @@ describe('registerRules', (): void => {
       STARTING_ADVANCES_COUNT,
       BARBARIAN_ACTIVITY,
       RAILROADS_IN_CITIES,
+      RAILROADS_FOR_EVERYONE,
       COASTAL_WONDERS,
     ]);
     expect(game.ruleSets.get(RESEARCH_COST_BY_AGE)!.supersedes()).to.eql(
@@ -361,6 +370,7 @@ describe('registerRules', (): void => {
       CIV1_ADVANCE_COUNT,
       CIV1_NO_RAILROAD_IN_CITIES,
       CIV1_RAILROAD_MOVEMENT,
+      CIV1_RAILROAD_BY_HAND,
     ]);
     superseded.forEach((id: string): void => {
       expect(game.rules.getById(id), id).not.to.be.null;
@@ -533,6 +543,7 @@ describe('registerRules', (): void => {
       { id: RESEARCH_COST_BY_AGE, value: false },
       { id: STARTING_ADVANCES_COUNT, value: false },
       { id: RAILROADS_IN_CITIES, value: false },
+      { id: RAILROADS_FOR_EVERYONE, value: false },
       { id: COASTAL_WONDERS, value: false },
     ]);
     expect(restored.ruleSets.restore(choices)).to.eql([]);

@@ -14,6 +14,7 @@ import { Move } from '@civ-clone/civ1-unit/Actions';
 import MovementCost from '@civ-clone/core-unit/Rules/MovementCost';
 import Tile from '@civ-clone/core-world/Tile';
 import TileImprovement from '@civ-clone/core-tile-improvement/TileImprovement';
+import freeRailroadMove from '@civ-clone/civ1-unit/lib/freeRailroadMove';
 import Unit from '@civ-clone/core-unit/Unit';
 
 /**
@@ -23,7 +24,7 @@ import Unit from '@civ-clone/core-unit/Unit';
  * which these take the place of while `RAILROADS_IN_CITIES` is on).
  */
 export const getRules = (
-  game: Pick<Game, 'tileImprovements'>
+  game: Pick<Game, 'rules' | 'tileImprovements'>
 ): (BuildOnCitySquare | MovementCost)[] => {
   const has = (tile: Tile, Improvement: typeof TileImprovement): boolean =>
     game.tileImprovements
@@ -56,6 +57,11 @@ export const getRules = (
       ),
       new Criterion((unit: Unit, action: Action): boolean =>
         has(action.to(), Railroad)
+      ),
+      // Only where no `FreeRailroadMove` rule refuses it (`civ1-unit`'s, for v474.05's, while `RAILROADS_FOR_EVERYONE`
+      //  is off, civ-clone/web-renderer#1134).
+      new Criterion((unit: Unit, action: Action): boolean =>
+        freeRailroadMove(unit, action, game.rules)
       ),
       new Effect((): number => 0),
       // What a railroad gives, for the Civilopedia (civ-clone/web-renderer#1272), as `civ1-unit`'s rule says it.

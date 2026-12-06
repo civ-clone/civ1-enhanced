@@ -133,6 +133,14 @@ export const BARBARIAN_ACTIVITY_LEVEL = `${BARBARIAN_ACTIVITY}/level`;
 export const RAILROADS_IN_CITIES = 'civ1-enhanced:railroads-in-cities';
 
 /**
+ * Every unit moves for nothing along a railroad, a computer player's and one following a GoTo or a route order too, as
+ * the game always has (civ-clone/web-renderer#1134). v474.05 gives it only to the human's units moved by hand, a
+ * limitation of its time rather than a design. Takes the place of `civ1-unit`'s rule that refuses everyone else while
+ * it is on. On to start with (Dom, 2026-12-06).
+ */
+export const RAILROADS_FOR_EVERYONE = 'civ1-enhanced:railroads-for-everyone';
+
+/**
  * The Colossus, the Lighthouse, Magellan's Expedition and Darwin's Voyage are only built in a coastal city, as Wonders
  * of the sea (civ-clone/web-renderer#847). v474.05 lets any city with the advance build them. Rules added to Civ1's, so
  * nothing to supersede. On to start with.

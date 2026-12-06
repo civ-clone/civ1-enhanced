@@ -8,6 +8,6 @@ import MovementCost from '@civ-clone/core-unit/Rules/MovementCost';
  * which these take the place of while `RAILROADS_IN_CITIES` is on).
  */
 export declare const getRules: (
-  game: Pick<Game, 'tileImprovements'>
+  game: Pick<Game, 'rules' | 'tileImprovements'>
 ) => (BuildOnCitySquare | MovementCost)[];
 export default getRules;
