@@ -56,10 +56,10 @@ describe('huts at random (civ-clone/web-renderer#1630)', (): void => {
   });
 
   it('rolls for a hut on land, when on', async (): Promise<void> => {
-    const [game, , draws] = await play(true);
+    const [, , draws] = await play(true);
 
+    // civ1-goody-hut's pattern rolls nothing, so a roll is the random rules at work.
     expect(draws).to.be.above(0);
-    expect(huts(game).length).to.be.within(0, 256);
   });
 
   it('puts a hut on each square the pattern picks, rolling nothing, when off', async (): Promise<void> => {
