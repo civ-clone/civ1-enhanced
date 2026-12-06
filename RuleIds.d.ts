@@ -93,6 +93,12 @@ export declare const RAILROAD_IN_CITIES_RULE =
 export declare const RAILROAD_ON_BOTH_SQUARES_RULE =
   'civ1-enhanced:unit/movement-cost/railroad-on-both-squares';
 /**
+ * Every unit moves for nothing along a railroad (civ-clone/web-renderer#1134): a `FreeRailroadMove` rule that answers
+ * `true`, so the set has a rule of its own to switch.
+ */
+export declare const RAILROAD_FOR_EVERYONE_RULE =
+  'civ1-enhanced:unit/free-railroad-move/everyone';
+/**
  * The Colossus, the Lighthouse, Magellan's Expedition and Darwin's Voyage are only built in a coastal city
  *  (civ-clone/web-renderer#847): one rule each, as each has a requirement entry of its own, held by its rule's id.
  */

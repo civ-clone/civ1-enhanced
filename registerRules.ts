@@ -105,14 +105,21 @@ import barbarianActivity from './Rules/Barbarians/activity';
 // civ-clone/web-renderer#1029
 import {
   NO_RAILROAD_IN_CITIES_RULE as CIV1_NO_RAILROAD_IN_CITIES_RULE,
+  RAILROAD_BY_HAND_RULE as CIV1_RAILROAD_BY_HAND_RULE,
   RAILROAD_MOVEMENT_RULE as CIV1_RAILROAD_MOVEMENT_RULE,
 } from '@civ-clone/civ1-unit/RuleIds';
 import {
   COASTAL_WONDER_RULES,
+  RAILROAD_FOR_EVERYONE_RULE,
   RAILROAD_IN_CITIES_RULE,
   RAILROAD_ON_BOTH_SQUARES_RULE,
 } from './RuleIds';
-import { COASTAL_WONDERS, RAILROADS_IN_CITIES } from './RuleSets';
+import {
+  COASTAL_WONDERS,
+  RAILROADS_FOR_EVERYONE,
+  RAILROADS_IN_CITIES,
+} from './RuleSets';
+import railroadsForEveryone from './Rules/Unit/railroadsForEveryone';
 import railroadsInCities from './Rules/Unit/railroadsInCities';
 
 export const register = (game: Game): void => {
@@ -241,6 +248,12 @@ export const register = (game: Game): void => {
         RAILROAD_IN_CITIES_RULE,
         RAILROAD_ON_BOTH_SQUARES_RULE
       ),
+      // civ-clone/web-renderer#1134: today's railroads, for everyone, so on to start with (Dom, 2026-12-06).
+      new RuleSet(
+        RAILROADS_FOR_EVERYONE,
+        { supersedes: [CIV1_RAILROAD_BY_HAND_RULE] },
+        RAILROAD_FOR_EVERYONE_RULE
+      ),
       // civ-clone/web-renderer#847: rules added to Civ1's, so nothing to supersede. Not a Civ1 rule, but on to start
       //  with (Dom, 2026-12-05).
       new RuleSet(COASTAL_WONDERS, ...Object.values(COASTAL_WONDER_RULES))
@@ -275,7 +288,9 @@ export const register = (game: Game): void => {
     // civ-clone/web-renderer#1008
     ...barbarianActivity(game),
     // civ-clone/web-renderer#1029
-    ...railroadsInCities(game)
+    ...railroadsInCities(game),
+    // civ-clone/web-renderer#1134
+    ...railroadsForEveryone()
   );
 
   // The entries for the Hydro Plant's site rule and the coastal Wonders' rules, which are written by hand: each in force
