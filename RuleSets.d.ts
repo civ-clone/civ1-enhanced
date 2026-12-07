@@ -169,3 +169,11 @@ export declare const NO_CITY_DISASTERS = 'civ1-enhanced:no-city-disasters';
  */
 export declare const COMPUTER_PLAYERS_BUILD_WONDERS =
   'civ1-enhanced:computer-players-build-wonders';
+/**
+ * A computer player that settles up against a person's city keeps 4 squares off, a square less than its cities
+ *  otherwise keep, as the game has since it began to (civ-clone/web-renderer#174). v474.05's settle as near as 2
+ *  squares, on a site the better the nearer it is (simple-ai-client's `CROWDS_PERSON_RULE`), which this takes the
+ *  place of with simple-ai-client's own rule for it. On to start with (Dom, 2026-12-07).
+ */
+export declare const CROWDING_KEEPS_CITY_SPACING =
+  'civ1-enhanced:crowding-keeps-city-spacing';

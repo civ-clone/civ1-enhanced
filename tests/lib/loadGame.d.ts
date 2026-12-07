@@ -10,7 +10,8 @@ export type Civ1Package =
   | 'civ1-science'
   | 'civ1-unit'
   | 'civ1-wonder'
-  | 'civ1-world';
+  | 'civ1-world'
+  | 'simple-ai-client';
 export type Package = Civ1Package | 'civ1-enhanced';
 /** The order the plugin loader registers packages in: by name. */
 export declare const pluginOrder: Package[];
