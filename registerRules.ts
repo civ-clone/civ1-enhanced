@@ -36,7 +36,10 @@ import cityLostImprovements from './Rules/City/lostImprovements';
 import cityProcessYield from './Rules/City/processYield';
 import { describedRequirements } from './Requirements';
 import playerResearchComplete from './Rules/Player/researchComplete';
-import turnStart, { getNoDisasterRules } from './Rules/Turn/start';
+import turnStart, {
+  getNoComputerWonderRules,
+  getNoDisasterRules,
+} from './Rules/Turn/start';
 import unitDestroyed from './Rules/Unit/destroyed';
 // civ-clone/web-renderer#960
 import {
@@ -57,7 +60,11 @@ import {
   START_AFRESH_RULE as CIV1_START_AFRESH_RULE,
   STEAL_RULE as CIV1_STEAL_RULE,
 } from '@civ-clone/civ1-unit/RuleIds';
-import { UNITED_NATIONS_PACIFIED_RULE as CIV1_UNITED_NATIONS_PACIFIED_RULE } from '@civ-clone/civ1-wonder/RuleIds';
+import {
+  COMPUTER_BUILDS_NO_WONDER_RULE,
+  COMPUTER_WONDER_RULE,
+  UNITED_NATIONS_PACIFIED_RULE as CIV1_UNITED_NATIONS_PACIFIED_RULE,
+} from '@civ-clone/civ1-wonder/RuleIds';
 import playerPacified from './Rules/Player/pacified';
 import unitDetonated from './Rules/Unit/detonated';
 import unitTechnologyStolen from './Rules/Unit/technologyStolen';
@@ -142,8 +149,13 @@ import {
   RANDOM_HUTS_RULE,
   SLOT_RULES,
 } from '@civ-clone/civ1-goody-hut/RuleIds';
-import { ANY_HUT_OUTCOME, NO_CITY_DISASTERS, RANDOM_HUTS } from './RuleSets';
-import { NO_DISASTER_RULE } from './RuleIds';
+import {
+  ANY_HUT_OUTCOME,
+  COMPUTER_PLAYERS_BUILD_WONDERS,
+  NO_CITY_DISASTERS,
+  RANDOM_HUTS,
+} from './RuleSets';
+import { NO_COMPUTER_WONDER_RULE, NO_DISASTER_RULE } from './RuleIds';
 import { DISASTER_RULES } from '@civ-clone/civ1-city-disaster/RuleIds';
 import { getAnyOutcomeRules as anyHutOutcomes } from '@civ-clone/civ1-goody-hut/Rules/GoodyHut/action';
 import hutDistribution from '@civ-clone/civ1-goody-hut/Rules/GoodyHut/distribution';
@@ -315,6 +327,13 @@ export const register = (game: Game): void => {
         NO_CITY_DISASTERS,
         { supersedes: DISASTER_RULES },
         NO_DISASTER_RULE
+      ),
+      // civ-clone/web-renderer#174: the computer players build their own Wonders, as they always have, on to start
+      //  with (Dom, 2026-12-07), in place of v474.05's, who are given theirs and build none (civ1-wonder's).
+      new RuleSet(
+        COMPUTER_PLAYERS_BUILD_WONDERS,
+        { supersedes: [COMPUTER_WONDER_RULE, COMPUTER_BUILDS_NO_WONDER_RULE] },
+        NO_COMPUTER_WONDER_RULE
       )
     )
   );
@@ -325,6 +344,7 @@ export const register = (game: Game): void => {
     ...cityProcessYield(game),
     ...playerResearchComplete(game),
     ...turnStart(game),
+    ...getNoComputerWonderRules(),
     ...getNoDisasterRules(),
     ...unitDestroyed(game),
     // civ-clone/web-renderer#960

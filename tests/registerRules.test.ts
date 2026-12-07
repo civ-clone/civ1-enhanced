@@ -24,6 +24,7 @@ import {
   RANDOM_HUTS,
   ANY_HUT_OUTCOME,
   NO_CITY_DISASTERS,
+  COMPUTER_PLAYERS_BUILD_WONDERS,
 } from '../RuleSets';
 import { DISASTER_RULES } from '@civ-clone/civ1-city-disaster/RuleIds';
 // The Civ1 rules this package's sets change, and the rules they change them with (civ-clone/web-renderer#954).
@@ -59,6 +60,7 @@ import {
   RAILROAD_ON_BOTH_SQUARES_RULE,
   RAILROAD_FOR_EVERYONE_RULE,
   NO_DISASTER_RULE,
+  NO_COMPUTER_WONDER_RULE,
 } from '../RuleIds';
 import {
   CHIEFTAIN_SETTLERS_RULE as CIV1_CHIEFTAIN_SETTLERS,
@@ -69,7 +71,11 @@ import {
   START_AFRESH_RULE as CIV1_START_AFRESH,
   STEAL_RULE as CIV1_STEAL,
 } from '@civ-clone/civ1-unit/RuleIds';
-import { UNITED_NATIONS_PACIFIED_RULE as CIV1_UNITED_NATIONS_PACIFIED } from '@civ-clone/civ1-wonder/RuleIds';
+import {
+  COMPUTER_BUILDS_NO_WONDER_RULE,
+  COMPUTER_WONDER_RULE,
+  UNITED_NATIONS_PACIFIED_RULE as CIV1_UNITED_NATIONS_PACIFIED,
+} from '@civ-clone/civ1-wonder/RuleIds';
 import {
   HYDRO_PLANT_SITE_RULE as CIV1_HYDRO_PLANT_SITE,
   POLLUTION_RULE as CIV1_POLLUTION,
@@ -195,6 +201,11 @@ const obsoleteBuilds = (game: Game): boolean | 'mixed' => {
     : 'mixed';
 };
 
+const COMPUTER_WONDER_RULES = [
+  COMPUTER_WONDER_RULE,
+  COMPUTER_BUILDS_NO_WONDER_RULE,
+];
+
 describe('registerRules', (): void => {
   it('should register against a game', (): void => {
     const game = new Game();
@@ -252,6 +263,9 @@ describe('registerRules', (): void => {
     expect(RANDOM_HUTS).to.equal('civ1-enhanced:random-huts');
     expect(ANY_HUT_OUTCOME).to.equal('civ1-enhanced:any-hut-outcome');
     expect(NO_CITY_DISASTERS).to.equal('civ1-enhanced:no-city-disasters');
+    expect(COMPUTER_PLAYERS_BUILD_WONDERS).to.equal(
+      'civ1-enhanced:computer-players-build-wonders'
+    );
     expect(game.ruleSets.get(ENHANCED)!.memberIds()).to.eql([
       HYDRO_PLANT_SITE,
       BARBARIAN_LEADER_RANSOM,
@@ -277,6 +291,7 @@ describe('registerRules', (): void => {
       RANDOM_HUTS,
       ANY_HUT_OUTCOME,
       NO_CITY_DISASTERS,
+      COMPUTER_PLAYERS_BUILD_WONDERS,
     ]);
     expect(game.ruleSets.get(RESEARCH_COST_BY_AGE)!.supersedes()).to.eql(
       byAge.map(([civ1Rule]) => civ1Rule)
@@ -440,6 +455,7 @@ describe('registerRules', (): void => {
       CIV1_PATTERNED_HUTS,
       ...Object.values(CIV1_SLOTS),
       ...DISASTER_RULES,
+      ...COMPUTER_WONDER_RULES,
     ]);
     superseded.forEach((id: string): void => {
       expect(game.rules.getById(id), id).not.to.be.null;
@@ -539,6 +555,12 @@ describe('registerRules', (): void => {
       ...DISASTER_RULES.map((id: string) => ({
         kind: 'unknown-superseded',
         ids: [NO_CITY_DISASTERS, id],
+        blocking: false,
+      })),
+      // civ-clone/web-renderer#174
+      ...COMPUTER_WONDER_RULES.map((id: string) => ({
+        kind: 'unknown-superseded',
+        ids: [COMPUTER_PLAYERS_BUILD_WONDERS, id],
         blocking: false,
       })),
     ]);
@@ -644,6 +666,7 @@ describe('registerRules', (): void => {
       { id: RANDOM_HUTS, value: false },
       { id: ANY_HUT_OUTCOME, value: false },
       { id: NO_CITY_DISASTERS, value: false },
+      { id: COMPUTER_PLAYERS_BUILD_WONDERS, value: false },
     ]);
     expect(restored.ruleSets.restore(choices)).to.eql([]);
     expect(restored.ruleSets.state(ENHANCED)).to.equal('off');
@@ -741,6 +764,38 @@ describe('registerRules', (): void => {
     game.ruleSets.set(ENHANCED, false);
 
     DISASTER_RULES.forEach((id: string): void => {
+      expect(enabled(game, id), id).to.equal(true);
+    });
+  });
+
+  // civ-clone/web-renderer#174: the computer players build their own Wonders, as they always have, on to start with;
+  //  unticked, or with the Enhanced rules unticked as a whole, they're given them and build none, as in v474.05.
+  it('has the computer players build their own Wonders, until it or the Enhanced rules are unticked', (): void => {
+    const game = loadGame(everyPackage);
+
+    expect(
+      game.ruleSets.get(COMPUTER_PLAYERS_BUILD_WONDERS)!.supersedes()
+    ).to.eql(COMPUTER_WONDER_RULES);
+    expect(
+      game.ruleSets.get(COMPUTER_PLAYERS_BUILD_WONDERS)!.memberIds()
+    ).to.eql([NO_COMPUTER_WONDER_RULE]);
+    expect(enabled(game, NO_COMPUTER_WONDER_RULE)).to.equal(true);
+    COMPUTER_WONDER_RULES.forEach((id: string): void => {
+      expect(game.rules.getById(id), id).not.to.be.null;
+      expect(enabled(game, id), id).to.equal(false);
+    });
+
+    game.ruleSets.set(COMPUTER_PLAYERS_BUILD_WONDERS, false);
+
+    expect(enabled(game, NO_COMPUTER_WONDER_RULE)).to.equal(false);
+    COMPUTER_WONDER_RULES.forEach((id: string): void => {
+      expect(enabled(game, id), id).to.equal(true);
+    });
+
+    game.ruleSets.set(COMPUTER_PLAYERS_BUILD_WONDERS, true);
+    game.ruleSets.set(ENHANCED, false);
+
+    COMPUTER_WONDER_RULES.forEach((id: string): void => {
       expect(enabled(game, id), id).to.equal(true);
     });
   });
