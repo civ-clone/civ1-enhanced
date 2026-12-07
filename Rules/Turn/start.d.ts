@@ -12,4 +12,9 @@ export declare const getRules: (game: LandUprisingGame) => Start[];
  *  no random number drawn for one.
  */
 export declare const getNoDisasterRules: () => Start[];
+/**
+ * In place of civ1-wonder's draw while `COMPUTER_PLAYERS_BUILD_WONDERS` is on (civ-clone/web-renderer#174): no Wonder
+ *  given, and no random number drawn for one.
+ */
+export declare const getNoComputerWonderRules: () => Start[];
 export default getRules;

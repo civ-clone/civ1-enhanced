@@ -46,6 +46,12 @@ export declare const LAND_UPRISING_RULE =
  * in force, as a set supersedes only while a rule beneath it is registered and on.
  */
 export declare const NO_DISASTER_RULE = 'civ1-enhanced:turn/start/no-disaster';
+/**
+ * No Wonder is given to a computer player (civ-clone/web-renderer#174). It does nothing itself: it is what holds
+ * `COMPUTER_PLAYERS_BUILD_WONDERS` in force, as a set supersedes only while a rule beneath it is registered and on.
+ */
+export declare const NO_COMPUTER_WONDER_RULE =
+  'civ1-enhanced:turn/start/no-computer-wonder';
 /** Every other leader is pacified towards the owner of the United Nations, a computer player's too. */
 export declare const UNITED_NATIONS_PACIFIED_RULE =
   'civ1-enhanced:player/pacified/united-nations';

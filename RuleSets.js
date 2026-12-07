@@ -2,7 +2,7 @@
 // The ids of the rule sets this package registers (civ-clone/web-renderer#954), for whatever switches them. Each is a
 //  departure from v474.05, and all are beneath `ENHANCED`, so a game can switch them as one.
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.NO_CITY_DISASTERS = exports.ANY_HUT_OUTCOME = exports.RANDOM_HUTS = exports.RANDOM_SPECIAL_RESOURCES = exports.COASTAL_WONDERS = exports.RAILROADS_FOR_EVERYONE = exports.RAILROADS_IN_CITIES = exports.BARBARIAN_ACTIVITY_LEVEL = exports.BARBARIAN_ACTIVITY = exports.STARTING_ADVANCES_COUNT = exports.RESEARCH_COST_BY_AGE = exports.AGES = exports.FIXED_RESEARCH_COSTS = exports.SETTLERS_WAIT_FOR_SIZE_TWO = exports.DEFECTORS_STAY_VETERAN = exports.SDI_DEFENSE_SPARES_CITIES = exports.EVEN_ADVANCE_STEALING = exports.UNITED_NATIONS_STOPS_COMPUTER_WARS = exports.BARBARIAN_UPRISINGS = exports.BARBARIAN_CITY_BUILDS = exports.POLLUTION_IN_EVERY_CITY = exports.CAPTURED_CITY_BUILD = exports.OBSOLETE_BUILDS = exports.BARBARIAN_LEADER_RANSOM = exports.HYDRO_PLANT_SITE = exports.ENHANCED = void 0;
+exports.COMPUTER_PLAYERS_BUILD_WONDERS = exports.NO_CITY_DISASTERS = exports.ANY_HUT_OUTCOME = exports.RANDOM_HUTS = exports.RANDOM_SPECIAL_RESOURCES = exports.COASTAL_WONDERS = exports.RAILROADS_FOR_EVERYONE = exports.RAILROADS_IN_CITIES = exports.BARBARIAN_ACTIVITY_LEVEL = exports.BARBARIAN_ACTIVITY = exports.STARTING_ADVANCES_COUNT = exports.RESEARCH_COST_BY_AGE = exports.AGES = exports.FIXED_RESEARCH_COSTS = exports.SETTLERS_WAIT_FOR_SIZE_TWO = exports.DEFECTORS_STAY_VETERAN = exports.SDI_DEFENSE_SPARES_CITIES = exports.EVEN_ADVANCE_STEALING = exports.UNITED_NATIONS_STOPS_COMPUTER_WARS = exports.BARBARIAN_UPRISINGS = exports.BARBARIAN_CITY_BUILDS = exports.POLLUTION_IN_EVERY_CITY = exports.CAPTURED_CITY_BUILD = exports.OBSOLETE_BUILDS = exports.BARBARIAN_LEADER_RANSOM = exports.HYDRO_PLANT_SITE = exports.ENHANCED = void 0;
 /** Every rule set of this package. */
 exports.ENHANCED = 'civ1-enhanced';
 /**
@@ -153,4 +153,11 @@ exports.ANY_HUT_OUTCOME = 'civ1-enhanced:any-hut-outcome';
  * the original's disasters strike, as they do in a game with Civ1's own rules.
  */
 exports.NO_CITY_DISASTERS = 'civ1-enhanced:no-city-disasters';
+/**
+ * The computer players build their own Wonders, as the game always has (civ-clone/web-renderer#174). v474.05's never
+ * choose one: each turn one of their cities may simply be given a Wonder, the more often the higher the level
+ * (civ1-wonder's `lib/computerWonder`). In place of both civ1-wonder's rules: the one that gives them, and the one
+ * that keeps Wonders from the computer players' cities. On to start with (Dom, 2026-12-07).
+ */
+exports.COMPUTER_PLAYERS_BUILD_WONDERS = 'civ1-enhanced:computer-players-build-wonders';
 //# sourceMappingURL=RuleSets.js.map

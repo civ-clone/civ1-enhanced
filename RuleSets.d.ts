@@ -161,3 +161,11 @@ export declare const ANY_HUT_OUTCOME = 'civ1-enhanced:any-hut-outcome';
  * the original's disasters strike, as they do in a game with Civ1's own rules.
  */
 export declare const NO_CITY_DISASTERS = 'civ1-enhanced:no-city-disasters';
+/**
+ * The computer players build their own Wonders, as the game always has (civ-clone/web-renderer#174). v474.05's never
+ * choose one: each turn one of their cities may simply be given a Wonder, the more often the higher the level
+ * (civ1-wonder's `lib/computerWonder`). In place of both civ1-wonder's rules: the one that gives them, and the one
+ * that keeps Wonders from the computer players' cities. On to start with (Dom, 2026-12-07).
+ */
+export declare const COMPUTER_PLAYERS_BUILD_WONDERS =
+  'civ1-enhanced:computer-players-build-wonders';

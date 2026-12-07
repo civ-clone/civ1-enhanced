@@ -201,3 +201,9 @@ switching those sets off there means no pollution and no uprisings at all, and t
   this set off, as in v474.05, a square's special and a Grassland's Shield are worked out from where the square is, the
   specials by a seed drawn for the game and saved with the world, and nothing is rolled. Switching it off part-way
   through a game leaves the features already rolled, until a square's terrain changes.
+- `civ1-enhanced:computer-players-build-wonders` (`COMPUTER_PLAYERS_BUILD_WONDERS`), on to start with: the computer
+  players build their own Wonders, as the game always has (civ-clone/web-renderer#174). It takes the place of
+  `civ1-wonder`'s `civ1-wonder:turn/start/computer-wonder` and `civ1-wonder:city/build/computer-builds-none`: with this
+  set off, as in v474.05, a computer player's city can't build a Wonder, and each turn one of their cities may be
+  given one instead, the more often the higher the level. `civ1-enhanced:turn/start/no-computer-wonder`, a rule that
+  does nothing, holds the set in force.

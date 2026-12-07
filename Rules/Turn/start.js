@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getNoDisasterRules = exports.getRules = void 0;
+exports.getNoComputerWonderRules = exports.getNoDisasterRules = exports.getRules = void 0;
 const landUprising_1 = require("@civ-clone/civ1-barbarians/lib/landUprising");
 const Criterion_1 = require("@civ-clone/core-rule/Criterion");
 const Effect_1 = require("@civ-clone/core-rule/Effect");
@@ -25,5 +25,13 @@ const getNoDisasterRules = () => [
     new Start_1.default(RuleIds_1.NO_DISASTER_RULE, new Effect_1.default(() => { })),
 ];
 exports.getNoDisasterRules = getNoDisasterRules;
+/**
+ * In place of civ1-wonder's draw while `COMPUTER_PLAYERS_BUILD_WONDERS` is on (civ-clone/web-renderer#174): no Wonder
+ *  given, and no random number drawn for one.
+ */
+const getNoComputerWonderRules = () => [
+    new Start_1.default(RuleIds_1.NO_COMPUTER_WONDER_RULE, new Effect_1.default(() => { })),
+];
+exports.getNoComputerWonderRules = getNoComputerWonderRules;
 exports.default = exports.getRules;
 //# sourceMappingURL=start.js.map
