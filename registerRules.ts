@@ -152,10 +152,16 @@ import {
 import {
   ANY_HUT_OUTCOME,
   COMPUTER_PLAYERS_BUILD_WONDERS,
+  CROWDING_KEEPS_CITY_SPACING,
   NO_CITY_DISASTERS,
   RANDOM_HUTS,
 } from './RuleSets';
 import { NO_COMPUTER_WONDER_RULE, NO_DISASTER_RULE } from './RuleIds';
+import {
+  CROWDS_PERSON_RULE,
+  CROWDS_PERSON_SPACED_RULE,
+} from '@civ-clone/simple-ai-client/RuleIds';
+import { getSpacedRules as crowdingKeepsSpacing } from '@civ-clone/simple-ai-client/Rules/Player/settles-here';
 import { DISASTER_RULES } from '@civ-clone/civ1-city-disaster/RuleIds';
 import { getAnyOutcomeRules as anyHutOutcomes } from '@civ-clone/civ1-goody-hut/Rules/GoodyHut/action';
 import hutDistribution from '@civ-clone/civ1-goody-hut/Rules/GoodyHut/distribution';
@@ -334,6 +340,14 @@ export const register = (game: Game): void => {
         COMPUTER_PLAYERS_BUILD_WONDERS,
         { supersedes: [COMPUTER_WONDER_RULE, COMPUTER_BUILDS_NO_WONDER_RULE] },
         NO_COMPUTER_WONDER_RULE
+      ),
+      // civ-clone/web-renderer#174: a computer player settling up against a person's city keeps 4 squares off, on to
+      //  start with (Dom, 2026-12-07), in place of v474.05's, which settles as near as 2 (simple-ai-client's). The
+      //  rule is simple-ai-client's own, which it leaves for a rule set to register.
+      new RuleSet(
+        CROWDING_KEEPS_CITY_SPACING,
+        { supersedes: [CROWDS_PERSON_RULE] },
+        CROWDS_PERSON_SPACED_RULE
       )
     )
   );
@@ -345,6 +359,14 @@ export const register = (game: Game): void => {
     ...playerResearchComplete(game),
     ...turnStart(game),
     ...getNoComputerWonderRules(),
+    ...crowdingKeepsSpacing(
+      game.difficulty,
+      game.clients,
+      game.playerResearch,
+      game.rules,
+      game.cities,
+      game.terrainFeatures
+    ),
     ...getNoDisasterRules(),
     ...unitDestroyed(game),
     // civ-clone/web-renderer#960

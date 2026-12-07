@@ -25,6 +25,7 @@ import {
   ANY_HUT_OUTCOME,
   NO_CITY_DISASTERS,
   COMPUTER_PLAYERS_BUILD_WONDERS,
+  CROWDING_KEEPS_CITY_SPACING,
 } from '../RuleSets';
 import { DISASTER_RULES } from '@civ-clone/civ1-city-disaster/RuleIds';
 // The Civ1 rules this package's sets change, and the rules they change them with (civ-clone/web-renderer#954).
@@ -201,6 +202,11 @@ const obsoleteBuilds = (game: Game): boolean | 'mixed' => {
     : 'mixed';
 };
 
+import {
+  CROWDS_PERSON_RULE,
+  CROWDS_PERSON_SPACED_RULE,
+} from '@civ-clone/simple-ai-client/RuleIds';
+
 const COMPUTER_WONDER_RULES = [
   COMPUTER_WONDER_RULE,
   COMPUTER_BUILDS_NO_WONDER_RULE,
@@ -292,6 +298,7 @@ describe('registerRules', (): void => {
       ANY_HUT_OUTCOME,
       NO_CITY_DISASTERS,
       COMPUTER_PLAYERS_BUILD_WONDERS,
+      CROWDING_KEEPS_CITY_SPACING,
     ]);
     expect(game.ruleSets.get(RESEARCH_COST_BY_AGE)!.supersedes()).to.eql(
       byAge.map(([civ1Rule]) => civ1Rule)
@@ -456,6 +463,7 @@ describe('registerRules', (): void => {
       ...Object.values(CIV1_SLOTS),
       ...DISASTER_RULES,
       ...COMPUTER_WONDER_RULES,
+      CROWDS_PERSON_RULE,
     ]);
     superseded.forEach((id: string): void => {
       expect(game.rules.getById(id), id).not.to.be.null;
@@ -563,6 +571,11 @@ describe('registerRules', (): void => {
         ids: [COMPUTER_PLAYERS_BUILD_WONDERS, id],
         blocking: false,
       })),
+      {
+        kind: 'unknown-superseded',
+        ids: [CROWDING_KEEPS_CITY_SPACING, CROWDS_PERSON_RULE],
+        blocking: false,
+      },
     ]);
     expect((): void => game.ruleSets.check()).not.to.throw();
   });
@@ -667,6 +680,7 @@ describe('registerRules', (): void => {
       { id: ANY_HUT_OUTCOME, value: false },
       { id: NO_CITY_DISASTERS, value: false },
       { id: COMPUTER_PLAYERS_BUILD_WONDERS, value: false },
+      { id: CROWDING_KEEPS_CITY_SPACING, value: false },
     ]);
     expect(restored.ruleSets.restore(choices)).to.eql([]);
     expect(restored.ruleSets.state(ENHANCED)).to.equal('off');
@@ -715,6 +729,7 @@ describe('registerRules', (): void => {
         'civ1-unit',
         'civ1-wonder',
         'civ1-world',
+        'simple-ai-client',
       ]);
     });
 
@@ -798,5 +813,40 @@ describe('registerRules', (): void => {
     COMPUTER_WONDER_RULES.forEach((id: string): void => {
       expect(enabled(game, id), id).to.equal(true);
     });
+  });
+
+  // civ-clone/web-renderer#174: a computer player settling up against a person's city keeps 4 squares off, on to start
+  //  with; unticked, or with the Enhanced rules unticked as a whole, it settles as near as v474.05's.
+  it('has crowding keep 4 squares off, until it or the Enhanced rules are unticked', (): void => {
+    const game = loadGame(everyPackage);
+
+    expect(game.ruleSets.get(CROWDING_KEEPS_CITY_SPACING)!.supersedes()).to.eql(
+      [CROWDS_PERSON_RULE]
+    );
+    expect(game.ruleSets.get(CROWDING_KEEPS_CITY_SPACING)!.memberIds()).to.eql([
+      CROWDS_PERSON_SPACED_RULE,
+    ]);
+    expect(
+      [CROWDS_PERSON_SPACED_RULE, CROWDS_PERSON_RULE].map((id: string) =>
+        enabled(game, id)
+      )
+    ).to.eql([true, false]);
+
+    game.ruleSets.set(CROWDING_KEEPS_CITY_SPACING, false);
+
+    expect(
+      [CROWDS_PERSON_SPACED_RULE, CROWDS_PERSON_RULE].map((id: string) =>
+        enabled(game, id)
+      )
+    ).to.eql([false, true]);
+
+    game.ruleSets.set(CROWDING_KEEPS_CITY_SPACING, true);
+    game.ruleSets.set(ENHANCED, false);
+
+    expect(
+      [CROWDS_PERSON_SPACED_RULE, CROWDS_PERSON_RULE].map((id: string) =>
+        enabled(game, id)
+      )
+    ).to.eql([false, true]);
   });
 });

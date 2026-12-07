@@ -24,7 +24,8 @@ export type Civ1Package =
   | 'civ1-science'
   | 'civ1-unit'
   | 'civ1-wonder'
-  | 'civ1-world';
+  | 'civ1-world'
+  | 'simple-ai-client';
 
 export type Package = Civ1Package | 'civ1-enhanced';
 
@@ -53,6 +54,10 @@ const registers: { [name in Package]: (game: Game) => void } = {
   //  game, which other tests use.
   'civ1-world': (game: Game): void =>
     require('@civ-clone/civ1-world/registerRules').register(game),
+  // The computer players' own rules, one of which `CROWDING_KEEPS_CITY_SPACING` takes the place of
+  //  (civ-clone/web-renderer#174). Required only when asked for, as `civ1-world` is.
+  'simple-ai-client': (game: Game): void =>
+    require('@civ-clone/simple-ai-client/registerRules').register(game),
 };
 
 /** The order the plugin loader registers packages in: by name. */
@@ -81,6 +86,8 @@ export const everyPackage: Civ1Package[] = [
   // civ-clone/web-renderer#1630, #655: only here, as a world it builds draws for its huts.
   'civ1-goody-hut',
   'civ1-science',
+  // civ-clone/web-renderer#174
+  'simple-ai-client',
 ];
 
 /**

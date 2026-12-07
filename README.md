@@ -207,3 +207,9 @@ switching those sets off there means no pollution and no uprisings at all, and t
   set off, as in v474.05, a computer player's city can't build a Wonder while a person is playing, and each turn one
   of their cities may be given one instead, the more often the higher the level. `civ1-enhanced:turn/start/no-computer-wonder`, a rule that
   does nothing, holds the set in force.
+- `civ1-enhanced:crowding-keeps-city-spacing` (`CROWDING_KEEPS_CITY_SPACING`), on to start with: a computer player
+  that settles up against the city of a person who knows more advances keeps 4 squares off, a square less than its
+  cities otherwise keep (civ-clone/web-renderer#174). Its member is `simple-ai-client`'s own
+  `simple-ai-client:player/settles-here/person-ahead-spaced`, which `simple-ai-client` leaves for a rule set to
+  register. It takes the place of `simple-ai-client:player/settles-here/person-ahead`: with this set off, as in
+  v474.05, they settle as near as 2 squares, on a site the better the nearer it is.

@@ -69,7 +69,9 @@ const RuleSets_10 = require("./RuleSets");
 const RuleIds_19 = require("@civ-clone/civ1-goody-hut/RuleIds");
 const RuleSets_11 = require("./RuleSets");
 const RuleIds_20 = require("./RuleIds");
-const RuleIds_21 = require("@civ-clone/civ1-city-disaster/RuleIds");
+const RuleIds_21 = require("@civ-clone/simple-ai-client/RuleIds");
+const settles_here_1 = require("@civ-clone/simple-ai-client/Rules/Player/settles-here");
+const RuleIds_22 = require("@civ-clone/civ1-city-disaster/RuleIds");
 const action_1 = require("@civ-clone/civ1-goody-hut/Rules/GoodyHut/action");
 const distribution_1 = require("@civ-clone/civ1-goody-hut/Rules/GoodyHut/distribution");
 const built_2 = require("@civ-clone/civ1-goody-hut/Rules/World/built");
@@ -127,11 +129,15 @@ const register = (game) => {
     new RuleSet_1.default(RuleSets_11.ANY_HUT_OUTCOME, { supersedes: Object.values(RuleIds_19.SLOT_RULES) }, ...Object.values(RuleIds_19.ANY_OUTCOME_RULES)), 
     // civ-clone/web-renderer#150: no city disasters, as the game had none before, on to start with, in place of
     //  v474.05's (civ1-city-disaster's).
-    new RuleSet_1.default(RuleSets_11.NO_CITY_DISASTERS, { supersedes: RuleIds_21.DISASTER_RULES }, RuleIds_20.NO_DISASTER_RULE), 
+    new RuleSet_1.default(RuleSets_11.NO_CITY_DISASTERS, { supersedes: RuleIds_22.DISASTER_RULES }, RuleIds_20.NO_DISASTER_RULE), 
     // civ-clone/web-renderer#174: the computer players build their own Wonders, as they always have, on to start
     //  with (Dom, 2026-12-07), in place of v474.05's, who are given theirs and build none (civ1-wonder's).
-    new RuleSet_1.default(RuleSets_11.COMPUTER_PLAYERS_BUILD_WONDERS, { supersedes: [RuleIds_7.COMPUTER_WONDER_RULE, RuleIds_7.COMPUTER_BUILDS_NO_WONDER_RULE] }, RuleIds_20.NO_COMPUTER_WONDER_RULE)));
-    game.rules.register(...(0, build_1.default)(game), ...(0, captured_1.default)(game), ...(0, processYield_1.default)(game), ...(0, researchComplete_1.default)(game), ...(0, start_1.default)(game), ...(0, start_1.getNoComputerWonderRules)(), ...(0, start_1.getNoDisasterRules)(), ...(0, destroyed_1.default)(game), 
+    new RuleSet_1.default(RuleSets_11.COMPUTER_PLAYERS_BUILD_WONDERS, { supersedes: [RuleIds_7.COMPUTER_WONDER_RULE, RuleIds_7.COMPUTER_BUILDS_NO_WONDER_RULE] }, RuleIds_20.NO_COMPUTER_WONDER_RULE), 
+    // civ-clone/web-renderer#174: a computer player settling up against a person's city keeps 4 squares off, on to
+    //  start with (Dom, 2026-12-07), in place of v474.05's, which settles as near as 2 (simple-ai-client's). The
+    //  rule is simple-ai-client's own, which it leaves for a rule set to register.
+    new RuleSet_1.default(RuleSets_11.CROWDING_KEEPS_CITY_SPACING, { supersedes: [RuleIds_21.CROWDS_PERSON_RULE] }, RuleIds_21.CROWDS_PERSON_SPACED_RULE)));
+    game.rules.register(...(0, build_1.default)(game), ...(0, captured_1.default)(game), ...(0, processYield_1.default)(game), ...(0, researchComplete_1.default)(game), ...(0, start_1.default)(game), ...(0, start_1.getNoComputerWonderRules)(), ...(0, settles_here_1.getSpacedRules)(game.difficulty, game.clients, game.playerResearch, game.rules, game.cities, game.terrainFeatures), ...(0, start_1.getNoDisasterRules)(), ...(0, destroyed_1.default)(game), 
     // civ-clone/web-renderer#960
     ...(0, pacified_1.default)(game), ...(0, technologyStolen_1.default)(game), ...(0, detonated_1.default)(game), ...(0, transferred_1.default)(game), 
     // civ-clone/web-renderer#959

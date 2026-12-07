@@ -35,6 +35,9 @@ const registers = {
     // Required only when asked for, as `civ1-science` is: importing `registerRules` registers its rules into the default
     //  game, which other tests use.
     'civ1-world': (game) => require('@civ-clone/civ1-world/registerRules').register(game),
+    // The computer players' own rules, one of which `CROWDING_KEEPS_CITY_SPACING` takes the place of
+    //  (civ-clone/web-renderer#174). Required only when asked for, as `civ1-world` is.
+    'simple-ai-client': (game) => require('@civ-clone/simple-ai-client/registerRules').register(game),
 };
 /** The order the plugin loader registers packages in: by name. */
 exports.pluginOrder = Object.keys(registers).sort();
@@ -58,6 +61,8 @@ exports.everyPackage = [
     // civ-clone/web-renderer#1630, #655: only here, as a world it builds draws for its huts.
     'civ1-goody-hut',
     'civ1-science',
+    // civ-clone/web-renderer#174
+    'simple-ai-client',
 ];
 /**
  * A game with the Civ1 packages named (all of them unless told otherwise) and this one registered against it, in the
