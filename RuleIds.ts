@@ -160,3 +160,7 @@ export const COASTAL_WONDER_RULES = {
     'civ1-enhanced:city/build/coastal-wonder/magellans-expedition',
   DarwinsVoyage: 'civ1-enhanced:city/build/coastal-wonder/darwins-voyage',
 };
+
+/** An empire splits when it outranks whoever took its capital, a person's empire too. */
+export const CIVIL_WAR_OUTRANKS_CAPTOR_RULE =
+  'civ1-enhanced:civil-war/outranks-captor';

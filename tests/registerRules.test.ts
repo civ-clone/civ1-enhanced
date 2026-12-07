@@ -26,7 +26,10 @@ import {
   NO_CITY_DISASTERS,
   COMPUTER_PLAYERS_BUILD_WONDERS,
   CROWDING_KEEPS_CITY_SPACING,
+  CIVIL_WAR_BY_CAPTOR,
 } from '../RuleSets';
+import { CIVIL_WAR_WHOSE_RULES } from '@civ-clone/civ1-game-end/RuleIds';
+import { CIVIL_WAR_OUTRANKS_CAPTOR_RULE } from '../RuleIds';
 import { DISASTER_RULES } from '@civ-clone/civ1-city-disaster/RuleIds';
 // The Civ1 rules this package's sets change, and the rules they change them with (civ-clone/web-renderer#954).
 import { Game } from '@civ-clone/core-game/Game';
@@ -299,6 +302,7 @@ describe('registerRules', (): void => {
       NO_CITY_DISASTERS,
       COMPUTER_PLAYERS_BUILD_WONDERS,
       CROWDING_KEEPS_CITY_SPACING,
+      CIVIL_WAR_BY_CAPTOR,
     ]);
     expect(game.ruleSets.get(RESEARCH_COST_BY_AGE)!.supersedes()).to.eql(
       byAge.map(([civ1Rule]) => civ1Rule)
@@ -464,6 +468,7 @@ describe('registerRules', (): void => {
       ...DISASTER_RULES,
       ...COMPUTER_WONDER_RULES,
       CROWDS_PERSON_RULE,
+      ...CIVIL_WAR_WHOSE_RULES,
     ]);
     superseded.forEach((id: string): void => {
       expect(game.rules.getById(id), id).not.to.be.null;
@@ -576,6 +581,12 @@ describe('registerRules', (): void => {
         ids: [CROWDING_KEEPS_CITY_SPACING, CROWDS_PERSON_RULE],
         blocking: false,
       },
+      // civ-clone/web-renderer#125
+      ...CIVIL_WAR_WHOSE_RULES.map((id: string) => ({
+        kind: 'unknown-superseded',
+        ids: [CIVIL_WAR_BY_CAPTOR, id],
+        blocking: false,
+      })),
     ]);
     expect((): void => game.ruleSets.check()).not.to.throw();
   });
@@ -681,6 +692,7 @@ describe('registerRules', (): void => {
       { id: NO_CITY_DISASTERS, value: false },
       { id: COMPUTER_PLAYERS_BUILD_WONDERS, value: false },
       { id: CROWDING_KEEPS_CITY_SPACING, value: false },
+      { id: CIVIL_WAR_BY_CAPTOR, value: false },
     ]);
     expect(restored.ruleSets.restore(choices)).to.eql([]);
     expect(restored.ruleSets.state(ENHANCED)).to.equal('off');
@@ -724,6 +736,7 @@ describe('registerRules', (): void => {
         'civ1-city-disaster',
         'civ1-city-improvement',
         'civ1-enhanced',
+        'civ1-game-end',
         'civ1-goody-hut',
         'civ1-science',
         'civ1-unit',
@@ -848,5 +861,32 @@ describe('registerRules', (): void => {
         enabled(game, id)
       )
     ).to.eql([false, true]);
+  });
+
+  // civ-clone/web-renderer#125: an empire splits when it outranks whoever took its capital, on to start with; unticked,
+  //  or with the Enhanced rules unticked as a whole, only a computer player's does, when it outranks the person.
+  it("has an empire split by its captor's rank, until it or the Enhanced rules are unticked", (): void => {
+    const game = loadGame(everyPackage),
+      states = (): boolean[] =>
+        [CIVIL_WAR_OUTRANKS_CAPTOR_RULE, ...CIVIL_WAR_WHOSE_RULES].map(
+          (id: string) => enabled(game, id)
+        );
+
+    expect(game.ruleSets.get(CIVIL_WAR_BY_CAPTOR)!.supersedes()).to.eql(
+      CIVIL_WAR_WHOSE_RULES
+    );
+    expect(game.ruleSets.get(CIVIL_WAR_BY_CAPTOR)!.memberIds()).to.eql([
+      CIVIL_WAR_OUTRANKS_CAPTOR_RULE,
+    ]);
+    expect(states()).to.eql([true, false, false]);
+
+    game.ruleSets.set(CIVIL_WAR_BY_CAPTOR, false);
+
+    expect(states()).to.eql([false, true, true]);
+
+    game.ruleSets.set(CIVIL_WAR_BY_CAPTOR, true);
+    game.ruleSets.set(ENHANCED, false);
+
+    expect(states()).to.eql([false, true, true]);
   });
 });

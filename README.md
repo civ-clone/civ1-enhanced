@@ -213,3 +213,10 @@ switching those sets off there means no pollution and no uprisings at all, and t
   `simple-ai-client:player/settles-here/person-ahead-spaced`, which `simple-ai-client` leaves for a rule set to
   register. It takes the place of `simple-ai-client:player/settles-here/person-ahead`: with this set off, as in
   v474.05, they settle as near as 2 squares, on a site the better the nearer it is.
+- `civ1-enhanced:civil-war-by-captor` (`CIVIL_WAR_BY_CAPTOR`), on to start with: an empire splits in civil war when it
+  outranks whoever took its capital, a person's empire too, as the manual has it (civ-clone/web-renderer#125):
+  `civ1-enhanced:civil-war/outranks-captor`, a `base-civil-war` `CivilWar` rule. It takes the place of `civ1-game-end`'s
+  `civ1-game-end:civil-war/computer-player` and `civ1-game-end:civil-war/outranks-the-person` (`CIVIL_WAR_WHOSE_RULES`): with this
+  set off, as in v474.05, only a computer player's empire splits, and only when it outranks the person playing,
+  whoever took the capital. The other conditions are `civ1-game-end`'s either way: the Palace city, taken by conquest,
+  of an empire of more than 4 cities.

@@ -20,6 +20,7 @@ export type Civ1Package =
   | 'civ1-city'
   | 'civ1-city-disaster'
   | 'civ1-city-improvement'
+  | 'civ1-game-end'
   | 'civ1-goody-hut'
   | 'civ1-science'
   | 'civ1-unit'
@@ -38,6 +39,10 @@ const registers: { [name in Package]: (game: Game) => void } = {
     require('@civ-clone/civ1-city-disaster/registerRules').register(game),
   'civ1-city-improvement': registerCityImprovement,
   'civ1-enhanced': registerEnhanced,
+  // The civil war's rules, two of which `CIVIL_WAR_BY_CAPTOR` takes the place of (civ-clone/web-renderer#125).
+  //  Required only when asked for, as `civ1-world` is.
+  'civ1-game-end': (game: Game): void =>
+    require('@civ-clone/civ1-game-end/registerRules').register(game),
   // Required only when asked for, as `civ1-world` is: importing `registerRules` registers its rules into the default
   //  game, which other tests use.
   'civ1-goody-hut': (game: Game): void =>
@@ -83,6 +88,8 @@ export const everyPackage: Civ1Package[] = [
   ...civ1Packages,
   // civ-clone/web-renderer#150
   'civ1-city-disaster',
+  // civ-clone/web-renderer#125
+  'civ1-game-end',
   // civ-clone/web-renderer#1630, #655: only here, as a world it builds draws for its huts.
   'civ1-goody-hut',
   'civ1-science',
