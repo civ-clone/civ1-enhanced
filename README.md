@@ -218,5 +218,6 @@ switching those sets off there means no pollution and no uprisings at all, and t
   `civ1-enhanced:civil-war/outranks-captor`, a `base-civil-war` `CivilWar` rule. It takes the place of `civ1-game-end`'s
   `civ1-game-end:civil-war/computer-player` and `civ1-game-end:civil-war/outranks-the-person` (`CIVIL_WAR_WHOSE_RULES`): with this
   set off, as in v474.05, only a computer player's empire splits, and only when it outranks the person playing,
-  whoever took the capital. The other conditions are `civ1-game-end`'s either way: the Palace city, taken by conquest,
+  whoever took the capital. The barbarians have no rating, so an empire always outranks them. The other conditions are
+  `civ1-game-end`'s either way: the Palace city, taken by conquest,
   of an empire of more than 4 cities.

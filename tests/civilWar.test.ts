@@ -1,4 +1,5 @@
 import { CIVIL_WAR_OUTRANKS_CAPTOR_RULE } from '../RuleIds';
+import Barbarian from '@civ-clone/base-civilization-barbarian/Barbarian';
 import City from '@civ-clone/core-city/City';
 import CityGrowth from '@civ-clone/core-city-growth/CityGrowth';
 import Client from '@civ-clone/core-client/Client';
@@ -79,6 +80,20 @@ describe('civil war by the captor', (): void => {
     player(500, true);
 
     expect(breaksOut(capital, captor, loser, game.rules)).to.equal(true);
+  });
+
+  it('splits an empire whose capital the barbarians take, who have no rating, and never the barbarians', async (): Promise<void> => {
+    const { city, game, player } = await setUp(),
+      loser = player(1),
+      barbarians = player(500),
+      capital = city(barbarians, 0, 1);
+
+    Object.assign(barbarians, {
+      civilization: () => Object.create(Barbarian.prototype),
+    });
+
+    expect(breaksOut(capital, barbarians, loser, game.rules)).to.equal(true);
+    expect(breaksOut(capital, loser, barbarians, game.rules)).to.equal(false);
   });
 
   it('spares an empire its captor outranks, rating the capital as the loser’s still', async (): Promise<void> => {
