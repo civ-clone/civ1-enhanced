@@ -135,6 +135,7 @@ import {
   PATTERNED_TERRAIN_CHANGED,
   TO_FOREST,
   TO_GRASSLAND,
+  WARMED,
   getRandomFeatureRules,
 } from '@civ-clone/civ1-world/Rules/Tile/terrain-changed';
 import randomFeatures, {
@@ -327,7 +328,8 @@ export const register = (game: Game): void => {
         ...Object.keys(FEATURE_RULES),
         FOREST_TO_PLAINS,
         TO_FOREST,
-        TO_GRASSLAND
+        TO_GRASSLAND,
+        WARMED
       ),
       // civ-clone/web-renderer#1630: today's huts, placed at random, so on to start with (Dom, 2026-12-06).
       //  civ1-goody-hut's own rules, which it no longer registers, in place of its patterned one.
