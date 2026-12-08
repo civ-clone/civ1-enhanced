@@ -185,7 +185,7 @@ import {
 import { RANDOM_STARTING_ADVANCES } from './RuleSets';
 // civ-clone/web-renderer#1746
 import { DIPLOMATS_MEET_AS_AT_BORDERS } from './RuleSets';
-import { DIPLOMAT_AUDIENCE_RULE } from '@civ-clone/civ1-diplomacy/Rules/Unit/leader-met';
+import { DIPLOMAT_AUDIENCE_RULE } from '@civ-clone/civ1-diplomacy/RuleIds';
 import { DIPLOMAT_MEETING_RULE } from './RuleIds';
 import diplomatMeeting from './Rules/Unit/leaderMet';
 import { START_HANDICAP_RULE } from '@civ-clone/civ1-player/RuleIds';

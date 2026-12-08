@@ -117,7 +117,7 @@ import {
 } from '@civ-clone/civ1-science/RuleIds';
 import { START_HANDICAP_RULE as CIV1_START_HANDICAP } from '@civ-clone/civ1-player/RuleIds';
 import { STARTING_ADVANCES_RULE } from '@civ-clone/civ1-science/RuleIds';
-import { DIPLOMAT_AUDIENCE_RULE } from '@civ-clone/civ1-diplomacy/Rules/Unit/leader-met';
+import { DIPLOMAT_AUDIENCE_RULE } from '@civ-clone/civ1-diplomacy/RuleIds';
 import { DIPLOMAT_MEETING_RULE } from '../RuleIds';
 
 // Each set that takes the place of a Civ1 rule, the rule it takes the place of, and its own: all on to start with.
