@@ -183,6 +183,11 @@ import {
   getStartingAdvancesRules as randomStartingAdvances,
 } from '@civ-clone/civ1-science/Rules/Player/added';
 import { RANDOM_STARTING_ADVANCES } from './RuleSets';
+// civ-clone/web-renderer#1746
+import { DIPLOMATS_MEET_AS_AT_BORDERS } from './RuleSets';
+import { DIPLOMAT_AUDIENCE_RULE } from '@civ-clone/civ1-diplomacy/RuleIds';
+import { DIPLOMAT_MEETING_RULE } from './RuleIds';
+import diplomatMeeting from './Rules/Unit/leaderMet';
 import { START_HANDICAP_RULE } from '@civ-clone/civ1-player/RuleIds';
 
 export const register = (game: Game): void => {
@@ -387,11 +392,21 @@ export const register = (game: Game): void => {
         RANDOM_STARTING_ADVANCES,
         { supersedes: [START_HANDICAP_RULE] },
         STARTING_ADVANCES_RULE
+      ),
+      // civ-clone/web-renderer#1746: today's meeting with a leader, so on to start with (Dom, 2026-12-08). It only
+      //  stands in the place of civ1-diplomacy's rule: without the Diplomat's request noted, the meeting is held as
+      //  any other.
+      new RuleSet(
+        DIPLOMATS_MEET_AS_AT_BORDERS,
+        { supersedes: [DIPLOMAT_AUDIENCE_RULE] },
+        DIPLOMAT_MEETING_RULE
       )
     )
   );
 
   game.rules.register(
+    // civ-clone/web-renderer#1746
+    ...diplomatMeeting(),
     ...cityBuild(game),
     ...cityCaptured(game),
     ...cityProcessYield(game),

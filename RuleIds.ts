@@ -168,3 +168,6 @@ export const CIVIL_WAR_OUTRANKS_CAPTOR_RULE =
 /** Every player pays their city improvements' upkeep, a computer player too. */
 export const EVERYONE_PAYS_UPKEEP_RULE =
   'civ1-enhanced:player/pays-upkeep/everyone';
+
+/** A Diplomat's meeting with a leader is held as any meeting: no audience is noted. */
+export const DIPLOMAT_MEETING_RULE = 'civ1-enhanced:unit/leader-met/meeting';

@@ -29,6 +29,7 @@ import {
   CIVIL_WAR_BY_CAPTOR,
   COMPUTER_PLAYERS_PAY_UPKEEP,
   RANDOM_STARTING_ADVANCES,
+  DIPLOMATS_MEET_AS_AT_BORDERS,
 } from '../RuleSets';
 import { CIVIL_WAR_WHOSE_RULES } from '@civ-clone/civ1-game-end/RuleIds';
 import { CIVIL_WAR_OUTRANKS_CAPTOR_RULE } from '../RuleIds';
@@ -116,6 +117,8 @@ import {
 } from '@civ-clone/civ1-science/RuleIds';
 import { START_HANDICAP_RULE as CIV1_START_HANDICAP } from '@civ-clone/civ1-player/RuleIds';
 import { STARTING_ADVANCES_RULE } from '@civ-clone/civ1-science/RuleIds';
+import { DIPLOMAT_AUDIENCE_RULE } from '@civ-clone/civ1-diplomacy/RuleIds';
+import { DIPLOMAT_MEETING_RULE } from '../RuleIds';
 
 // Each set that takes the place of a Civ1 rule, the rule it takes the place of, and its own: all on to start with.
 const replacements: [string, string, string][] = [
@@ -158,6 +161,8 @@ const replacements: [string, string, string][] = [
   // civ-clone/web-renderer#1646: civ1-science's random starting advances, which it no longer registers, in place of
   //  civ1-player's start handicap.
   [RANDOM_STARTING_ADVANCES, CIV1_START_HANDICAP, STARTING_ADVANCES_RULE],
+  // civ-clone/web-renderer#1746
+  [DIPLOMATS_MEET_AS_AT_BORDERS, DIPLOMAT_AUDIENCE_RULE, DIPLOMAT_MEETING_RULE],
 ];
 
 // The random huts' members: the rule that places them, and where it may.
@@ -314,6 +319,7 @@ describe('registerRules', (): void => {
       CIVIL_WAR_BY_CAPTOR,
       COMPUTER_PLAYERS_PAY_UPKEEP,
       RANDOM_STARTING_ADVANCES,
+      DIPLOMATS_MEET_AS_AT_BORDERS,
     ]);
     expect(game.ruleSets.get(RESEARCH_COST_BY_AGE)!.supersedes()).to.eql(
       byAge.map(([civ1Rule]) => civ1Rule)
@@ -481,6 +487,7 @@ describe('registerRules', (): void => {
       CROWDS_PERSON_RULE,
       ...CIVIL_WAR_WHOSE_RULES,
       CIV1_START_HANDICAP,
+      DIPLOMAT_AUDIENCE_RULE,
     ]);
     superseded.forEach((id: string): void => {
       expect(game.rules.getById(id), id).not.to.be.null;
@@ -605,6 +612,12 @@ describe('registerRules', (): void => {
         ids: [RANDOM_STARTING_ADVANCES, CIV1_START_HANDICAP],
         blocking: false,
       },
+      // civ-clone/web-renderer#1746
+      {
+        kind: 'unknown-superseded',
+        ids: [DIPLOMATS_MEET_AS_AT_BORDERS, DIPLOMAT_AUDIENCE_RULE],
+        blocking: false,
+      },
     ]);
     expect((): void => game.ruleSets.check()).not.to.throw();
   });
@@ -713,6 +726,7 @@ describe('registerRules', (): void => {
       { id: CIVIL_WAR_BY_CAPTOR, value: false },
       { id: COMPUTER_PLAYERS_PAY_UPKEEP, value: false },
       { id: RANDOM_STARTING_ADVANCES, value: false },
+      { id: DIPLOMATS_MEET_AS_AT_BORDERS, value: false },
     ]);
     expect(restored.ruleSets.restore(choices)).to.eql([]);
     expect(restored.ruleSets.state(ENHANCED)).to.equal('off');
@@ -755,6 +769,7 @@ describe('registerRules', (): void => {
         'civ1-city',
         'civ1-city-disaster',
         'civ1-city-improvement',
+        'civ1-diplomacy',
         'civ1-enhanced',
         'civ1-game-end',
         'civ1-goody-hut',

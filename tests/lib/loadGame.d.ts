@@ -6,6 +6,7 @@ export type Civ1Package =
   | 'civ1-city'
   | 'civ1-city-disaster'
   | 'civ1-city-improvement'
+  | 'civ1-diplomacy'
   | 'civ1-game-end'
   | 'civ1-goody-hut'
   | 'civ1-player'
