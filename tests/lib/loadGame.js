@@ -13,7 +13,7 @@ const registerRules_4 = require("../../registerRules");
 const registerRules_5 = require("@civ-clone/civ1-unit/registerRules");
 const registerRules_6 = require("@civ-clone/civ1-wonder/registerRules");
 const RuleIds_1 = require("@civ-clone/civ1-goody-hut/RuleIds");
-const added_1 = require("@civ-clone/civ1-science/Rules/Player/added");
+const RuleIds_2 = require("@civ-clone/civ1-science/RuleIds");
 const registers = {
     'civ1-barbarians': registerRules_1.default,
     'civ1-city': registerRules_2.default,
@@ -99,7 +99,7 @@ const loadGame = (packages = exports.civ1Packages, order = exports.pluginOrder, 
     // Without civ1-science no player has research, which no game is without: civ1-science's random starting advances,
     //  which this package registers, are switched off for good, as the huts are (civ-clone/web-renderer#1646).
     if (!packages.includes('civ1-science')) {
-        (_a = game.rules.getById(added_1.STARTING_ADVANCES_RULE)) === null || _a === void 0 ? void 0 : _a.disable();
+        (_a = game.rules.getById(RuleIds_2.STARTING_ADVANCES_RULE)) === null || _a === void 0 ? void 0 : _a.disable();
     }
     return game;
 };

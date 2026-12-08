@@ -1,9 +1,8 @@
 import { RANDOM_STARTING_ADVANCES } from '../RuleSets';
 import Player from '@civ-clone/core-player/Player';
-import { STARTING_ADVANCES_RULE } from '@civ-clone/civ1-science/Rules/Player/added';
-import seated, {
-  START_HANDICAP_RULE,
-} from '@civ-clone/civ1-player/Rules/Players/seated';
+import { STARTING_ADVANCES_RULE } from '@civ-clone/civ1-science/RuleIds';
+import { START_HANDICAP_RULE } from '@civ-clone/civ1-player/RuleIds';
+import seated from '@civ-clone/civ1-player/Rules/Players/seated';
 import { Game } from '@civ-clone/core-game/Game';
 import { expect } from 'chai';
 import loadGame, { pluginOrder } from './lib/loadGame';

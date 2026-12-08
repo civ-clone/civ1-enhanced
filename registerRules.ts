@@ -182,7 +182,7 @@ import {
   getStartingAdvancesRules as randomStartingAdvances,
 } from '@civ-clone/civ1-science/Rules/Player/added';
 import { RANDOM_STARTING_ADVANCES } from './RuleSets';
-import { START_HANDICAP_RULE } from '@civ-clone/civ1-player/Rules/Players/seated';
+import { START_HANDICAP_RULE } from '@civ-clone/civ1-player/RuleIds';
 
 export const register = (game: Game): void => {
   // The ids superseded are imported from their packages, so renaming one breaks this build rather than leaving both

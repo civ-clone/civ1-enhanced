@@ -113,8 +113,8 @@ import {
   COST_RULE as CIV1_COST,
   RATE_MULTIPLIER_RULE as CIV1_RATE_MULTIPLIER,
 } from '@civ-clone/civ1-science/RuleIds';
-import { START_HANDICAP_RULE as CIV1_START_HANDICAP } from '@civ-clone/civ1-player/Rules/Players/seated';
-import { STARTING_ADVANCES_RULE } from '@civ-clone/civ1-science/Rules/Player/added';
+import { START_HANDICAP_RULE as CIV1_START_HANDICAP } from '@civ-clone/civ1-player/RuleIds';
+import { STARTING_ADVANCES_RULE } from '@civ-clone/civ1-science/RuleIds';
 
 // Each set that takes the place of a Civ1 rule, the rule it takes the place of, and its own: all on to start with.
 const replacements: [string, string, string][] = [

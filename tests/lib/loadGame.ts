@@ -13,7 +13,7 @@ import {
   DISTRIBUTION_RULES,
   RANDOM_HUTS_RULE,
 } from '@civ-clone/civ1-goody-hut/RuleIds';
-import { STARTING_ADVANCES_RULE } from '@civ-clone/civ1-science/Rules/Player/added';
+import { STARTING_ADVANCES_RULE } from '@civ-clone/civ1-science/RuleIds';
 
 /** The Civ1 packages whose rules this one's sets change, or whose entries they read. */
 export type Civ1Package =

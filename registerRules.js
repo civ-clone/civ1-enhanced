@@ -81,7 +81,7 @@ const built_2 = require("@civ-clone/civ1-goody-hut/Rules/World/built");
 // civ-clone/web-renderer#1646
 const added_1 = require("@civ-clone/civ1-science/Rules/Player/added");
 const RuleSets_12 = require("./RuleSets");
-const seated_1 = require("@civ-clone/civ1-player/Rules/Players/seated");
+const RuleIds_24 = require("@civ-clone/civ1-player/RuleIds");
 const register = (game) => {
     // The ids superseded are imported from their packages, so renaming one breaks this build rather than leaving both
     //  rules running. The sets before their rules, so each rule is switched as it arrives: the Hydro Plant's starts off.
@@ -155,7 +155,7 @@ const register = (game) => {
     // civ-clone/web-renderer#1646: today's random starting advances, so on to start with (Dom, 2026-12-08), in place
     //  of v474.05's help for the poorer starts (civ1-player's). The rule is civ1-science's own, which it no longer
     //  registers.
-    new RuleSet_1.default(RuleSets_12.RANDOM_STARTING_ADVANCES, { supersedes: [seated_1.START_HANDICAP_RULE] }, added_1.STARTING_ADVANCES_RULE)));
+    new RuleSet_1.default(RuleSets_12.RANDOM_STARTING_ADVANCES, { supersedes: [RuleIds_24.START_HANDICAP_RULE] }, added_1.STARTING_ADVANCES_RULE)));
     game.rules.register(...(0, build_1.default)(game), ...(0, captured_1.default)(game), ...(0, processYield_1.default)(game), ...(0, researchComplete_1.default)(game), ...(0, start_1.default)(game), ...(0, start_1.getNoComputerWonderRules)(), ...(0, settles_here_1.getSpacedRules)(game.difficulty, game.clients, game.playerResearch, game.rules, game.cities, game.terrainFeatures), ...(0, start_1.getNoDisasterRules)(), 
     // civ-clone/web-renderer#125
     ...(0, outranksCaptor_1.default)(game), 
