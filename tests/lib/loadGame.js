@@ -21,6 +21,15 @@ const registers = {
     //  game, which other tests use.
     'civ1-city-disaster': (game) => require('@civ-clone/civ1-city-disaster/registerRules').register(game),
     'civ1-city-improvement': registerRules_3.default,
+    // Only its rule that notes a Diplomat's request, which `DIPLOMATS_MEET_AS_AT_BORDERS` takes the place of
+    //  (civ-clone/web-renderer#1746): the rest hold the talks themselves.
+    'civ1-diplomacy': (game) => {
+        game.rules.register(...require('@civ-clone/civ1-diplomacy/Rules/Unit/leader-met').getRules({
+            clientRegistry: game.clients,
+            interactionRegistry: game.interactions,
+            turn: game.turn,
+        }));
+    },
     'civ1-enhanced': registerRules_4.default,
     // The civil war's rules, two of which `CIVIL_WAR_BY_CAPTOR` takes the place of (civ-clone/web-renderer#125).
     //  Required only when asked for, as `civ1-world` is.
@@ -67,6 +76,8 @@ exports.everyPackage = [
     ...exports.civ1Packages,
     // civ-clone/web-renderer#150
     'civ1-city-disaster',
+    // civ-clone/web-renderer#1746
+    'civ1-diplomacy',
     // civ-clone/web-renderer#125
     'civ1-game-end',
     // civ-clone/web-renderer#1630, #655: only here, as a world it builds draws for its huts.

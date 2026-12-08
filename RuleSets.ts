@@ -225,3 +225,12 @@ export const COMPUTER_PLAYERS_PAY_UPKEEP =
  */
 export const RANDOM_STARTING_ADVANCES =
   'civ1-enhanced:random-starting-advances';
+
+/**
+ * The meeting a Diplomat asks a leader for is held as a meeting at a border is, as the game always has
+ * (civ-clone/web-renderer#1746). v474.05 holds it as an audience: a hostile leader throws the Diplomat out and declares
+ * war, and a leader at peace offers the peace again, so that refusing it, with no Senate to overrule the refusal, ends
+ * it. Takes the place of civ1-diplomacy's rule that notes the Diplomat's request. On to start with (Dom, 2026-12-08).
+ */
+export const DIPLOMATS_MEET_AS_AT_BORDERS =
+  'civ1-enhanced:diplomats-meet-as-at-borders';
