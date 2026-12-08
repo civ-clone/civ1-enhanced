@@ -177,3 +177,10 @@ export declare const COMPUTER_PLAYERS_BUILD_WONDERS =
  */
 export declare const CROWDING_KEEPS_CITY_SPACING =
   'civ1-enhanced:crowding-keeps-city-spacing';
+/**
+ * An empire splits in civil war when it outranks whoever took its capital, a person's empire too, as the manual has it
+ *  (civ-clone/web-renderer#125). v474.05's splits only a computer player's, and only when it outranks the person
+ *  playing, whoever took the capital (civ1-game-end's `CIVIL_WAR_WHOSE_RULES`), which this takes the place of. On to
+ *  start with (Dom, 2026-12-07).
+ */
+export declare const CIVIL_WAR_BY_CAPTOR = 'civ1-enhanced:civil-war-by-captor';

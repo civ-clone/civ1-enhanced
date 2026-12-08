@@ -33,6 +33,7 @@
     "@civ-clone/core-game-year": "^0.1.0",
     "@civ-clone/core-government": "^0.1.6",
     "@civ-clone/core-player-world": "^0.1.14",
+    "@civ-clone/core-power": "^0.1.0",
     "@civ-clone/core-random": "^0.1.2",
     "@civ-clone/core-save-game": "^0.1.24",
     "@civ-clone/core-strategy": "^0.1.0",
@@ -52,6 +53,7 @@
     "typescript": "^4.0.0"
   },
   "dependencies": {
+    "@civ-clone/base-civil-war": "^0.1.0",
     "@civ-clone/base-civilization-barbarian": "^0.1.1",
     "@civ-clone/base-science-age": "^0.1.0",
     "@civ-clone/base-science-research-tiered-cost": "^0.1.0",
@@ -65,6 +67,7 @@
     "@civ-clone/civ1-city-disaster": "github:civ-clone/civ1-city-disaster",
     "@civ-clone/civ1-city-improvement": "github:civ-clone/civ1-city-improvement",
     "@civ-clone/civ1-difficulty": "github:civ-clone/civ1-difficulty",
+    "@civ-clone/civ1-game-end": "github:civ-clone/civ1-game-end",
     "@civ-clone/civ1-goody-hut": "github:civ-clone/civ1-goody-hut",
     "@civ-clone/civ1-science": "github:civ-clone/civ1-science",
     "@civ-clone/civ1-unit": "github:civ-clone/civ1-unit",

@@ -151,18 +151,25 @@ import {
 } from '@civ-clone/civ1-goody-hut/RuleIds';
 import {
   ANY_HUT_OUTCOME,
+  CIVIL_WAR_BY_CAPTOR,
   COMPUTER_PLAYERS_BUILD_WONDERS,
   CROWDING_KEEPS_CITY_SPACING,
   NO_CITY_DISASTERS,
   RANDOM_HUTS,
 } from './RuleSets';
-import { NO_COMPUTER_WONDER_RULE, NO_DISASTER_RULE } from './RuleIds';
+import {
+  CIVIL_WAR_OUTRANKS_CAPTOR_RULE,
+  NO_COMPUTER_WONDER_RULE,
+  NO_DISASTER_RULE,
+} from './RuleIds';
 import {
   CROWDS_PERSON_RULE,
   CROWDS_PERSON_SPACED_RULE,
 } from '@civ-clone/simple-ai-client/RuleIds';
 import { getSpacedRules as crowdingKeepsSpacing } from '@civ-clone/simple-ai-client/Rules/Player/settles-here';
 import { DISASTER_RULES } from '@civ-clone/civ1-city-disaster/RuleIds';
+import { CIVIL_WAR_WHOSE_RULES } from '@civ-clone/civ1-game-end/RuleIds';
+import civilWarOutranksCaptor from './Rules/CivilWar/outranksCaptor';
 import { getAnyOutcomeRules as anyHutOutcomes } from '@civ-clone/civ1-goody-hut/Rules/GoodyHut/action';
 import hutDistribution from '@civ-clone/civ1-goody-hut/Rules/GoodyHut/distribution';
 import { getRandomRules as randomHuts } from '@civ-clone/civ1-goody-hut/Rules/World/built';
@@ -348,6 +355,14 @@ export const register = (game: Game): void => {
         CROWDING_KEEPS_CITY_SPACING,
         { supersedes: [CROWDS_PERSON_RULE] },
         CROWDS_PERSON_SPACED_RULE
+      ),
+      // civ-clone/web-renderer#125: an empire splits when it outranks whoever took its capital, a person's too, on to
+      //  start with (Dom, 2026-12-07), in place of v474.05's, where only a computer player's does, when it outranks
+      //  the person playing (civ1-game-end's).
+      new RuleSet(
+        CIVIL_WAR_BY_CAPTOR,
+        { supersedes: CIVIL_WAR_WHOSE_RULES },
+        CIVIL_WAR_OUTRANKS_CAPTOR_RULE
       )
     )
   );
@@ -368,6 +383,8 @@ export const register = (game: Game): void => {
       game.terrainFeatures
     ),
     ...getNoDisasterRules(),
+    // civ-clone/web-renderer#125
+    ...civilWarOutranksCaptor(game),
     ...unitDestroyed(game),
     // civ-clone/web-renderer#960
     ...playerPacified(game),

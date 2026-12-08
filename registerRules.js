@@ -72,6 +72,8 @@ const RuleIds_20 = require("./RuleIds");
 const RuleIds_21 = require("@civ-clone/simple-ai-client/RuleIds");
 const settles_here_1 = require("@civ-clone/simple-ai-client/Rules/Player/settles-here");
 const RuleIds_22 = require("@civ-clone/civ1-city-disaster/RuleIds");
+const RuleIds_23 = require("@civ-clone/civ1-game-end/RuleIds");
+const outranksCaptor_1 = require("./Rules/CivilWar/outranksCaptor");
 const action_1 = require("@civ-clone/civ1-goody-hut/Rules/GoodyHut/action");
 const distribution_1 = require("@civ-clone/civ1-goody-hut/Rules/GoodyHut/distribution");
 const built_2 = require("@civ-clone/civ1-goody-hut/Rules/World/built");
@@ -136,8 +138,14 @@ const register = (game) => {
     // civ-clone/web-renderer#174: a computer player settling up against a person's city keeps 4 squares off, on to
     //  start with (Dom, 2026-12-07), in place of v474.05's, which settles as near as 2 (simple-ai-client's). The
     //  rule is simple-ai-client's own, which it leaves for a rule set to register.
-    new RuleSet_1.default(RuleSets_11.CROWDING_KEEPS_CITY_SPACING, { supersedes: [RuleIds_21.CROWDS_PERSON_RULE] }, RuleIds_21.CROWDS_PERSON_SPACED_RULE)));
-    game.rules.register(...(0, build_1.default)(game), ...(0, captured_1.default)(game), ...(0, processYield_1.default)(game), ...(0, researchComplete_1.default)(game), ...(0, start_1.default)(game), ...(0, start_1.getNoComputerWonderRules)(), ...(0, settles_here_1.getSpacedRules)(game.difficulty, game.clients, game.playerResearch, game.rules, game.cities, game.terrainFeatures), ...(0, start_1.getNoDisasterRules)(), ...(0, destroyed_1.default)(game), 
+    new RuleSet_1.default(RuleSets_11.CROWDING_KEEPS_CITY_SPACING, { supersedes: [RuleIds_21.CROWDS_PERSON_RULE] }, RuleIds_21.CROWDS_PERSON_SPACED_RULE), 
+    // civ-clone/web-renderer#125: an empire splits when it outranks whoever took its capital, a person's too, on to
+    //  start with (Dom, 2026-12-07), in place of v474.05's, where only a computer player's does, when it outranks
+    //  the person playing (civ1-game-end's).
+    new RuleSet_1.default(RuleSets_11.CIVIL_WAR_BY_CAPTOR, { supersedes: RuleIds_23.CIVIL_WAR_WHOSE_RULES }, RuleIds_20.CIVIL_WAR_OUTRANKS_CAPTOR_RULE)));
+    game.rules.register(...(0, build_1.default)(game), ...(0, captured_1.default)(game), ...(0, processYield_1.default)(game), ...(0, researchComplete_1.default)(game), ...(0, start_1.default)(game), ...(0, start_1.getNoComputerWonderRules)(), ...(0, settles_here_1.getSpacedRules)(game.difficulty, game.clients, game.playerResearch, game.rules, game.cities, game.terrainFeatures), ...(0, start_1.getNoDisasterRules)(), 
+    // civ-clone/web-renderer#125
+    ...(0, outranksCaptor_1.default)(game), ...(0, destroyed_1.default)(game), 
     // civ-clone/web-renderer#960
     ...(0, pacified_1.default)(game), ...(0, technologyStolen_1.default)(game), ...(0, detonated_1.default)(game), ...(0, transferred_1.default)(game), 
     // civ-clone/web-renderer#959
