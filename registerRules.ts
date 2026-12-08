@@ -176,6 +176,13 @@ import civilWarOutranksCaptor from './Rules/CivilWar/outranksCaptor';
 import { getAnyOutcomeRules as anyHutOutcomes } from '@civ-clone/civ1-goody-hut/Rules/GoodyHut/action';
 import hutDistribution from '@civ-clone/civ1-goody-hut/Rules/GoodyHut/distribution';
 import { getRandomRules as randomHuts } from '@civ-clone/civ1-goody-hut/Rules/World/built';
+// civ-clone/web-renderer#1646
+import {
+  STARTING_ADVANCES_RULE,
+  getStartingAdvancesRules as randomStartingAdvances,
+} from '@civ-clone/civ1-science/Rules/Player/added';
+import { RANDOM_STARTING_ADVANCES } from './RuleSets';
+import { START_HANDICAP_RULE } from '@civ-clone/civ1-player/RuleIds';
 
 export const register = (game: Game): void => {
   // The ids superseded are imported from their packages, so renaming one breaks this build rather than leaving both
@@ -370,7 +377,15 @@ export const register = (game: Game): void => {
       // civ-clone/web-renderer#1670: today's upkeep, charged to everyone, so on to start with (Dom, 2026-12-08). A rule
       //  added to civ1-city-improvement's, which charges only the person playing as v474.05 does, so nothing to
       //  supersede.
-      new RuleSet(COMPUTER_PLAYERS_PAY_UPKEEP, EVERYONE_PAYS_UPKEEP_RULE)
+      new RuleSet(COMPUTER_PLAYERS_PAY_UPKEEP, EVERYONE_PAYS_UPKEEP_RULE),
+      // civ-clone/web-renderer#1646: today's random starting advances, so on to start with (Dom, 2026-12-08), in place
+      //  of v474.05's help for the poorer starts (civ1-player's). The rule is civ1-science's own, which it no longer
+      //  registers.
+      new RuleSet(
+        RANDOM_STARTING_ADVANCES,
+        { supersedes: [START_HANDICAP_RULE] },
+        STARTING_ADVANCES_RULE
+      )
     )
   );
 
@@ -432,7 +447,10 @@ export const register = (game: Game): void => {
       game.rules,
       game.playerTreasuries,
       game.rng
-    )
+    ),
+    // civ-clone/web-renderer#1646: on the game's own research and random source, as civ1-science registered it. This
+    //  package loads before civ1-science, and the rule's low priority runs it once a player has its research.
+    ...randomStartingAdvances(game.playerResearch, game.rng)
   );
 
   // The entries for the Hydro Plant's site rule and the coastal Wonders' rules, which are written by hand: each in force

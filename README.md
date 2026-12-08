@@ -227,3 +227,10 @@ switching those sets off there means no pollution and no uprisings at all, and t
   rule. It supersedes nothing: it adds to `civ1-city-improvement:player/pays-upkeep/person`, and anyone a `PaysUpkeep`
   rule says pays, pays. With this set off, as in v474.05, only the person playing is charged: a computer player's
   improvements cost it nothing, so it is never made to sell one, and its build priorities stop weighing upkeep.
+- `civ1-enhanced:random-starting-advances` (`RANDOM_STARTING_ADVANCES`), on to start with: each civilization starts
+  with up to three advances picked at random, as the game always has (civ-clone/web-renderer#1646):
+  `civ1-science:player/added/starting-advances`, civ1-science's own rule, which it no longer registers. It supersedes
+  `civ1-player:players/seated/start-handicap`: with this set off, as in v474.05, nobody starts with a random advance,
+  and each civilization on a poorer start than the best is given a second Settlers when more than 3 points behind, then
+  an advance for each point still behind. The Barbarians, a civilization coming back and a civil war's rebels get
+  neither, as before.

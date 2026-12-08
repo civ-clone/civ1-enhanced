@@ -8,6 +8,7 @@ export type Civ1Package =
   | 'civ1-city-improvement'
   | 'civ1-game-end'
   | 'civ1-goody-hut'
+  | 'civ1-player'
   | 'civ1-science'
   | 'civ1-unit'
   | 'civ1-wonder'

@@ -215,3 +215,13 @@ export const CIVIL_WAR_BY_CAPTOR = 'civ1-enhanced:civil-war-by-captor';
  */
 export const COMPUTER_PLAYERS_PAY_UPKEEP =
   'civ1-enhanced:computer-players-pay-upkeep';
+
+/**
+ * Each civilization starts with up to three advances picked at random, as the game always has
+ * (civ-clone/web-renderer#1646). v474.05 gives none: it scores each start instead, and makes a civilization on a poorer
+ * one up to the best with a second Settlers and advances (civ1-player's start handicap), which this takes the place of,
+ * so nobody is helped twice. Registers civ1-science's rule for the random advances, which it no longer registers
+ * itself. On to start with (Dom, 2026-12-08).
+ */
+export const RANDOM_STARTING_ADVANCES =
+  'civ1-enhanced:random-starting-advances';
