@@ -126,6 +126,7 @@ import {
   RAILROADS_FOR_EVERYONE,
   RAILROADS_IN_CITIES,
 } from './RuleSets';
+import everyonePaysUpkeep from './Rules/Player/paysUpkeep';
 import railroadsForEveryone from './Rules/Unit/railroadsForEveryone';
 import railroadsInCities from './Rules/Unit/railroadsInCities';
 // civ-clone/web-renderer#1307
@@ -153,12 +154,14 @@ import {
   ANY_HUT_OUTCOME,
   CIVIL_WAR_BY_CAPTOR,
   COMPUTER_PLAYERS_BUILD_WONDERS,
+  COMPUTER_PLAYERS_PAY_UPKEEP,
   CROWDING_KEEPS_CITY_SPACING,
   NO_CITY_DISASTERS,
   RANDOM_HUTS,
 } from './RuleSets';
 import {
   CIVIL_WAR_OUTRANKS_CAPTOR_RULE,
+  EVERYONE_PAYS_UPKEEP_RULE,
   NO_COMPUTER_WONDER_RULE,
   NO_DISASTER_RULE,
 } from './RuleIds';
@@ -363,7 +366,11 @@ export const register = (game: Game): void => {
         CIVIL_WAR_BY_CAPTOR,
         { supersedes: CIVIL_WAR_WHOSE_RULES },
         CIVIL_WAR_OUTRANKS_CAPTOR_RULE
-      )
+      ),
+      // civ-clone/web-renderer#1670: today's upkeep, charged to everyone, so on to start with (Dom, 2026-12-08). A rule
+      //  added to civ1-city-improvement's, which charges only the person playing as v474.05 does, so nothing to
+      //  supersede.
+      new RuleSet(COMPUTER_PLAYERS_PAY_UPKEEP, EVERYONE_PAYS_UPKEEP_RULE)
     )
   );
 
@@ -385,6 +392,8 @@ export const register = (game: Game): void => {
     ...getNoDisasterRules(),
     // civ-clone/web-renderer#125
     ...civilWarOutranksCaptor(game),
+    // civ-clone/web-renderer#1670
+    ...everyonePaysUpkeep(),
     ...unitDestroyed(game),
     // civ-clone/web-renderer#960
     ...playerPacified(game),

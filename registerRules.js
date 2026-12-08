@@ -58,6 +58,7 @@ const activity_1 = require("./Rules/Barbarians/activity");
 const RuleIds_17 = require("@civ-clone/civ1-unit/RuleIds");
 const RuleIds_18 = require("./RuleIds");
 const RuleSets_9 = require("./RuleSets");
+const paysUpkeep_1 = require("./Rules/Player/paysUpkeep");
 const railroadsForEveryone_1 = require("./Rules/Unit/railroadsForEveryone");
 const railroadsInCities_1 = require("./Rules/Unit/railroadsInCities");
 // civ-clone/web-renderer#1307
@@ -142,10 +143,16 @@ const register = (game) => {
     // civ-clone/web-renderer#125: an empire splits when it outranks whoever took its capital, a person's too, on to
     //  start with (Dom, 2026-12-07), in place of v474.05's, where only a computer player's does, when it outranks
     //  the person playing (civ1-game-end's).
-    new RuleSet_1.default(RuleSets_11.CIVIL_WAR_BY_CAPTOR, { supersedes: RuleIds_23.CIVIL_WAR_WHOSE_RULES }, RuleIds_20.CIVIL_WAR_OUTRANKS_CAPTOR_RULE)));
+    new RuleSet_1.default(RuleSets_11.CIVIL_WAR_BY_CAPTOR, { supersedes: RuleIds_23.CIVIL_WAR_WHOSE_RULES }, RuleIds_20.CIVIL_WAR_OUTRANKS_CAPTOR_RULE), 
+    // civ-clone/web-renderer#1670: today's upkeep, charged to everyone, so on to start with (Dom, 2026-12-08). A rule
+    //  added to civ1-city-improvement's, which charges only the person playing as v474.05 does, so nothing to
+    //  supersede.
+    new RuleSet_1.default(RuleSets_11.COMPUTER_PLAYERS_PAY_UPKEEP, RuleIds_20.EVERYONE_PAYS_UPKEEP_RULE)));
     game.rules.register(...(0, build_1.default)(game), ...(0, captured_1.default)(game), ...(0, processYield_1.default)(game), ...(0, researchComplete_1.default)(game), ...(0, start_1.default)(game), ...(0, start_1.getNoComputerWonderRules)(), ...(0, settles_here_1.getSpacedRules)(game.difficulty, game.clients, game.playerResearch, game.rules, game.cities, game.terrainFeatures), ...(0, start_1.getNoDisasterRules)(), 
     // civ-clone/web-renderer#125
-    ...(0, outranksCaptor_1.default)(game), ...(0, destroyed_1.default)(game), 
+    ...(0, outranksCaptor_1.default)(game), 
+    // civ-clone/web-renderer#1670
+    ...(0, paysUpkeep_1.default)(), ...(0, destroyed_1.default)(game), 
     // civ-clone/web-renderer#960
     ...(0, pacified_1.default)(game), ...(0, technologyStolen_1.default)(game), ...(0, detonated_1.default)(game), ...(0, transferred_1.default)(game), 
     // civ-clone/web-renderer#959

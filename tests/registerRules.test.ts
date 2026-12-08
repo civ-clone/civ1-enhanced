@@ -27,6 +27,7 @@ import {
   COMPUTER_PLAYERS_BUILD_WONDERS,
   CROWDING_KEEPS_CITY_SPACING,
   CIVIL_WAR_BY_CAPTOR,
+  COMPUTER_PLAYERS_PAY_UPKEEP,
 } from '../RuleSets';
 import { CIVIL_WAR_WHOSE_RULES } from '@civ-clone/civ1-game-end/RuleIds';
 import { CIVIL_WAR_OUTRANKS_CAPTOR_RULE } from '../RuleIds';
@@ -303,6 +304,7 @@ describe('registerRules', (): void => {
       COMPUTER_PLAYERS_BUILD_WONDERS,
       CROWDING_KEEPS_CITY_SPACING,
       CIVIL_WAR_BY_CAPTOR,
+      COMPUTER_PLAYERS_PAY_UPKEEP,
     ]);
     expect(game.ruleSets.get(RESEARCH_COST_BY_AGE)!.supersedes()).to.eql(
       byAge.map(([civ1Rule]) => civ1Rule)
@@ -693,6 +695,7 @@ describe('registerRules', (): void => {
       { id: COMPUTER_PLAYERS_BUILD_WONDERS, value: false },
       { id: CROWDING_KEEPS_CITY_SPACING, value: false },
       { id: CIVIL_WAR_BY_CAPTOR, value: false },
+      { id: COMPUTER_PLAYERS_PAY_UPKEEP, value: false },
     ]);
     expect(restored.ruleSets.restore(choices)).to.eql([]);
     expect(restored.ruleSets.state(ENHANCED)).to.equal('off');
