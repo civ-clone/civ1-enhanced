@@ -2,7 +2,7 @@
 // The ids of the rule sets this package registers (civ-clone/web-renderer#954), for whatever switches them. Each is a
 //  departure from v474.05, and all are beneath `ENHANCED`, so a game can switch them as one.
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.DIPLOMATS_MEET_AS_AT_BORDERS = exports.RANDOM_STARTING_ADVANCES = exports.COMPUTER_PLAYERS_PAY_UPKEEP = exports.CIVIL_WAR_BY_CAPTOR = exports.CROWDING_KEEPS_CITY_SPACING = exports.COMPUTER_PLAYERS_BUILD_WONDERS = exports.NO_CITY_DISASTERS = exports.ANY_HUT_OUTCOME = exports.RANDOM_HUTS = exports.RANDOM_SPECIAL_RESOURCES = exports.COASTAL_WONDERS = exports.RAILROADS_FOR_EVERYONE = exports.RAILROADS_IN_CITIES = exports.BARBARIAN_ACTIVITY_LEVEL = exports.BARBARIAN_ACTIVITY = exports.STARTING_ADVANCES_COUNT = exports.RESEARCH_COST_BY_AGE = exports.AGES = exports.FIXED_RESEARCH_COSTS = exports.SETTLERS_WAIT_FOR_SIZE_TWO = exports.DEFECTORS_STAY_VETERAN = exports.SDI_DEFENSE_SPARES_CITIES = exports.EVEN_ADVANCE_STEALING = exports.UNITED_NATIONS_STOPS_COMPUTER_WARS = exports.BARBARIAN_UPRISINGS = exports.BARBARIAN_CITY_BUILDS = exports.POLLUTION_IN_EVERY_CITY = exports.CAPTURED_CITY_BUILD = exports.OBSOLETE_BUILDS = exports.BARBARIAN_LEADER_RANSOM = exports.HYDRO_PLANT_SITE = exports.ENHANCED = void 0;
+exports.TALKS_BEFORE_AN_EMPTY_CITY = exports.DIPLOMATS_MEET_AS_AT_BORDERS = exports.RANDOM_STARTING_ADVANCES = exports.COMPUTER_PLAYERS_PAY_UPKEEP = exports.CIVIL_WAR_BY_CAPTOR = exports.CROWDING_KEEPS_CITY_SPACING = exports.COMPUTER_PLAYERS_BUILD_WONDERS = exports.NO_CITY_DISASTERS = exports.ANY_HUT_OUTCOME = exports.RANDOM_HUTS = exports.RANDOM_SPECIAL_RESOURCES = exports.COASTAL_WONDERS = exports.RAILROADS_FOR_EVERYONE = exports.RAILROADS_IN_CITIES = exports.BARBARIAN_ACTIVITY_LEVEL = exports.BARBARIAN_ACTIVITY = exports.STARTING_ADVANCES_COUNT = exports.RESEARCH_COST_BY_AGE = exports.AGES = exports.FIXED_RESEARCH_COSTS = exports.SETTLERS_WAIT_FOR_SIZE_TWO = exports.DEFECTORS_STAY_VETERAN = exports.SDI_DEFENSE_SPARES_CITIES = exports.EVEN_ADVANCE_STEALING = exports.UNITED_NATIONS_STOPS_COMPUTER_WARS = exports.BARBARIAN_UPRISINGS = exports.BARBARIAN_CITY_BUILDS = exports.POLLUTION_IN_EVERY_CITY = exports.CAPTURED_CITY_BUILD = exports.OBSOLETE_BUILDS = exports.BARBARIAN_LEADER_RANSOM = exports.HYDRO_PLANT_SITE = exports.ENHANCED = void 0;
 /** Every rule set of this package. */
 exports.ENHANCED = 'civ1-enhanced';
 /**
@@ -196,4 +196,11 @@ exports.RANDOM_STARTING_ADVANCES = 'civ1-enhanced:random-starting-advances';
  * it. Takes the place of civ1-diplomacy's rule that notes the Diplomat's request. On to start with (Dom, 2026-12-08).
  */
 exports.DIPLOMATS_MEET_AS_AT_BORDERS = 'civ1-enhanced:diplomats-meet-as-at-borders';
+/**
+ * A land unit beside another player's city with no units in it meets the city's owner, so the two may talk before the
+ * city is walked into (civ-clone/web-renderer#733). v474.05 meets only the owners of units next door, and an empty
+ * city is taken without a word. A rule added to the meetings there are, so nothing to supersede. On to start with
+ * (Dom, 2026-12-08).
+ */
+exports.TALKS_BEFORE_AN_EMPTY_CITY = 'civ1-enhanced:talks-before-an-empty-city';
 //# sourceMappingURL=RuleSets.js.map

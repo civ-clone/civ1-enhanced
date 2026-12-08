@@ -189,6 +189,10 @@ import { DIPLOMAT_AUDIENCE_RULE } from '@civ-clone/civ1-diplomacy/RuleIds';
 import { DIPLOMAT_MEETING_RULE } from './RuleIds';
 import diplomatMeeting from './Rules/Unit/leaderMet';
 import { START_HANDICAP_RULE } from '@civ-clone/civ1-player/RuleIds';
+// civ-clone/web-renderer#733
+import { TALKS_BEFORE_AN_EMPTY_CITY } from './RuleSets';
+import { TALKS_BEFORE_AN_EMPTY_CITY_RULE } from './RuleIds';
+import emptyCityMeeting from './Rules/Unit/meets';
 
 export const register = (game: Game): void => {
   // The ids superseded are imported from their packages, so renaming one breaks this build rather than leaving both
@@ -400,13 +404,18 @@ export const register = (game: Game): void => {
         DIPLOMATS_MEET_AS_AT_BORDERS,
         { supersedes: [DIPLOMAT_AUDIENCE_RULE] },
         DIPLOMAT_MEETING_RULE
-      )
+      ),
+      // civ-clone/web-renderer#733: ours, and on to start with (Dom, 2026-12-08). A rule added to the meetings
+      //  there are, so nothing to supersede.
+      new RuleSet(TALKS_BEFORE_AN_EMPTY_CITY, TALKS_BEFORE_AN_EMPTY_CITY_RULE)
     )
   );
 
   game.rules.register(
     // civ-clone/web-renderer#1746
     ...diplomatMeeting(),
+    // civ-clone/web-renderer#733
+    ...emptyCityMeeting(game),
     ...cityBuild(game),
     ...cityCaptured(game),
     ...cityProcessYield(game),
