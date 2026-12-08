@@ -127,7 +127,7 @@ const register = (game) => {
     new RuleSet_1.default(RuleSets_9.COASTAL_WONDERS, ...Object.values(RuleIds_18.COASTAL_WONDER_RULES)), 
     // civ-clone/web-renderer#1307: today's special resources, rolled at random, so on to start with (Dom,
     //  2026-12-06). civ1-world's own rules, which it no longer registers, in place of its patterned ones.
-    new RuleSet_1.default(RuleSets_10.RANDOM_SPECIAL_RESOURCES, { supersedes: [built_1.PATTERNED_FEATURES, terrain_changed_1.PATTERNED_TERRAIN_CHANGED] }, ...Object.keys(feature_1.FEATURE_RULES), terrain_changed_1.FOREST_TO_PLAINS, terrain_changed_1.TO_FOREST, terrain_changed_1.TO_GRASSLAND), 
+    new RuleSet_1.default(RuleSets_10.RANDOM_SPECIAL_RESOURCES, { supersedes: [built_1.PATTERNED_FEATURES, terrain_changed_1.PATTERNED_TERRAIN_CHANGED] }, ...Object.keys(feature_1.FEATURE_RULES), terrain_changed_1.FOREST_TO_PLAINS, terrain_changed_1.TO_FOREST, terrain_changed_1.TO_GRASSLAND, terrain_changed_1.WARMED), 
     // civ-clone/web-renderer#1630: today's huts, placed at random, so on to start with (Dom, 2026-12-06).
     //  civ1-goody-hut's own rules, which it no longer registers, in place of its patterned one.
     new RuleSet_1.default(RuleSets_11.RANDOM_HUTS, { supersedes: [RuleIds_19.PATTERNED_HUTS_RULE] }, RuleIds_19.RANDOM_HUTS_RULE, ...Object.values(RuleIds_19.DISTRIBUTION_RULES)), 

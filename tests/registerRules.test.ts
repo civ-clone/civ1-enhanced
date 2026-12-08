@@ -97,6 +97,7 @@ import {
   PATTERNED_TERRAIN_CHANGED as CIV1_PATTERNED_TERRAIN_CHANGED,
   TO_FOREST,
   TO_GRASSLAND,
+  WARMED,
 } from '@civ-clone/civ1-world/Rules/Tile/terrain-changed';
 import { FEATURE_RULES } from '@civ-clone/civ1-world/Rules/Terrain/feature';
 import { PATTERNED_FEATURES as CIV1_PATTERNED_FEATURES } from '@civ-clone/civ1-world/Rules/World/built';
@@ -169,6 +170,7 @@ const randomSpecials = [
   FOREST_TO_PLAINS,
   TO_FOREST,
   TO_GRASSLAND,
+  WARMED,
 ];
 
 // Each new variant that takes the place of a Civ1 rule, the rule it takes the place of, and its own: all off to start
