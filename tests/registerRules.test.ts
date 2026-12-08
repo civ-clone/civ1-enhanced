@@ -28,6 +28,7 @@ import {
   CROWDING_KEEPS_CITY_SPACING,
   CIVIL_WAR_BY_CAPTOR,
   COMPUTER_PLAYERS_PAY_UPKEEP,
+  RANDOM_STARTING_ADVANCES,
 } from '../RuleSets';
 import { CIVIL_WAR_WHOSE_RULES } from '@civ-clone/civ1-game-end/RuleIds';
 import { CIVIL_WAR_OUTRANKS_CAPTOR_RULE } from '../RuleIds';
@@ -112,6 +113,8 @@ import {
   COST_RULE as CIV1_COST,
   RATE_MULTIPLIER_RULE as CIV1_RATE_MULTIPLIER,
 } from '@civ-clone/civ1-science/RuleIds';
+import { START_HANDICAP_RULE as CIV1_START_HANDICAP } from '@civ-clone/civ1-player/Rules/Players/seated';
+import { STARTING_ADVANCES_RULE } from '@civ-clone/civ1-science/Rules/Player/added';
 
 // Each set that takes the place of a Civ1 rule, the rule it takes the place of, and its own: all on to start with.
 const replacements: [string, string, string][] = [
@@ -151,6 +154,9 @@ const replacements: [string, string, string][] = [
   [ANY_HUT_OUTCOME, CIV1_SLOTS.SCROLLS, ANY_OUTCOME_RULES.CITY],
   [ANY_HUT_OUTCOME, CIV1_SLOTS.GOLD, ANY_OUTCOME_RULES.GOLD],
   [ANY_HUT_OUTCOME, CIV1_SLOTS.BARBARIANS, ANY_OUTCOME_RULES.BARBARIANS],
+  // civ-clone/web-renderer#1646: civ1-science's random starting advances, which it no longer registers, in place of
+  //  civ1-player's start handicap.
+  [RANDOM_STARTING_ADVANCES, CIV1_START_HANDICAP, STARTING_ADVANCES_RULE],
 ];
 
 // The random huts' members: the rule that places them, and where it may.
@@ -305,6 +311,7 @@ describe('registerRules', (): void => {
       CROWDING_KEEPS_CITY_SPACING,
       CIVIL_WAR_BY_CAPTOR,
       COMPUTER_PLAYERS_PAY_UPKEEP,
+      RANDOM_STARTING_ADVANCES,
     ]);
     expect(game.ruleSets.get(RESEARCH_COST_BY_AGE)!.supersedes()).to.eql(
       byAge.map(([civ1Rule]) => civ1Rule)
@@ -389,7 +396,7 @@ describe('registerRules', (): void => {
     expect(game.ruleSets.choices()).to.eql([]);
   });
 
-  it('should show the parent as mixed, and leave exactly the v474.05 rules running for all nineteen it supersedes when it is switched off', (): void => {
+  it('should show the parent as mixed, and leave exactly the v474.05 rules running for every one it supersedes when it is switched off', (): void => {
     const game = loadGame(everyPackage);
 
     expect(game.ruleSets.state(ENHANCED)).to.equal('mixed');
@@ -471,6 +478,7 @@ describe('registerRules', (): void => {
       ...COMPUTER_WONDER_RULES,
       CROWDS_PERSON_RULE,
       ...CIVIL_WAR_WHOSE_RULES,
+      CIV1_START_HANDICAP,
     ]);
     superseded.forEach((id: string): void => {
       expect(game.rules.getById(id), id).not.to.be.null;
@@ -589,6 +597,12 @@ describe('registerRules', (): void => {
         ids: [CIVIL_WAR_BY_CAPTOR, id],
         blocking: false,
       })),
+      // civ-clone/web-renderer#1646
+      {
+        kind: 'unknown-superseded',
+        ids: [RANDOM_STARTING_ADVANCES, CIV1_START_HANDICAP],
+        blocking: false,
+      },
     ]);
     expect((): void => game.ruleSets.check()).not.to.throw();
   });
@@ -696,6 +710,7 @@ describe('registerRules', (): void => {
       { id: CROWDING_KEEPS_CITY_SPACING, value: false },
       { id: CIVIL_WAR_BY_CAPTOR, value: false },
       { id: COMPUTER_PLAYERS_PAY_UPKEEP, value: false },
+      { id: RANDOM_STARTING_ADVANCES, value: false },
     ]);
     expect(restored.ruleSets.restore(choices)).to.eql([]);
     expect(restored.ruleSets.state(ENHANCED)).to.equal('off');
@@ -741,6 +756,7 @@ describe('registerRules', (): void => {
         'civ1-enhanced',
         'civ1-game-end',
         'civ1-goody-hut',
+        'civ1-player',
         'civ1-science',
         'civ1-unit',
         'civ1-wonder',

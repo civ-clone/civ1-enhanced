@@ -13,6 +13,7 @@ const registerRules_4 = require("../../registerRules");
 const registerRules_5 = require("@civ-clone/civ1-unit/registerRules");
 const registerRules_6 = require("@civ-clone/civ1-wonder/registerRules");
 const RuleIds_1 = require("@civ-clone/civ1-goody-hut/RuleIds");
+const added_1 = require("@civ-clone/civ1-science/Rules/Player/added");
 const registers = {
     'civ1-barbarians': registerRules_1.default,
     'civ1-city': registerRules_2.default,
@@ -27,6 +28,11 @@ const registers = {
     // Required only when asked for, as `civ1-world` is: importing `registerRules` registers its rules into the default
     //  game, which other tests use.
     'civ1-goody-hut': (game) => require('@civ-clone/civ1-goody-hut/registerRules').register(game),
+    // Only its start handicap, which `RANDOM_STARTING_ADVANCES` takes the place of (civ-clone/web-renderer#1646): the
+    //  rest of its rules seat players as a world is built, which the worlds built here don't want.
+    'civ1-player': (game) => {
+        game.rules.register(...require('@civ-clone/civ1-player/Rules/Players/seated').getRules(game.playerResearch, game.rules, game.units, game.rng));
+    },
     // Its advances too, which the package registers into the default game's registry when imported. Required only
     //  when asked for: importing `registerRules` registers its rules into the default game, which other tests use.
     'civ1-science': (game) => {
@@ -65,6 +71,8 @@ exports.everyPackage = [
     'civ1-game-end',
     // civ-clone/web-renderer#1630, #655: only here, as a world it builds draws for its huts.
     'civ1-goody-hut',
+    // civ-clone/web-renderer#1646
+    'civ1-player',
     'civ1-science',
     // civ-clone/web-renderer#174
     'simple-ai-client',
@@ -74,6 +82,7 @@ exports.everyPackage = [
  * order given: the plugin loader's, by name, unless told otherwise. `slots` are the game's own, such as its `rng`.
  */
 const loadGame = (packages = exports.civ1Packages, order = exports.pluginOrder, slots = {}) => {
+    var _a;
     const game = new Game_1.Game(slots);
     order
         .filter((name) => name === 'civ1-enhanced' || packages.includes(name))
@@ -86,6 +95,11 @@ const loadGame = (packages = exports.civ1Packages, order = exports.pluginOrder, 
             var _a;
             (_a = game.rules.getById(id)) === null || _a === void 0 ? void 0 : _a.disable();
         });
+    }
+    // Without civ1-science no player has research, which no game is without: civ1-science's random starting advances,
+    //  which this package registers, are switched off for good, as the huts are (civ-clone/web-renderer#1646).
+    if (!packages.includes('civ1-science')) {
+        (_a = game.rules.getById(added_1.STARTING_ADVANCES_RULE)) === null || _a === void 0 ? void 0 : _a.disable();
     }
     return game;
 };

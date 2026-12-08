@@ -13,6 +13,7 @@ import {
   DISTRIBUTION_RULES,
   RANDOM_HUTS_RULE,
 } from '@civ-clone/civ1-goody-hut/RuleIds';
+import { STARTING_ADVANCES_RULE } from '@civ-clone/civ1-science/Rules/Player/added';
 
 /** The Civ1 packages whose rules this one's sets change, or whose entries they read. */
 export type Civ1Package =
@@ -22,6 +23,7 @@ export type Civ1Package =
   | 'civ1-city-improvement'
   | 'civ1-game-end'
   | 'civ1-goody-hut'
+  | 'civ1-player'
   | 'civ1-science'
   | 'civ1-unit'
   | 'civ1-wonder'
@@ -47,6 +49,18 @@ const registers: { [name in Package]: (game: Game) => void } = {
   //  game, which other tests use.
   'civ1-goody-hut': (game: Game): void =>
     require('@civ-clone/civ1-goody-hut/registerRules').register(game),
+  // Only its start handicap, which `RANDOM_STARTING_ADVANCES` takes the place of (civ-clone/web-renderer#1646): the
+  //  rest of its rules seat players as a world is built, which the worlds built here don't want.
+  'civ1-player': (game: Game): void => {
+    game.rules.register(
+      ...require('@civ-clone/civ1-player/Rules/Players/seated').getRules(
+        game.playerResearch,
+        game.rules,
+        game.units,
+        game.rng
+      )
+    );
+  },
   // Its advances too, which the package registers into the default game's registry when imported. Required only
   //  when asked for: importing `registerRules` registers its rules into the default game, which other tests use.
   'civ1-science': (game: Game): void => {
@@ -92,6 +106,8 @@ export const everyPackage: Civ1Package[] = [
   'civ1-game-end',
   // civ-clone/web-renderer#1630, #655: only here, as a world it builds draws for its huts.
   'civ1-goody-hut',
+  // civ-clone/web-renderer#1646
+  'civ1-player',
   'civ1-science',
   // civ-clone/web-renderer#174
   'simple-ai-client',
@@ -124,6 +140,12 @@ export const loadGame = (
         game.rules.getById(id)?.disable();
       }
     );
+  }
+
+  // Without civ1-science no player has research, which no game is without: civ1-science's random starting advances,
+  //  which this package registers, are switched off for good, as the huts are (civ-clone/web-renderer#1646).
+  if (!packages.includes('civ1-science')) {
+    game.rules.getById(STARTING_ADVANCES_RULE)?.disable();
   }
 
   return game;
