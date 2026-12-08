@@ -184,3 +184,11 @@ export declare const CROWDING_KEEPS_CITY_SPACING =
  *  start with (Dom, 2026-12-07).
  */
 export declare const CIVIL_WAR_BY_CAPTOR = 'civ1-enhanced:civil-war-by-captor';
+/**
+ * Computer players pay their city improvements' upkeep, as a person does, as the game always has
+ * (civ-clone/web-renderer#1670). v474.05 charges only the person playing: a computer player's Barracks and Temples cost
+ * it nothing a turn (civ1-city-improvement's rule, which this adds to: anyone a rule says pays, pays). On to start
+ * with (Dom, 2026-12-08).
+ */
+export declare const COMPUTER_PLAYERS_PAY_UPKEEP =
+  'civ1-enhanced:computer-players-pay-upkeep';

@@ -122,3 +122,6 @@ export declare const COASTAL_WONDER_RULES: {
 /** An empire splits when it outranks whoever took its capital, a person's empire too. */
 export declare const CIVIL_WAR_OUTRANKS_CAPTOR_RULE =
   'civ1-enhanced:civil-war/outranks-captor';
+/** Every player pays their city improvements' upkeep, a computer player too. */
+export declare const EVERYONE_PAYS_UPKEEP_RULE =
+  'civ1-enhanced:player/pays-upkeep/everyone';

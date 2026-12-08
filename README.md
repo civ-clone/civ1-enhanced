@@ -221,3 +221,9 @@ switching those sets off there means no pollution and no uprisings at all, and t
   and only when it outranks the person playing, whoever took the capital. The barbarians have no rating, so an empire
   always outranks them. The other conditions are `civ1-game-end`'s either way: the Palace city, taken by conquest, of
   an empire of more than 4 cities.
+- `civ1-enhanced:computer-players-pay-upkeep` (`COMPUTER_PLAYERS_PAY_UPKEEP`), on to start with: computer players pay
+  their city improvements' upkeep each turn, as a person does and as the game always has
+  (civ-clone/web-renderer#1670): `civ1-enhanced:player/pays-upkeep/everyone`, a `civ1-city-improvement` `PaysUpkeep`
+  rule. It supersedes nothing: it adds to `civ1-city-improvement:player/pays-upkeep/person`, and anyone a `PaysUpkeep`
+  rule says pays, pays. With this set off, as in v474.05, only the person playing is charged: a computer player's
+  improvements cost it nothing, so it is never made to sell one, and its build priorities stop weighing upkeep.
