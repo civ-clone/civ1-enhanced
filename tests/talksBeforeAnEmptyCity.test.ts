@@ -28,12 +28,14 @@ const met = ({
   owner = 'person',
   atPeace = false,
   land = true,
+  atSea = false,
 }: {
   squares: (unit: Player, other: Player) => Square[];
   mover?: 'computer' | 'person';
   owner?: 'computer' | 'person';
   atPeace?: boolean;
   land?: boolean;
+  atSea?: boolean;
 }): { met: Player[]; other: Player } => {
   const rules = new RuleRegistry(),
     clients = new ClientRegistry(),
@@ -67,7 +69,7 @@ const met = ({
       Object.create(land ? Land.prototype : Unit.prototype),
       {
         player: () => player,
-        tile: () => ({ getNeighbours: () => neighbours }),
+        tile: () => ({ getNeighbours: () => neighbours, isLand: () => !atSea }),
       }
     ) as Unit;
 
@@ -150,7 +152,7 @@ describe('talks before an empty city (civ-clone/web-renderer#733)', (): void => 
         } as unknown as Game)[0].process(
           Object.assign(Object.create(Land.prototype), {
             player: () => player,
-            tile: () => ({ getNeighbours: () => [{}] }),
+            tile: () => ({ getNeighbours: () => [{}], isLand: () => true }),
           }) as Unit
         ).length;
 
@@ -176,6 +178,13 @@ describe('talks before an empty city (civ-clone/web-renderer#733)', (): void => 
   it('should meet nobody while the two are at peace', (): void => {
     expect(
       met({ squares: (unit, person) => [{ city: person }], atPeace: true }).met
+        .length
+    ).to.equal(0);
+  });
+
+  it('should meet nobody for a land unit carried past at sea', (): void => {
+    expect(
+      met({ squares: (unit, person) => [{ city: person }], atSea: true }).met
         .length
     ).to.equal(0);
   });
