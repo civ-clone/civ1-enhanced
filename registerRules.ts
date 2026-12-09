@@ -196,17 +196,14 @@ import emptyCityMeeting from './Rules/Unit/meets';
 
 export const register = (game: Game): void => {
   // The ids superseded are imported from their packages, so renaming one breaks this build rather than leaving both
-  //  rules running. The sets before their rules, so each rule is switched as it arrives: the Hydro Plant's starts off.
-  //  A set of its own for each game, as a game may add to its sets.
+  //  rules running. The sets before their rules, so each rule is switched as it arrives. Every set is on as it comes
+  //  (civ-clone/web-renderer#1814). A set of its own for each game, as a game may add to its sets.
   game.ruleSets.register(
     new RuleSet(
       ENHANCED,
       new RuleSet(
         HYDRO_PLANT_SITE,
-        {
-          enabled: false,
-          supersedes: [CIV1_HYDRO_PLANT_SITE_RULE],
-        },
+        { supersedes: [CIV1_HYDRO_PLANT_SITE_RULE] },
         HYDRO_PLANT_SITE_RULE
       ),
       new RuleSet(
@@ -237,7 +234,7 @@ export const register = (game: Game): void => {
         { supersedes: [CIV1_LAND_UPRISING_RULE] },
         LAND_UPRISING_RULE
       ),
-      // civ-clone/web-renderer#960: two as play was, and two new, off to start with.
+      // civ-clone/web-renderer#960: two as play was, and two new.
       new RuleSet(
         UNITED_NATIONS_STOPS_COMPUTER_WARS,
         { supersedes: [CIV1_UNITED_NATIONS_PACIFIED_RULE] },
@@ -250,12 +247,12 @@ export const register = (game: Game): void => {
       ),
       new RuleSet(
         SDI_DEFENSE_SPARES_CITIES,
-        { enabled: false, supersedes: [CIV1_HALVE_CITIES_RULE] },
+        { supersedes: [CIV1_HALVE_CITIES_RULE] },
         HALVE_CITIES_RULE
       ),
       new RuleSet(
         DEFECTORS_STAY_VETERAN,
-        { enabled: false, supersedes: [CIV1_START_AFRESH_RULE] },
+        { supersedes: [CIV1_START_AFRESH_RULE] },
         KEEP_VETERAN_RULE
       ),
       // civ-clone/web-renderer#959. On Chieftain, v474.05's rule holds the same build in a smaller set of cities:
@@ -300,7 +297,6 @@ export const register = (game: Game): void => {
       //  holds the one rule that answers with the level, and the choice beneath it only says which.
       new RuleSet(
         BARBARIAN_ACTIVITY,
-        { enabled: false },
         BARBARIAN_ACTIVITY_RULE,
         new RuleSet(
           BARBARIAN_ACTIVITY_LEVEL,

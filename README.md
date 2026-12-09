@@ -28,7 +28,7 @@ Where a rule below says "the human", that is every player whose seat is not play
 no such seat (all computer players, or a game only watched), the v474.05 pollution and uprising rules never fire, so
 switching those sets off there means no pollution and no uprisings at all, and the United Nations stops no war.
 
-- `civ1-enhanced:hydro-plant-site` (`HYDRO_PLANT_SITE`), off to start with: `civ1-enhanced:city/build/hydro-plant-site`
+- `civ1-enhanced:hydro-plant-site` (`HYDRO_PLANT_SITE`): `civ1-enhanced:city/build/hydro-plant-site`
   lets a city build a Hydro Plant with Mountains or a River on its own square as well as next to it, as the manual's
   "on or near" has it. Supersedes `civ1-city-improvement:city/build/hydro-plant-site`, which, as v474.05, looks only
   at the eight squares around the city. Its `requirements` entry (`Requirements.hydroPlantSite`, condition
@@ -84,11 +84,11 @@ switching those sets off there means no pollution and no uprisings at all, and t
   (civ-clone/web-renderer#58), through `civ1-unit`'s `lib/stealAdvance`. Supersedes
   `civ1-unit:unit/technology-stolen/steal`, which, as v474.05, walks its list of advances from a random one and takes
   the first it can, so an advance after a run the thief knows is likelier.
-- `civ1-enhanced:sdi-defense-spares-cities` (`SDI_DEFENSE_SPARES_CITIES`), off to start with:
+- `civ1-enhanced:sdi-defense-spares-cities` (`SDI_DEFENSE_SPARES_CITIES`):
   `civ1-enhanced:unit/detonated/halve-cities` spares a city with SDI Defense its size as well as its units under a
   nuclear attack, as players commonly believe and Civ2 has it (civ-clone/web-renderer#129). Supersedes
   `civ1-unit:unit/detonated/halve-cities`, which, as v474.05, halves it all the same. Fallout still lands around it.
-- `civ1-enhanced:defectors-stay-veteran` (`DEFECTORS_STAY_VETERAN`), off to start with:
+- `civ1-enhanced:defectors-stay-veteran` (`DEFECTORS_STAY_VETERAN`):
   `civ1-enhanced:unit/transferred/keep-veteran` lets a unit that changes sides, bribed or with a city, keep its veteran
   status, through `civ1-unit`'s `lib/startAfresh`; it is still unfortified, with no moves and its fuel full. Supersedes
   `civ1-unit:unit/transferred/start-afresh`, which, as v474.05, starts it afresh as a new unit, no veteran.
@@ -145,7 +145,7 @@ switching those sets off there means no pollution and no uprisings at all, and t
   `civ1-science:research/advance-count/gained-in-play`, v474.05's `tech_count`, which counts only those gained in play:
   with this set off, the 0 to 3 random advances each civilization starts with neither make its research dearer nor
   raise its ranking.
-- `civ1-enhanced:barbarian-activity` (`BARBARIAN_ACTIVITY`), off to start with: how active the barbarians are,
+- `civ1-enhanced:barbarian-activity` (`BARBARIAN_ACTIVITY`): how active the barbarians are,
   chosen from `civ1-enhanced:barbarian-activity/level` (`BARBARIAN_ACTIVITY_LEVEL`), a choice of Dormant, Sporadic,
   Active (the default) and Fierce, or one drawn by the difficulty level (civ-clone/web-renderer#1008). Its rule,
   `civ1-enhanced:barbarians/activity` (`BARBARIAN_ACTIVITY_RULE`), answers `civ1-barbarians`' activity level

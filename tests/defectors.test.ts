@@ -76,7 +76,7 @@ const arrivesAfresh = (set: [string, boolean] | null): void => {
 describe('defectors stay veteran (civ-clone/web-renderer#960)', (): void => {
   (
     [
-      ['by default', null],
+      ['switched off', [DEFECTORS_STAY_VETERAN, false]],
       ['with the parent switched off', [ENHANCED, false]],
     ] as [string, [string, boolean] | null][]
   ).forEach(([name, set]): void => {
@@ -99,8 +99,15 @@ describe('defectors stay veteran (civ-clone/web-renderer#960)', (): void => {
     });
   });
 
-  describe('a unit that changes sides keeps its veteran status, switched on', (): void => {
-    const on: [string, boolean] = [DEFECTORS_STAY_VETERAN, true];
+  // On as it comes (civ-clone/web-renderer#1814).
+  describe('a unit that changes sides keeps its veteran status, by default', (): void => {
+    const on = null;
+
+    it('should be on', async (): Promise<void> => {
+      const { game } = await setUp(on);
+
+      expect(game.ruleSets.state(DEFECTORS_STAY_VETERAN)).to.equal('on');
+    });
 
     arrivesAfresh(on);
 
@@ -124,7 +131,7 @@ describe('defectors stay veteran (civ-clone/web-renderer#960)', (): void => {
           ])
         ).order()
       ).to.eql(expected);
-      expect((await setUp()).order()).to.eql([
+      expect((await setUp([DEFECTORS_STAY_VETERAN, false])).order()).to.eql([
         CIV1_START_AFRESH,
         'civ1-unit:unit/transferred/emit',
       ]);

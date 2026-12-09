@@ -93,18 +93,15 @@ const RuleIds_27 = require("./RuleIds");
 const meets_1 = require("./Rules/Unit/meets");
 const register = (game) => {
     // The ids superseded are imported from their packages, so renaming one breaks this build rather than leaving both
-    //  rules running. The sets before their rules, so each rule is switched as it arrives: the Hydro Plant's starts off.
-    //  A set of its own for each game, as a game may add to its sets.
-    game.ruleSets.register(new RuleSet_1.default(RuleSets_1.ENHANCED, new RuleSet_1.default(RuleSets_1.HYDRO_PLANT_SITE, {
-        enabled: false,
-        supersedes: [RuleIds_2.HYDRO_PLANT_SITE_RULE],
-    }, RuleIds_1.HYDRO_PLANT_SITE_RULE), new RuleSet_1.default(RuleSets_1.BARBARIAN_LEADER_RANSOM, { supersedes: [RuleIds_3.RANSOM_RULE] }, RuleIds_1.RANSOM_RULE), 
+    //  rules running. The sets before their rules, so each rule is switched as it arrives. Every set is on as it comes
+    //  (civ-clone/web-renderer#1814). A set of its own for each game, as a game may add to its sets.
+    game.ruleSets.register(new RuleSet_1.default(RuleSets_1.ENHANCED, new RuleSet_1.default(RuleSets_1.HYDRO_PLANT_SITE, { supersedes: [RuleIds_2.HYDRO_PLANT_SITE_RULE] }, RuleIds_1.HYDRO_PLANT_SITE_RULE), new RuleSet_1.default(RuleSets_1.BARBARIAN_LEADER_RANSOM, { supersedes: [RuleIds_3.RANSOM_RULE] }, RuleIds_1.RANSOM_RULE), 
     // Rules added to Civ1's, so nothing to supersede: switched off, v474.05's play is what is left.
     new RuleSet_1.default(RuleSets_1.OBSOLETE_BUILDS, ...RuleIds_1.OBSOLETE_BUILDS_RULES), 
     // Only the human's capture: v474.05 already has a computer player choose again, as `civ1-city`'s rule does.
     new RuleSet_1.default(RuleSets_1.CAPTURED_CITY_BUILD, { supersedes: [RuleIds_4.KEEP_BUILD_RULE] }, RuleIds_1.CLEAR_CAPTURED_BUILD_RULE), new RuleSet_1.default(RuleSets_1.POLLUTION_IN_EVERY_CITY, { supersedes: [RuleIds_2.POLLUTION_RULE] }, RuleIds_1.POLLUTION_RULE), new RuleSet_1.default(RuleSets_1.BARBARIAN_CITY_BUILDS, { supersedes: [RuleIds_3.RAIDERS_ONLY_RULE] }, RuleIds_1.RAIDERS_ONLY_RULE), new RuleSet_1.default(RuleSets_1.BARBARIAN_UPRISINGS, { supersedes: [RuleIds_3.LAND_UPRISING_RULE] }, RuleIds_1.LAND_UPRISING_RULE), 
-    // civ-clone/web-renderer#960: two as play was, and two new, off to start with.
-    new RuleSet_1.default(RuleSets_2.UNITED_NATIONS_STOPS_COMPUTER_WARS, { supersedes: [RuleIds_7.UNITED_NATIONS_PACIFIED_RULE] }, RuleIds_5.UNITED_NATIONS_PACIFIED_RULE), new RuleSet_1.default(RuleSets_2.EVEN_ADVANCE_STEALING, { supersedes: [RuleIds_6.STEAL_RULE] }, RuleIds_5.STEAL_RULE), new RuleSet_1.default(RuleSets_2.SDI_DEFENSE_SPARES_CITIES, { enabled: false, supersedes: [RuleIds_6.HALVE_CITIES_RULE] }, RuleIds_5.HALVE_CITIES_RULE), new RuleSet_1.default(RuleSets_2.DEFECTORS_STAY_VETERAN, { enabled: false, supersedes: [RuleIds_6.START_AFRESH_RULE] }, RuleIds_5.KEEP_VETERAN_RULE), 
+    // civ-clone/web-renderer#960: two as play was, and two new.
+    new RuleSet_1.default(RuleSets_2.UNITED_NATIONS_STOPS_COMPUTER_WARS, { supersedes: [RuleIds_7.UNITED_NATIONS_PACIFIED_RULE] }, RuleIds_5.UNITED_NATIONS_PACIFIED_RULE), new RuleSet_1.default(RuleSets_2.EVEN_ADVANCE_STEALING, { supersedes: [RuleIds_6.STEAL_RULE] }, RuleIds_5.STEAL_RULE), new RuleSet_1.default(RuleSets_2.SDI_DEFENSE_SPARES_CITIES, { supersedes: [RuleIds_6.HALVE_CITIES_RULE] }, RuleIds_5.HALVE_CITIES_RULE), new RuleSet_1.default(RuleSets_2.DEFECTORS_STAY_VETERAN, { supersedes: [RuleIds_6.START_AFRESH_RULE] }, RuleIds_5.KEEP_VETERAN_RULE), 
     // civ-clone/web-renderer#959. On Chieftain, v474.05's rule holds the same build in a smaller set of cities:
     //  superseded, so a held build gives one reason, this one. With it on, `civ1-unit`'s rule that removes a size-1
     //  city for its Settlers is never reached, so it needn't be superseded too.
@@ -121,7 +118,7 @@ const register = (game) => {
     new RuleSet_1.default(RuleSets_7.STARTING_ADVANCES_COUNT, { supersedes: [RuleIds_14.ADVANCE_COUNT_RULE] }, RuleIds_15.EVERY_ADVANCE_COUNT_RULE), 
     // civ-clone/web-renderer#1008: a choice can't start off, and a set switched off doesn't reach into one, so the set
     //  holds the one rule that answers with the level, and the choice beneath it only says which.
-    new RuleSet_1.default(RuleSets_8.BARBARIAN_ACTIVITY, { enabled: false }, RuleIds_16.BARBARIAN_ACTIVITY_RULE, new RuleSet_1.default(RuleSets_8.BARBARIAN_ACTIVITY_LEVEL, { exclusive: true, default: BarbarianActivities_1.DEFAULT_MEMBER }, ...BarbarianActivities_1.MEMBERS)), 
+    new RuleSet_1.default(RuleSets_8.BARBARIAN_ACTIVITY, RuleIds_16.BARBARIAN_ACTIVITY_RULE, new RuleSet_1.default(RuleSets_8.BARBARIAN_ACTIVITY_LEVEL, { exclusive: true, default: BarbarianActivities_1.DEFAULT_MEMBER }, ...BarbarianActivities_1.MEMBERS)), 
     // civ-clone/web-renderer#1029: today's railroads, so on to start with.
     new RuleSet_1.default(RuleSets_9.RAILROADS_IN_CITIES, {
         supersedes: [

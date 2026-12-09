@@ -179,8 +179,8 @@ const randomSpecials = [
   WARMED,
 ];
 
-// Each new variant that takes the place of a Civ1 rule, the rule it takes the place of, and its own: all off to start
-//  with but the fixed research costs, so play is v474.05's otherwise (civ-clone/web-renderer#960).
+// Each new variant that takes the place of a Civ1 rule, the rule it takes the place of, and its own
+//  (civ-clone/web-renderer#960): all on to start with (civ-clone/web-renderer#1814).
 const variants: [string, string, string][] = [
   [SDI_DEFENSE_SPARES_CITIES, CIV1_HALVE_CITIES, HALVE_CITIES_RULE],
   [DEFECTORS_STAY_VETERAN, CIV1_START_AFRESH, KEEP_VETERAN_RULE],
@@ -369,15 +369,15 @@ describe('registerRules', (): void => {
     });
   });
 
-  it('should start as today: the Hydro Plant as v474.05, the rest as civ-clone', (): void => {
+  it('should start with every enhanced rule on (civ-clone/web-renderer#1814)', (): void => {
     const game = loadGame(everyPackage);
 
-    expect(game.ruleSets.state(ENHANCED)).to.equal('mixed');
-    expect(game.ruleSets.state(HYDRO_PLANT_SITE)).to.equal('off');
+    expect(game.ruleSets.state(ENHANCED)).to.equal('on');
+    expect(game.ruleSets.state(HYDRO_PLANT_SITE)).to.equal('on');
     expect(game.ruleSets.state(OBSOLETE_BUILDS)).to.equal('on');
 
-    expect(enabled(game, CIV1_HYDRO_PLANT_SITE)).true;
-    expect(enabled(game, HYDRO_PLANT_SITE_RULE)).false;
+    expect(enabled(game, CIV1_HYDRO_PLANT_SITE)).false;
+    expect(enabled(game, HYDRO_PLANT_SITE_RULE)).true;
     expect(obsoleteBuilds(game)).true;
     replacements.forEach(([set, civ1Rule, rule]): void => {
       expect(game.ruleSets.state(set), set).to.equal('on');
@@ -385,12 +385,9 @@ describe('registerRules', (): void => {
       expect(enabled(game, rule), rule).true;
     });
     variants.forEach(([set, civ1Rule, rule]): void => {
-      // The fixed research costs start on (Dom, 2026-12-05), as the ages and the research cost by age do.
-      const on = set === FIXED_RESEARCH_COSTS;
-
-      expect(game.ruleSets.state(set), set).to.equal(on ? 'on' : 'off');
-      expect(enabled(game, civ1Rule), civ1Rule).to.equal(!on);
-      expect(enabled(game, rule), rule).to.equal(on);
+      expect(game.ruleSets.state(set), set).to.equal('on');
+      expect(enabled(game, civ1Rule), civ1Rule).false;
+      expect(enabled(game, rule), rule).true;
     });
     expect(game.ruleSets.state(AGES)).to.equal('on');
     ageRules.forEach((id: string): void => {
@@ -406,10 +403,8 @@ describe('registerRules', (): void => {
     expect(game.ruleSets.choices()).to.eql([]);
   });
 
-  it('should show the parent as mixed, and leave exactly the v474.05 rules running for every one it supersedes when it is switched off', (): void => {
+  it('should leave exactly the v474.05 rules running for every one it supersedes when the parent is switched off', (): void => {
     const game = loadGame(everyPackage);
-
-    expect(game.ruleSets.state(ENHANCED)).to.equal('mixed');
 
     game.ruleSets.set(ENHANCED, false);
 
@@ -432,9 +427,10 @@ describe('registerRules', (): void => {
     expect(game.ruleSets.validate()).to.eql([]);
   });
 
-  it('should switch on every enhanced rule when the parent is switched on, and supersede every Civ1 rule they replace', (): void => {
+  it('should switch on every enhanced rule when the parent is switched on again, and supersede every Civ1 rule they replace', (): void => {
     const game = loadGame(everyPackage);
 
+    game.ruleSets.set(ENHANCED, false);
     game.ruleSets.set(ENHANCED, true);
 
     expect(game.ruleSets.state(ENHANCED)).to.equal('on');
@@ -638,27 +634,25 @@ describe('registerRules', (): void => {
   it('should keep what was chosen through a save and a new game', (): void => {
     const game = loadGame(everyPackage);
 
-    game.ruleSets.set(HYDRO_PLANT_SITE, true);
+    game.ruleSets.set(HYDRO_PLANT_SITE, false);
     game.ruleSets.set(BARBARIAN_LEADER_RANSOM, false);
     game.ruleSets.set(OBSOLETE_BUILDS, false);
-    // Every other one of the four that started on.
     game.ruleSets.set(CAPTURED_CITY_BUILD, false);
     game.ruleSets.set(BARBARIAN_CITY_BUILDS, false);
     game.ruleSets.set(EVEN_ADVANCE_STEALING, false);
     game.ruleSets.set(SETTLERS_WAIT_FOR_SIZE_TWO, false);
-    // One of the two that start off.
-    game.ruleSets.set(SDI_DEFENSE_SPARES_CITIES, true);
+    game.ruleSets.set(SDI_DEFENSE_SPARES_CITIES, false);
 
     const choices = game.ruleSets.choices();
 
     expect(choices).to.eql([
-      { id: HYDRO_PLANT_SITE, value: true },
+      { id: HYDRO_PLANT_SITE, value: false },
       { id: BARBARIAN_LEADER_RANSOM, value: false },
       { id: OBSOLETE_BUILDS, value: false },
       { id: CAPTURED_CITY_BUILD, value: false },
       { id: BARBARIAN_CITY_BUILDS, value: false },
       { id: EVEN_ADVANCE_STEALING, value: false },
-      { id: SDI_DEFENSE_SPARES_CITIES, value: true },
+      { id: SDI_DEFENSE_SPARES_CITIES, value: false },
       { id: SETTLERS_WAIT_FOR_SIZE_TWO, value: false },
     ]);
 
@@ -666,8 +660,8 @@ describe('registerRules', (): void => {
 
     expect(restored.ruleSets.restore(choices)).to.eql([]);
     expect(restored.ruleSets.choices()).to.eql(choices);
-    expect(enabled(restored, CIV1_HYDRO_PLANT_SITE)).false;
-    expect(enabled(restored, HYDRO_PLANT_SITE_RULE)).true;
+    expect(enabled(restored, CIV1_HYDRO_PLANT_SITE)).true;
+    expect(enabled(restored, HYDRO_PLANT_SITE_RULE)).false;
     expect(enabled(restored, CIV1_RANSOM)).true;
     expect(enabled(restored, RANSOM_RULE)).false;
     expect(obsoleteBuilds(restored)).false;
@@ -683,16 +677,16 @@ describe('registerRules', (): void => {
     expect(enabled(restored, UNITED_NATIONS_PACIFIED_RULE)).true;
     expect(enabled(restored, CIV1_STEAL)).true;
     expect(enabled(restored, STEAL_RULE)).false;
-    expect(enabled(restored, CIV1_HALVE_CITIES)).false;
-    expect(enabled(restored, HALVE_CITIES_RULE)).true;
-    expect(enabled(restored, CIV1_START_AFRESH)).true;
-    expect(enabled(restored, KEEP_VETERAN_RULE)).false;
+    expect(enabled(restored, CIV1_HALVE_CITIES)).true;
+    expect(enabled(restored, HALVE_CITIES_RULE)).false;
+    expect(enabled(restored, CIV1_START_AFRESH)).false;
+    expect(enabled(restored, KEEP_VETERAN_RULE)).true;
     expect(enabled(restored, CIV1_CHIEFTAIN_SETTLERS)).true;
     expect(enabled(restored, SETTLERS_WAIT_RULE)).false;
     expect(restored.ruleSets.validate()).to.eql([]);
   });
 
-  it('should keep the parent switched off through a save, as the sets that start on switched off', (): void => {
+  it('should keep the parent switched off through a save, as the one choice', (): void => {
     const game = loadGame(everyPackage);
 
     game.ruleSets.set(ENHANCED, false);
@@ -700,37 +694,8 @@ describe('registerRules', (): void => {
     const choices = game.ruleSets.choices(),
       restored = loadGame(everyPackage);
 
-    // The Hydro Plant's, SDI Defense's and the defectors' sets already start off, so the parent switched off differs
-    //  from the defaults in the others, the research sets that start on (fixed costs, ages, cost by age) among them.
-    expect(choices).to.eql([
-      { id: BARBARIAN_LEADER_RANSOM, value: false },
-      { id: OBSOLETE_BUILDS, value: false },
-      { id: CAPTURED_CITY_BUILD, value: false },
-      { id: POLLUTION_IN_EVERY_CITY, value: false },
-      { id: BARBARIAN_CITY_BUILDS, value: false },
-      { id: BARBARIAN_UPRISINGS, value: false },
-      { id: UNITED_NATIONS_STOPS_COMPUTER_WARS, value: false },
-      { id: EVEN_ADVANCE_STEALING, value: false },
-      { id: SETTLERS_WAIT_FOR_SIZE_TWO, value: false },
-      { id: FIXED_RESEARCH_COSTS, value: false },
-      { id: AGES, value: false },
-      { id: RESEARCH_COST_BY_AGE, value: false },
-      { id: STARTING_ADVANCES_COUNT, value: false },
-      { id: RAILROADS_IN_CITIES, value: false },
-      { id: RAILROADS_FOR_EVERYONE, value: false },
-      { id: COASTAL_WONDERS, value: false },
-      { id: RANDOM_SPECIAL_RESOURCES, value: false },
-      { id: RANDOM_HUTS, value: false },
-      { id: ANY_HUT_OUTCOME, value: false },
-      { id: NO_CITY_DISASTERS, value: false },
-      { id: COMPUTER_PLAYERS_BUILD_WONDERS, value: false },
-      { id: CROWDING_KEEPS_CITY_SPACING, value: false },
-      { id: CIVIL_WAR_BY_CAPTOR, value: false },
-      { id: COMPUTER_PLAYERS_PAY_UPKEEP, value: false },
-      { id: RANDOM_STARTING_ADVANCES, value: false },
-      { id: DIPLOMATS_MEET_AS_AT_BORDERS, value: false },
-      { id: TALKS_BEFORE_AN_EMPTY_CITY, value: false },
-    ]);
+    // Every set starts on (civ-clone/web-renderer#1814), so the parent switched off is the one choice.
+    expect(choices).to.eql([{ id: ENHANCED, value: false }]);
     expect(restored.ruleSets.restore(choices)).to.eql([]);
     expect(restored.ruleSets.state(ENHANCED)).to.equal('off');
     expect(obsoleteBuilds(restored)).false;

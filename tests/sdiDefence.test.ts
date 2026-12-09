@@ -80,7 +80,7 @@ const setUp = async (
 describe('SDI Defense spares cities (civ-clone/web-renderer#960)', (): void => {
   (
     [
-      ['by default', null],
+      ['switched off', [SDI_DEFENSE_SPARES_CITIES, false]],
       ['with the parent switched off', [ENHANCED, false]],
     ] as [string, [string, boolean] | null][]
   ).forEach(([name, set]): void => {
@@ -105,8 +105,15 @@ describe('SDI Defense spares cities (civ-clone/web-renderer#960)', (): void => {
     });
   });
 
-  describe('a city with SDI Defense keeps its size, switched on', (): void => {
-    const on: [string, boolean] = [SDI_DEFENSE_SPARES_CITIES, true];
+  // On as it comes (civ-clone/web-renderer#1814).
+  describe('a city with SDI Defense keeps its size, by default', (): void => {
+    const on = null;
+
+    it('should be on', async (): Promise<void> => {
+      const { game } = await setUp(on);
+
+      expect(game.ruleSets.state(SDI_DEFENSE_SPARES_CITIES)).to.equal('on');
+    });
 
     it('should spare the SDI Defense city its size and its units, and halve the rest', async (): Promise<void> => {
       const { defender, detonate, exposed, shielded, size } = await setUp(on);
@@ -135,7 +142,7 @@ describe('SDI Defense spares cities (civ-clone/web-renderer#960)', (): void => {
           ])
         ).order()
       ).to.eql(expected);
-      expect((await setUp()).order()).to.eql(
+      expect((await setUp([SDI_DEFENSE_SPARES_CITIES, false])).order()).to.eql(
         expected.map((id) =>
           id === HALVE_CITIES_RULE ? CIV1_HALVE_CITIES : id
         )

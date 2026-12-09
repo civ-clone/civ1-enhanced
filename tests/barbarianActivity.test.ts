@@ -68,9 +68,7 @@ const atLevel = (
 ): Game => {
   const game = loadGame(packages, undefined, { rng: scriptedRng(rolls) });
 
-  if (on) {
-    game.ruleSets.set(BARBARIAN_ACTIVITY, true);
-  }
+  game.ruleSets.set(BARBARIAN_ACTIVITY, on);
 
   if (level !== null) {
     game.ruleSets.choose(BARBARIAN_ACTIVITY_LEVEL, memberId(level));
@@ -157,7 +155,7 @@ const units = (game: Game, player: Player): (typeof Unit)[] =>
 const rising = (): number[] => [0, 0, 12.5 / 13, 6.5 / 13, 0.9];
 
 describe('the barbarian activity (civ-clone/web-renderer#1008)', (): void => {
-  it('should be a set beneath the parent, off to start with, holding the rule that answers and a choice of five, Active to start with', (): void => {
+  it('should be a set beneath the parent, on to start with (civ-clone/web-renderer#1814), holding the rule that answers and a choice of five, Active to start with', (): void => {
     const game = loadGame();
 
     expect(game.ruleSets.get(BARBARIAN_ACTIVITY)!.memberIds()).to.eql([
@@ -174,12 +172,12 @@ describe('the barbarian activity (civ-clone/web-renderer#1008)', (): void => {
     expect(game.ruleSets.get(BARBARIAN_ACTIVITY_LEVEL)!.memberIds()).to.eql(
       MEMBERS
     );
-    expect(game.ruleSets.state(BARBARIAN_ACTIVITY)).to.equal('off');
+    expect(game.ruleSets.state(BARBARIAN_ACTIVITY)).to.equal('on');
     expect(game.ruleSets.chosen(BARBARIAN_ACTIVITY_LEVEL)).to.equal(
       DEFAULT_MEMBER
     );
     expect(DEFAULT_MEMBER).to.equal(memberId('active'));
-    expect(game.rules.getById(BARBARIAN_ACTIVITY_RULE)!.enabled()).false;
+    expect(game.rules.getById(BARBARIAN_ACTIVITY_RULE)!.enabled()).true;
     expect(
       game.ruleSets
         .validate()
@@ -446,7 +444,6 @@ describe('the barbarian activity (civ-clone/web-renderer#1008)', (): void => {
         });
 
       expect(file.ruleSets.choices).to.eql([
-        { id: BARBARIAN_ACTIVITY, value: true },
         { id: BARBARIAN_ACTIVITY_LEVEL, value: memberId('random') },
       ]);
 
