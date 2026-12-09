@@ -193,11 +193,22 @@ import { START_HANDICAP_RULE } from '@civ-clone/civ1-player/RuleIds';
 import { TALKS_BEFORE_AN_EMPTY_CITY } from './RuleSets';
 import { TALKS_BEFORE_AN_EMPTY_CITY_RULE } from './RuleIds';
 import emptyCityMeeting from './Rules/Unit/meets';
+import {
+  FIRST_BUILD_DEFENDER_RULE as CIV1_FIRST_BUILD_DEFENDER_RULE,
+  REPEAT_UNIT_RULE as CIV1_REPEAT_UNIT_RULE,
+} from '@civ-clone/civ1-unit/RuleIds';
+import { NEW_CITIES_BUILD_NOTHING, UNITS_DONT_REPEAT } from './RuleSets';
+import { NO_FIRST_BUILD_RULE, NO_REPEAT_RULE } from './RuleIds';
+import {
+  getNoFirstBuildRules,
+  getNoRepeatRules,
+} from './Rules/City/buildRules';
 
 export const register = (game: Game): void => {
   // The ids superseded are imported from their packages, so renaming one breaks this build rather than leaving both
   //  rules running. The sets before their rules, so each rule is switched as it arrives. Every set is on as it comes
-  //  (civ-clone/web-renderer#1814). A set of its own for each game, as a game may add to its sets.
+  //  (civ-clone/web-renderer#1814), but new cities building nothing (Dom, 2026-12-09). A set of its own for each game,
+  //  as a game may add to its sets.
   game.ruleSets.register(
     new RuleSet(
       ENHANCED,
@@ -403,11 +414,28 @@ export const register = (game: Game): void => {
       ),
       // civ-clone/web-renderer#733: ours, and on to start with (Dom, 2026-12-08). A rule added to the meetings
       //  there are, so nothing to supersede.
-      new RuleSet(TALKS_BEFORE_AN_EMPTY_CITY, TALKS_BEFORE_AN_EMPTY_CITY_RULE)
+      new RuleSet(TALKS_BEFORE_AN_EMPTY_CITY, TALKS_BEFORE_AN_EMPTY_CITY_RULE),
+      // civ-clone/web-renderer#1813: the build options that were a browser's, as rules saved with the game. A new city
+      //  starts on a defender, as v474.05's does, unless this is switched on (Dom, 2026-12-09).
+      new RuleSet(
+        NEW_CITIES_BUILD_NOTHING,
+        { enabled: false, supersedes: [CIV1_FIRST_BUILD_DEFENDER_RULE] },
+        NO_FIRST_BUILD_RULE
+      ),
+      // And a city asks after each unit, as play was, unless this is switched off, when it builds the same unit again,
+      //  as v474.05's does.
+      new RuleSet(
+        UNITS_DONT_REPEAT,
+        { supersedes: [CIV1_REPEAT_UNIT_RULE] },
+        NO_REPEAT_RULE
+      )
     )
   );
 
   game.rules.register(
+    // civ-clone/web-renderer#1813
+    ...getNoFirstBuildRules(),
+    ...getNoRepeatRules(),
     // civ-clone/web-renderer#1746
     ...diplomatMeeting(),
     // civ-clone/web-renderer#733

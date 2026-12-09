@@ -230,6 +230,12 @@ const COMPUTER_WONDER_RULES = [
   COMPUTER_BUILDS_NO_WONDER_RULE,
 ];
 
+import {
+  FIRST_BUILD_DEFENDER_RULE as CIV1_FIRST_BUILD_DEFENDER,
+  REPEAT_UNIT_RULE as CIV1_REPEAT_UNIT,
+} from '@civ-clone/civ1-unit/RuleIds';
+import { NEW_CITIES_BUILD_NOTHING, UNITS_DONT_REPEAT } from '../RuleSets';
+
 describe('registerRules', (): void => {
   it('should register against a game', (): void => {
     const game = new Game();
@@ -237,7 +243,7 @@ describe('registerRules', (): void => {
     expect((): void => register(game)).not.to.throw();
   });
 
-  it('should hold its twenty-five sets under one parent, with the ids exported', (): void => {
+  it('should hold its sets under one parent, with the ids exported', (): void => {
     const game = loadGame(everyPackage);
 
     expect(ENHANCED).to.equal('civ1-enhanced');
@@ -322,6 +328,8 @@ describe('registerRules', (): void => {
       RANDOM_STARTING_ADVANCES,
       DIPLOMATS_MEET_AS_AT_BORDERS,
       TALKS_BEFORE_AN_EMPTY_CITY,
+      NEW_CITIES_BUILD_NOTHING,
+      UNITS_DONT_REPEAT,
     ]);
     expect(game.ruleSets.get(RESEARCH_COST_BY_AGE)!.supersedes()).to.eql(
       byAge.map(([civ1Rule]) => civ1Rule)
@@ -369,10 +377,11 @@ describe('registerRules', (): void => {
     });
   });
 
-  it('should start with every enhanced rule on (civ-clone/web-renderer#1814)', (): void => {
+  it('should start with every enhanced rule on (civ-clone/web-renderer#1814), but new cities building nothing (#1813)', (): void => {
     const game = loadGame(everyPackage);
 
-    expect(game.ruleSets.state(ENHANCED)).to.equal('on');
+    expect(game.ruleSets.state(ENHANCED)).to.equal('mixed');
+    expect(game.ruleSets.state(NEW_CITIES_BUILD_NOTHING)).to.equal('off');
     expect(game.ruleSets.state(HYDRO_PLANT_SITE)).to.equal('on');
     expect(game.ruleSets.state(OBSOLETE_BUILDS)).to.equal('on');
 
@@ -486,6 +495,8 @@ describe('registerRules', (): void => {
       ...CIVIL_WAR_WHOSE_RULES,
       CIV1_START_HANDICAP,
       DIPLOMAT_AUDIENCE_RULE,
+      CIV1_FIRST_BUILD_DEFENDER,
+      CIV1_REPEAT_UNIT,
     ]);
     superseded.forEach((id: string): void => {
       expect(game.rules.getById(id), id).not.to.be.null;
@@ -686,7 +697,7 @@ describe('registerRules', (): void => {
     expect(restored.ruleSets.validate()).to.eql([]);
   });
 
-  it('should keep the parent switched off through a save, as the one choice', (): void => {
+  it('should keep the parent switched off through a save, as the sets that start on switched off', (): void => {
     const game = loadGame(everyPackage);
 
     game.ruleSets.set(ENHANCED, false);
@@ -694,8 +705,15 @@ describe('registerRules', (): void => {
     const choices = game.ruleSets.choices(),
       restored = loadGame(everyPackage);
 
-    // Every set starts on (civ-clone/web-renderer#1814), so the parent switched off is the one choice.
-    expect(choices).to.eql([{ id: ENHANCED, value: false }]);
+    // Every set but one starts on (civ-clone/web-renderer#1814, #1813), so the parent switched off differs from the
+    //  defaults in each of those.
+    expect(choices).to.eql(
+      game.ruleSets
+        .get(ENHANCED)!
+        .memberIds()
+        .filter((id: string): boolean => id !== NEW_CITIES_BUILD_NOTHING)
+        .map((id: string) => ({ id, value: false }))
+    );
     expect(restored.ruleSets.restore(choices)).to.eql([]);
     expect(restored.ruleSets.state(ENHANCED)).to.equal('off');
     expect(obsoleteBuilds(restored)).false;
