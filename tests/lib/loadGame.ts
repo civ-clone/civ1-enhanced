@@ -41,15 +41,24 @@ const registers: { [name in Package]: (game: Game) => void } = {
   'civ1-city-disaster': (game: Game): void =>
     require('@civ-clone/civ1-city-disaster/registerRules').register(game),
   'civ1-city-improvement': registerCityImprovement,
-  // Only its rule that notes a Diplomat's request, which `DIPLOMATS_MEET_AS_AT_BORDERS` takes the place of
-  //  (civ-clone/web-renderer#1746): the rest hold the talks themselves.
+  // Only its rules that `DIPLOMATS_MEET_AS_AT_BORDERS` and `AUDIENCES_RESTART_CLOCK` take the place of: the one that
+  //  notes a Diplomat's request (civ-clone/web-renderer#1746), and the one that keeps an audience off the meeting clock
+  //  (#1797). The rest hold the talks themselves.
   'civ1-diplomacy': (game: Game): void => {
+    const dependencies = {
+      clientRegistry: game.clients,
+      interactionRegistry: game.interactions,
+      ruleRegistry: game.rules,
+      turn: game.turn,
+    };
+
     game.rules.register(
-      ...require('@civ-clone/civ1-diplomacy/Rules/Unit/leader-met').getRules({
-        clientRegistry: game.clients,
-        interactionRegistry: game.interactions,
-        turn: game.turn,
-      })
+      ...require('@civ-clone/civ1-diplomacy/Rules/Unit/leader-met').getRules(
+        dependencies
+      ),
+      ...require('@civ-clone/civ1-diplomacy/Rules/Negotiation/restarts-clock').getRules(
+        dependencies
+      )
     );
   },
   'civ1-enhanced': registerEnhanced,

@@ -176,6 +176,10 @@ export const DIPLOMAT_MEETING_RULE = 'civ1-enhanced:unit/leader-met/meeting';
 export const TALKS_BEFORE_AN_EMPTY_CITY_RULE =
   'civ1-enhanced:unit/meets/empty-city';
 
+/** A Diplomat's audience restarts the meeting clock, as any meeting does. */
+export const AUDIENCE_RESTARTS_CLOCK_RULE =
+  'civ1-enhanced:negotiation/restarts-clock/audience';
+
 /** A new city is given nothing to build. */
 export const NO_FIRST_BUILD_RULE = 'civ1-enhanced:city/created/no-first-build';
 

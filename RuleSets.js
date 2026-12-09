@@ -2,7 +2,7 @@
 // The ids of the rule sets this package registers (civ-clone/web-renderer#954), for whatever switches them. Each is a
 //  departure from v474.05, and all are beneath `ENHANCED`, so a game can switch them as one.
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UNITS_DONT_REPEAT = exports.NEW_CITIES_BUILD_NOTHING = exports.TALKS_BEFORE_AN_EMPTY_CITY = exports.DIPLOMATS_MEET_AS_AT_BORDERS = exports.RANDOM_STARTING_ADVANCES = exports.COMPUTER_PLAYERS_PAY_UPKEEP = exports.CIVIL_WAR_BY_CAPTOR = exports.CROWDING_KEEPS_CITY_SPACING = exports.COMPUTER_PLAYERS_BUILD_WONDERS = exports.NO_CITY_DISASTERS = exports.ANY_HUT_OUTCOME = exports.RANDOM_HUTS = exports.RANDOM_SPECIAL_RESOURCES = exports.COASTAL_WONDERS = exports.RAILROADS_FOR_EVERYONE = exports.RAILROADS_IN_CITIES = exports.BARBARIAN_ACTIVITY_LEVEL = exports.BARBARIAN_ACTIVITY = exports.STARTING_ADVANCES_COUNT = exports.RESEARCH_COST_BY_AGE = exports.AGES = exports.FIXED_RESEARCH_COSTS = exports.SETTLERS_WAIT_FOR_SIZE_TWO = exports.DEFECTORS_STAY_VETERAN = exports.SDI_DEFENSE_SPARES_CITIES = exports.EVEN_ADVANCE_STEALING = exports.UNITED_NATIONS_STOPS_COMPUTER_WARS = exports.BARBARIAN_UPRISINGS = exports.BARBARIAN_CITY_BUILDS = exports.POLLUTION_IN_EVERY_CITY = exports.CAPTURED_CITY_BUILD = exports.OBSOLETE_BUILDS = exports.BARBARIAN_LEADER_RANSOM = exports.HYDRO_PLANT_SITE = exports.ENHANCED = void 0;
+exports.UNITS_DONT_REPEAT = exports.NEW_CITIES_BUILD_NOTHING = exports.AUDIENCES_RESTART_CLOCK = exports.TALKS_BEFORE_AN_EMPTY_CITY = exports.DIPLOMATS_MEET_AS_AT_BORDERS = exports.RANDOM_STARTING_ADVANCES = exports.COMPUTER_PLAYERS_PAY_UPKEEP = exports.CIVIL_WAR_BY_CAPTOR = exports.CROWDING_KEEPS_CITY_SPACING = exports.COMPUTER_PLAYERS_BUILD_WONDERS = exports.NO_CITY_DISASTERS = exports.ANY_HUT_OUTCOME = exports.RANDOM_HUTS = exports.RANDOM_SPECIAL_RESOURCES = exports.COASTAL_WONDERS = exports.RAILROADS_FOR_EVERYONE = exports.RAILROADS_IN_CITIES = exports.BARBARIAN_ACTIVITY_LEVEL = exports.BARBARIAN_ACTIVITY = exports.STARTING_ADVANCES_COUNT = exports.RESEARCH_COST_BY_AGE = exports.AGES = exports.FIXED_RESEARCH_COSTS = exports.SETTLERS_WAIT_FOR_SIZE_TWO = exports.DEFECTORS_STAY_VETERAN = exports.SDI_DEFENSE_SPARES_CITIES = exports.EVEN_ADVANCE_STEALING = exports.UNITED_NATIONS_STOPS_COMPUTER_WARS = exports.BARBARIAN_UPRISINGS = exports.BARBARIAN_CITY_BUILDS = exports.POLLUTION_IN_EVERY_CITY = exports.CAPTURED_CITY_BUILD = exports.OBSOLETE_BUILDS = exports.BARBARIAN_LEADER_RANSOM = exports.HYDRO_PLANT_SITE = exports.ENHANCED = void 0;
 /** Every rule set of this package. */
 exports.ENHANCED = 'civ1-enhanced';
 /**
@@ -203,6 +203,13 @@ exports.DIPLOMATS_MEET_AS_AT_BORDERS = 'civ1-enhanced:diplomats-meet-as-at-borde
  * (Dom, 2026-12-08).
  */
 exports.TALKS_BEFORE_AN_EMPTY_CITY = 'civ1-enhanced:talks-before-an-empty-city';
+/**
+ * A Diplomat's audience restarts the wait before the next meeting, as any meeting does (civ-clone/web-renderer#1797).
+ * v474.05 restarts it only for a meeting at a border. Takes the place of civ1-diplomacy's rule that leaves the wait
+ * as it was after an audience. On to start with (Dom, 2026-12-09). It matters only while `DIPLOMATS_MEET_AS_AT_BORDERS`
+ * is off: with that on, a Diplomat's meeting is no audience.
+ */
+exports.AUDIENCES_RESTART_CLOCK = 'civ1-enhanced:audiences-restart-clock';
 /**
  * A new city starts on nothing and its player chooses (civ-clone/web-renderer#1813). v474.05 starts a person's new
  * city on a defender: Militia, Musketeers with Gunpowder, Riflemen with Conscription (`CITY.C`). Takes the place of

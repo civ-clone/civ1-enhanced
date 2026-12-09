@@ -89,11 +89,16 @@ const leaderMet_1 = require("./Rules/Unit/leaderMet");
 const RuleIds_26 = require("@civ-clone/civ1-player/RuleIds");
 // civ-clone/web-renderer#733
 const RuleSets_14 = require("./RuleSets");
-const RuleIds_27 = require("./RuleIds");
-const meets_1 = require("./Rules/Unit/meets");
-const RuleIds_28 = require("@civ-clone/civ1-unit/RuleIds");
+// civ-clone/web-renderer#1797
 const RuleSets_15 = require("./RuleSets");
+const RuleIds_27 = require("@civ-clone/civ1-diplomacy/RuleIds");
+const RuleIds_28 = require("./RuleIds");
+const restartsClock_1 = require("./Rules/Negotiation/restartsClock");
 const RuleIds_29 = require("./RuleIds");
+const meets_1 = require("./Rules/Unit/meets");
+const RuleIds_30 = require("@civ-clone/civ1-unit/RuleIds");
+const RuleSets_16 = require("./RuleSets");
+const RuleIds_31 = require("./RuleIds");
 const buildRules_1 = require("./Rules/City/buildRules");
 const register = (game) => {
     // The ids superseded are imported from their packages, so renaming one breaks this build rather than leaving both
@@ -173,18 +178,21 @@ const register = (game) => {
     new RuleSet_1.default(RuleSets_13.DIPLOMATS_MEET_AS_AT_BORDERS, { supersedes: [RuleIds_24.DIPLOMAT_AUDIENCE_RULE] }, RuleIds_25.DIPLOMAT_MEETING_RULE), 
     // civ-clone/web-renderer#733: ours, and on to start with (Dom, 2026-12-08). A rule added to the meetings
     //  there are, so nothing to supersede.
-    new RuleSet_1.default(RuleSets_14.TALKS_BEFORE_AN_EMPTY_CITY, RuleIds_27.TALKS_BEFORE_AN_EMPTY_CITY_RULE), 
+    new RuleSet_1.default(RuleSets_14.TALKS_BEFORE_AN_EMPTY_CITY, RuleIds_29.TALKS_BEFORE_AN_EMPTY_CITY_RULE), 
+    // civ-clone/web-renderer#1797: ours, and on to start with (Dom, 2026-12-09). Stands in the place of
+    //  civ1-diplomacy's rule that an audience leaves the meeting clock as it was.
+    new RuleSet_1.default(RuleSets_15.AUDIENCES_RESTART_CLOCK, { supersedes: [RuleIds_27.RESTARTS_CLOCK_RULE] }, RuleIds_28.AUDIENCE_RESTARTS_CLOCK_RULE), 
     // civ-clone/web-renderer#1813: the build options that were a browser's, as rules saved with the game. A new city
     //  starts on a defender, as v474.05's does, unless this is switched on (Dom, 2026-12-09).
-    new RuleSet_1.default(RuleSets_15.NEW_CITIES_BUILD_NOTHING, { enabled: false, supersedes: [RuleIds_28.FIRST_BUILD_DEFENDER_RULE] }, RuleIds_29.NO_FIRST_BUILD_RULE), 
+    new RuleSet_1.default(RuleSets_16.NEW_CITIES_BUILD_NOTHING, { enabled: false, supersedes: [RuleIds_30.FIRST_BUILD_DEFENDER_RULE] }, RuleIds_31.NO_FIRST_BUILD_RULE), 
     // And a city asks after each unit, as play was, unless this is switched off, when it builds the same unit again,
     //  as v474.05's does.
-    new RuleSet_1.default(RuleSets_15.UNITS_DONT_REPEAT, { supersedes: [RuleIds_28.REPEAT_UNIT_RULE] }, RuleIds_29.NO_REPEAT_RULE)));
+    new RuleSet_1.default(RuleSets_16.UNITS_DONT_REPEAT, { supersedes: [RuleIds_30.REPEAT_UNIT_RULE] }, RuleIds_31.NO_REPEAT_RULE)));
     game.rules.register(
     // civ-clone/web-renderer#1813
     ...(0, buildRules_1.getNoFirstBuildRules)(), ...(0, buildRules_1.getNoRepeatRules)(), 
     // civ-clone/web-renderer#1746
-    ...(0, leaderMet_1.default)(), 
+    ...(0, leaderMet_1.default)(), ...(0, restartsClock_1.default)(), 
     // civ-clone/web-renderer#733
     ...(0, meets_1.default)(game), ...(0, build_1.default)(game), ...(0, captured_1.default)(game), ...(0, processYield_1.default)(game), ...(0, researchComplete_1.default)(game), ...(0, start_1.default)(game), ...(0, start_1.getNoComputerWonderRules)(), ...(0, settles_here_1.getSpacedRules)(game.difficulty, game.clients, game.playerResearch, game.rules, game.cities, game.terrainFeatures), ...(0, start_1.getNoDisasterRules)(), 
     // civ-clone/web-renderer#125
