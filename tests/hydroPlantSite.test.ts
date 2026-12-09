@@ -103,17 +103,11 @@ describe('a Hydro Plant site (civ-clone/web-renderer#954)', (): void => {
   });
 
   describe('as the manual has it, by default', (): void => {
-    const switchedOn = (): Game => {
-      const game = loadGame();
-
-      game.ruleSets.set(HYDRO_PLANT_SITE, true);
-
-      return game;
-    };
+    const onByDefault = (): Game => loadGame();
 
     [Mountains, River].forEach((Mountainous): void => {
       it(`should allow one with ${Mountainous.name} on the city's own square`, async (): Promise<void> => {
-        const game = switchedOn();
+        const game = onByDefault();
 
         expect(site(game, await withTerrain(game, Mountainous, 'city'))).to.eql(
           {
@@ -124,7 +118,7 @@ describe('a Hydro Plant site (civ-clone/web-renderer#954)', (): void => {
       });
 
       it(`should still allow one with ${Mountainous.name} next to the city`, async (): Promise<void> => {
-        const game = switchedOn();
+        const game = onByDefault();
 
         expect(
           site(game, await withTerrain(game, Mountainous, 'next to it'))
@@ -136,7 +130,7 @@ describe('a Hydro Plant site (civ-clone/web-renderer#954)', (): void => {
     });
 
     it('should refuse one with neither on or near the city', async (): Promise<void> => {
-      const game = switchedOn();
+      const game = onByDefault();
 
       expect(site(game, await withTerrain(game, Mountains, 'nowhere'))).to.eql({
         running: ['civ1-enhanced:city/build/hydro-plant-site'],
@@ -145,7 +139,7 @@ describe('a Hydro Plant site (civ-clone/web-renderer#954)', (): void => {
     });
 
     it("should say it supersedes civ1-city-improvement's rule, and give it back when switched off", async (): Promise<void> => {
-      const game = switchedOn(),
+      const game = onByDefault(),
         enhanced = game.ruleSets.describe().find(({ id }) => id === ENHANCED)!,
         hydroPlantSite = enhanced.members.find(
           ({ id }) => id === HYDRO_PLANT_SITE
@@ -229,8 +223,6 @@ describe('a Hydro Plant site (civ-clone/web-renderer#954)', (): void => {
     it("should be in force by default, in civ1-city-improvement's place, and named as the reason with neither on or near the city", async (): Promise<void> => {
       const game = loadGame();
 
-      game.ruleSets.set(HYDRO_PLANT_SITE, true);
-
       const tile = await withTerrain(game, Mountains, 'nowhere');
 
       expect(inForce(game)).to.eql([HYDRO_PLANT_SITE_RULE]);
@@ -251,8 +243,6 @@ describe('a Hydro Plant site (civ-clone/web-renderer#954)', (): void => {
 
     it("should name no site reason by default with Mountains on the city's own square", async (): Promise<void> => {
       const game = loadGame();
-
-      game.ruleSets.set(HYDRO_PLANT_SITE, true);
 
       expect(
         refusedBy(game, await withTerrain(game, Mountains, 'city')).filter(
