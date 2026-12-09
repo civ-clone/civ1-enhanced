@@ -191,6 +191,11 @@ import diplomatMeeting from './Rules/Unit/leaderMet';
 import { START_HANDICAP_RULE } from '@civ-clone/civ1-player/RuleIds';
 // civ-clone/web-renderer#733
 import { TALKS_BEFORE_AN_EMPTY_CITY } from './RuleSets';
+// civ-clone/web-renderer#1797
+import { AUDIENCES_RESTART_CLOCK } from './RuleSets';
+import { RESTARTS_CLOCK_RULE as CIV1_RESTARTS_CLOCK_RULE } from '@civ-clone/civ1-diplomacy/RuleIds';
+import { AUDIENCE_RESTARTS_CLOCK_RULE } from './RuleIds';
+import negotiationRestartsClock from './Rules/Negotiation/restartsClock';
 import { TALKS_BEFORE_AN_EMPTY_CITY_RULE } from './RuleIds';
 import emptyCityMeeting from './Rules/Unit/meets';
 import {
@@ -415,6 +420,13 @@ export const register = (game: Game): void => {
       // civ-clone/web-renderer#733: ours, and on to start with (Dom, 2026-12-08). A rule added to the meetings
       //  there are, so nothing to supersede.
       new RuleSet(TALKS_BEFORE_AN_EMPTY_CITY, TALKS_BEFORE_AN_EMPTY_CITY_RULE),
+      // civ-clone/web-renderer#1797: ours, and on to start with (Dom, 2026-12-09). Stands in the place of
+      //  civ1-diplomacy's rule that an audience leaves the meeting clock as it was.
+      new RuleSet(
+        AUDIENCES_RESTART_CLOCK,
+        { supersedes: [CIV1_RESTARTS_CLOCK_RULE] },
+        AUDIENCE_RESTARTS_CLOCK_RULE
+      ),
       // civ-clone/web-renderer#1813: the build options that were a browser's, as rules saved with the game. A new city
       //  starts on a defender, as v474.05's does, unless this is switched on (Dom, 2026-12-09).
       new RuleSet(
@@ -438,6 +450,7 @@ export const register = (game: Game): void => {
     ...getNoRepeatRules(),
     // civ-clone/web-renderer#1746
     ...diplomatMeeting(),
+    ...negotiationRestartsClock(),
     // civ-clone/web-renderer#733
     ...emptyCityMeeting(game),
     ...cityBuild(game),

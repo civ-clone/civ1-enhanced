@@ -31,6 +31,7 @@ import {
   RANDOM_STARTING_ADVANCES,
   DIPLOMATS_MEET_AS_AT_BORDERS,
   TALKS_BEFORE_AN_EMPTY_CITY,
+  AUDIENCES_RESTART_CLOCK,
 } from '../RuleSets';
 import { CIVIL_WAR_WHOSE_RULES } from '@civ-clone/civ1-game-end/RuleIds';
 import { CIVIL_WAR_OUTRANKS_CAPTOR_RULE } from '../RuleIds';
@@ -118,8 +119,14 @@ import {
 } from '@civ-clone/civ1-science/RuleIds';
 import { START_HANDICAP_RULE as CIV1_START_HANDICAP } from '@civ-clone/civ1-player/RuleIds';
 import { STARTING_ADVANCES_RULE } from '@civ-clone/civ1-science/RuleIds';
-import { DIPLOMAT_AUDIENCE_RULE } from '@civ-clone/civ1-diplomacy/RuleIds';
-import { DIPLOMAT_MEETING_RULE } from '../RuleIds';
+import {
+  DIPLOMAT_AUDIENCE_RULE,
+  RESTARTS_CLOCK_RULE,
+} from '@civ-clone/civ1-diplomacy/RuleIds';
+import {
+  AUDIENCE_RESTARTS_CLOCK_RULE,
+  DIPLOMAT_MEETING_RULE,
+} from '../RuleIds';
 
 // Each set that takes the place of a Civ1 rule, the rule it takes the place of, and its own: all on to start with.
 const replacements: [string, string, string][] = [
@@ -164,6 +171,8 @@ const replacements: [string, string, string][] = [
   [RANDOM_STARTING_ADVANCES, CIV1_START_HANDICAP, STARTING_ADVANCES_RULE],
   // civ-clone/web-renderer#1746
   [DIPLOMATS_MEET_AS_AT_BORDERS, DIPLOMAT_AUDIENCE_RULE, DIPLOMAT_MEETING_RULE],
+  // civ-clone/web-renderer#1797
+  [AUDIENCES_RESTART_CLOCK, RESTARTS_CLOCK_RULE, AUDIENCE_RESTARTS_CLOCK_RULE],
 ];
 
 // The random huts' members: the rule that places them, and where it may.
@@ -328,6 +337,7 @@ describe('registerRules', (): void => {
       RANDOM_STARTING_ADVANCES,
       DIPLOMATS_MEET_AS_AT_BORDERS,
       TALKS_BEFORE_AN_EMPTY_CITY,
+      AUDIENCES_RESTART_CLOCK,
       NEW_CITIES_BUILD_NOTHING,
       UNITS_DONT_REPEAT,
     ]);
@@ -495,6 +505,7 @@ describe('registerRules', (): void => {
       ...CIVIL_WAR_WHOSE_RULES,
       CIV1_START_HANDICAP,
       DIPLOMAT_AUDIENCE_RULE,
+      RESTARTS_CLOCK_RULE,
       CIV1_FIRST_BUILD_DEFENDER,
       CIV1_REPEAT_UNIT,
     ]);
@@ -625,6 +636,12 @@ describe('registerRules', (): void => {
       {
         kind: 'unknown-superseded',
         ids: [DIPLOMATS_MEET_AS_AT_BORDERS, DIPLOMAT_AUDIENCE_RULE],
+        blocking: false,
+      },
+      // civ-clone/web-renderer#1797
+      {
+        kind: 'unknown-superseded',
+        ids: [AUDIENCES_RESTART_CLOCK, RESTARTS_CLOCK_RULE],
         blocking: false,
       },
     ]);

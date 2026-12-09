@@ -245,6 +245,13 @@ export const TALKS_BEFORE_AN_EMPTY_CITY =
   'civ1-enhanced:talks-before-an-empty-city';
 
 /**
+ * A Diplomat's audience restarts the wait before the next meeting, as any meeting does (civ-clone/web-renderer#1797).
+ * v474.05 restarts it only for a meeting at a border. Takes the place of civ1-diplomacy's rule that leaves the wait
+ * as it was after an audience. On to start with (Dom, 2026-12-09).
+ */
+export const AUDIENCES_RESTART_CLOCK = 'civ1-enhanced:audiences-restart-clock';
+
+/**
  * A new city starts on nothing and its player chooses (civ-clone/web-renderer#1813). v474.05 starts a person's new
  * city on a defender: Militia, Musketeers with Gunpowder, Riflemen with Conscription (`CITY.C`). Takes the place of
  * civ1-unit's rule for that while it is on. Off to start with (Dom, 2026-12-09), so a new city builds a defender.

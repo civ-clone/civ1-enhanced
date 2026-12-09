@@ -21,14 +21,17 @@ const registers = {
     //  game, which other tests use.
     'civ1-city-disaster': (game) => require('@civ-clone/civ1-city-disaster/registerRules').register(game),
     'civ1-city-improvement': registerRules_3.default,
-    // Only its rule that notes a Diplomat's request, which `DIPLOMATS_MEET_AS_AT_BORDERS` takes the place of
-    //  (civ-clone/web-renderer#1746): the rest hold the talks themselves.
+    // Only its rules that `DIPLOMATS_MEET_AS_AT_BORDERS` and `AUDIENCES_RESTART_CLOCK` take the place of: the one that
+    //  notes a Diplomat's request (civ-clone/web-renderer#1746), and the one that keeps an audience off the meeting clock
+    //  (#1797). The rest hold the talks themselves.
     'civ1-diplomacy': (game) => {
-        game.rules.register(...require('@civ-clone/civ1-diplomacy/Rules/Unit/leader-met').getRules({
+        const dependencies = {
             clientRegistry: game.clients,
             interactionRegistry: game.interactions,
+            ruleRegistry: game.rules,
             turn: game.turn,
-        }));
+        };
+        game.rules.register(...require('@civ-clone/civ1-diplomacy/Rules/Unit/leader-met').getRules(dependencies), ...require('@civ-clone/civ1-diplomacy/Rules/Negotiation/restarts-clock').getRules(dependencies));
     },
     'civ1-enhanced': registerRules_4.default,
     // The civil war's rules, two of which `CIVIL_WAR_BY_CAPTOR` takes the place of (civ-clone/web-renderer#125).

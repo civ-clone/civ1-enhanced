@@ -1,6 +1,16 @@
-import { DIPLOMATS_MEET_AS_AT_BORDERS, ENHANCED } from '../RuleSets';
-import { DIPLOMAT_AUDIENCE_RULE } from '@civ-clone/civ1-diplomacy/RuleIds';
-import { DIPLOMAT_MEETING_RULE } from '../RuleIds';
+import {
+  AUDIENCES_RESTART_CLOCK,
+  DIPLOMATS_MEET_AS_AT_BORDERS,
+  ENHANCED,
+} from '../RuleSets';
+import {
+  DIPLOMAT_AUDIENCE_RULE,
+  RESTARTS_CLOCK_RULE,
+} from '@civ-clone/civ1-diplomacy/RuleIds';
+import {
+  AUDIENCE_RESTARTS_CLOCK_RULE,
+  DIPLOMAT_MEETING_RULE,
+} from '../RuleIds';
 import Client from '@civ-clone/core-client/Client';
 import { Game } from '@civ-clone/core-game/Game';
 import LeaderMet from '@civ-clone/base-unit-action-meet-with-leader/Rules/LeaderMet';
@@ -89,5 +99,33 @@ describe('a Diplomat’s meeting with a leader (civ-clone/web-renderer#1746)', (
     plain.ruleSets.set(ENHANCED, false);
 
     expect(enabled(plain, DIPLOMAT_AUDIENCE_RULE)).true;
+  });
+});
+
+describe('a Diplomat’s audience and the meeting clock (civ-clone/web-renderer#1797)', (): void => {
+  it("should be on to start with, superseding civ1-diplomacy's rule that an audience leaves the clock as it was", (): void => {
+    const started = game(),
+      set = started.ruleSets.get(AUDIENCES_RESTART_CLOCK)!;
+
+    expect(AUDIENCES_RESTART_CLOCK).to.equal(
+      'civ1-enhanced:audiences-restart-clock'
+    );
+    expect(set.memberIds()).to.eql([AUDIENCE_RESTARTS_CLOCK_RULE]);
+    expect(set.supersedes()).to.eql([RESTARTS_CLOCK_RULE]);
+    expect(started.ruleSets.state(AUDIENCES_RESTART_CLOCK)).to.equal('on');
+    expect(enabled(started, RESTARTS_CLOCK_RULE)).false;
+    expect(enabled(started, AUDIENCE_RESTARTS_CLOCK_RULE)).true;
+  });
+
+  it('should leave the rule on when it is off, or all of Civ1 Enhanced is, as v474.05 does', (): void => {
+    const off = game();
+
+    off.ruleSets.set(AUDIENCES_RESTART_CLOCK, false);
+    expect(enabled(off, RESTARTS_CLOCK_RULE)).true;
+
+    const plain = game();
+
+    plain.ruleSets.set(ENHANCED, false);
+    expect(enabled(plain, RESTARTS_CLOCK_RULE)).true;
   });
 });
