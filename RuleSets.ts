@@ -243,3 +243,18 @@ export const DIPLOMATS_MEET_AS_AT_BORDERS =
  */
 export const TALKS_BEFORE_AN_EMPTY_CITY =
   'civ1-enhanced:talks-before-an-empty-city';
+
+/**
+ * A new city starts on nothing and its player chooses (civ-clone/web-renderer#1813). v474.05 starts a person's new
+ * city on a defender: Militia, Musketeers with Gunpowder, Riflemen with Conscription (`CITY.C`). Takes the place of
+ * civ1-unit's rule for that while it is on. Off to start with (Dom, 2026-12-09), so a new city builds a defender.
+ */
+export const NEW_CITIES_BUILD_NOTHING =
+  'civ1-enhanced:new-cities-build-nothing';
+
+/**
+ * A city that finishes a unit asks its player what to build next (civ-clone/web-renderer#1813). v474.05 keeps a
+ * person's city building the same unit, whatever it is (`CITYMGT.C`). Takes the place of civ1-unit's rule for that
+ * while it is on. On to start with (Dom, 2026-12-09), as play was.
+ */
+export const UNITS_DONT_REPEAT = 'civ1-enhanced:units-dont-repeat';

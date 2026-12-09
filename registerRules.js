@@ -91,10 +91,15 @@ const RuleIds_26 = require("@civ-clone/civ1-player/RuleIds");
 const RuleSets_14 = require("./RuleSets");
 const RuleIds_27 = require("./RuleIds");
 const meets_1 = require("./Rules/Unit/meets");
+const RuleIds_28 = require("@civ-clone/civ1-unit/RuleIds");
+const RuleSets_15 = require("./RuleSets");
+const RuleIds_29 = require("./RuleIds");
+const buildRules_1 = require("./Rules/City/buildRules");
 const register = (game) => {
     // The ids superseded are imported from their packages, so renaming one breaks this build rather than leaving both
     //  rules running. The sets before their rules, so each rule is switched as it arrives. Every set is on as it comes
-    //  (civ-clone/web-renderer#1814). A set of its own for each game, as a game may add to its sets.
+    //  (civ-clone/web-renderer#1814), but new cities building nothing (Dom, 2026-12-09). A set of its own for each game,
+    //  as a game may add to its sets.
     game.ruleSets.register(new RuleSet_1.default(RuleSets_1.ENHANCED, new RuleSet_1.default(RuleSets_1.HYDRO_PLANT_SITE, { supersedes: [RuleIds_2.HYDRO_PLANT_SITE_RULE] }, RuleIds_1.HYDRO_PLANT_SITE_RULE), new RuleSet_1.default(RuleSets_1.BARBARIAN_LEADER_RANSOM, { supersedes: [RuleIds_3.RANSOM_RULE] }, RuleIds_1.RANSOM_RULE), 
     // Rules added to Civ1's, so nothing to supersede: switched off, v474.05's play is what is left.
     new RuleSet_1.default(RuleSets_1.OBSOLETE_BUILDS, ...RuleIds_1.OBSOLETE_BUILDS_RULES), 
@@ -168,8 +173,16 @@ const register = (game) => {
     new RuleSet_1.default(RuleSets_13.DIPLOMATS_MEET_AS_AT_BORDERS, { supersedes: [RuleIds_24.DIPLOMAT_AUDIENCE_RULE] }, RuleIds_25.DIPLOMAT_MEETING_RULE), 
     // civ-clone/web-renderer#733: ours, and on to start with (Dom, 2026-12-08). A rule added to the meetings
     //  there are, so nothing to supersede.
-    new RuleSet_1.default(RuleSets_14.TALKS_BEFORE_AN_EMPTY_CITY, RuleIds_27.TALKS_BEFORE_AN_EMPTY_CITY_RULE)));
+    new RuleSet_1.default(RuleSets_14.TALKS_BEFORE_AN_EMPTY_CITY, RuleIds_27.TALKS_BEFORE_AN_EMPTY_CITY_RULE), 
+    // civ-clone/web-renderer#1813: the build options that were a browser's, as rules saved with the game. A new city
+    //  starts on a defender, as v474.05's does, unless this is switched on (Dom, 2026-12-09).
+    new RuleSet_1.default(RuleSets_15.NEW_CITIES_BUILD_NOTHING, { enabled: false, supersedes: [RuleIds_28.FIRST_BUILD_DEFENDER_RULE] }, RuleIds_29.NO_FIRST_BUILD_RULE), 
+    // And a city asks after each unit, as play was, unless this is switched off, when it builds the same unit again,
+    //  as v474.05's does.
+    new RuleSet_1.default(RuleSets_15.UNITS_DONT_REPEAT, { supersedes: [RuleIds_28.REPEAT_UNIT_RULE] }, RuleIds_29.NO_REPEAT_RULE)));
     game.rules.register(
+    // civ-clone/web-renderer#1813
+    ...(0, buildRules_1.getNoFirstBuildRules)(), ...(0, buildRules_1.getNoRepeatRules)(), 
     // civ-clone/web-renderer#1746
     ...(0, leaderMet_1.default)(), 
     // civ-clone/web-renderer#733

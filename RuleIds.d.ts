@@ -131,3 +131,9 @@ export declare const DIPLOMAT_MEETING_RULE =
 /** A land unit beside another player's empty city meets the city's owner. */
 export declare const TALKS_BEFORE_AN_EMPTY_CITY_RULE =
   'civ1-enhanced:unit/meets/empty-city';
+/** A new city is given nothing to build. */
+export declare const NO_FIRST_BUILD_RULE =
+  'civ1-enhanced:city/created/no-first-build';
+/** A finished unit isn't built again. */
+export declare const NO_REPEAT_RULE =
+  'civ1-enhanced:city/building-complete/no-repeat';

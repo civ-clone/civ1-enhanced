@@ -234,3 +234,11 @@ switching those sets off there means no pollution and no uprisings at all, and t
   and each civilization on a poorer start than the best is given a second Settlers when more than 3 points behind, then
   an advance for each point still behind. The Barbarians, a civilization coming back and a civil war's rebels get
   neither, as before.
+- `civ1-enhanced:new-cities-build-nothing` (`NEW_CITIES_BUILD_NOTHING`), off to start with: a new city starts on
+  nothing, and its player chooses (civ-clone/web-renderer#1813): `civ1-enhanced:city/created/no-first-build`. It
+  supersedes `civ1-unit:city/created/first-build-defender`: with this set off, as in v474.05, a person's new city starts
+  on a defender, Warriors (Militia), Musketmen with Gunpowder or Riflemen with Conscription.
+- `civ1-enhanced:units-dont-repeat` (`UNITS_DONT_REPEAT`), on to start with: a city that finishes a unit asks its
+  player what to build next, as play was (civ-clone/web-renderer#1813): `civ1-enhanced:city/building-complete/no-repeat`.
+  It supersedes `civ1-unit:city/building-complete/repeat-unit`: with this set off, as in v474.05, a person's city
+  builds the same unit again, whatever it is, while it can.
