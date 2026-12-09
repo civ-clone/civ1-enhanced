@@ -2,7 +2,7 @@
 export declare const ENHANCED = 'civ1-enhanced';
 /**
  * A Hydro Plant may be built with Mountains or a River on the city's own square too, as the manual's "on or near" has
- * it. Takes the place of `civ1-city-improvement`'s site rule while it is on. Off to start with.
+ * it. Takes the place of `civ1-city-improvement`'s site rule while it is on. On to start with.
  */
 export declare const HYDRO_PLANT_SITE = 'civ1-enhanced:hydro-plant-site';
 /**
@@ -55,13 +55,13 @@ export declare const EVEN_ADVANCE_STEALING =
   'civ1-enhanced:even-advance-stealing';
 /**
  * A city with SDI Defense keeps its size under a nuclear attack, as well as its units (civ-clone/web-renderer#129).
- * Takes the place of `civ1-unit`'s rule that halves the cities while it is on. Off to start with.
+ * Takes the place of `civ1-unit`'s rule that halves the cities while it is on. On to start with.
  */
 export declare const SDI_DEFENSE_SPARES_CITIES =
   'civ1-enhanced:sdi-defense-spares-cities';
 /**
  * A unit that changes sides keeps its veteran status. Takes the place of `civ1-unit`'s rule that starts it afresh
- * while it is on. Off to start with.
+ * while it is on. On to start with.
  */
 export declare const DEFECTORS_STAY_VETERAN =
   'civ1-enhanced:defectors-stay-veteran';
@@ -104,7 +104,7 @@ export declare const STARTING_ADVANCES_COUNT =
 /**
  * How active the barbarians are, chosen from `BARBARIAN_ACTIVITY_LEVEL` (civ-clone/web-renderer#1008). Its rule answers
  * `civ1-barbarians`' activity level with the level chosen; switched off, nothing answers, and the barbarians are
- * v474.05's whatever is chosen. Off to start with.
+ * v474.05's whatever is chosen. On to start with.
  */
 export declare const BARBARIAN_ACTIVITY = 'civ1-enhanced:barbarian-activity';
 /** The choice of level beneath `BARBARIAN_ACTIVITY`: one member for each of `BarbarianActivities`' levels. */
