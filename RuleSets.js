@@ -206,7 +206,8 @@ exports.TALKS_BEFORE_AN_EMPTY_CITY = 'civ1-enhanced:talks-before-an-empty-city';
 /**
  * A Diplomat's audience restarts the wait before the next meeting, as any meeting does (civ-clone/web-renderer#1797).
  * v474.05 restarts it only for a meeting at a border. Takes the place of civ1-diplomacy's rule that leaves the wait
- * as it was after an audience. On to start with (Dom, 2026-12-09).
+ * as it was after an audience. On to start with (Dom, 2026-12-09). It matters only while `DIPLOMATS_MEET_AS_AT_BORDERS`
+ * is off: with that on, a Diplomat's meeting is no audience.
  */
 exports.AUDIENCES_RESTART_CLOCK = 'civ1-enhanced:audiences-restart-clock';
 /**
