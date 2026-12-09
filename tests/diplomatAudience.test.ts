@@ -18,6 +18,7 @@ import Negotiation from '@civ-clone/core-diplomacy/Negotiation';
 import Player from '@civ-clone/core-player/Player';
 import Unit from '@civ-clone/core-unit/Unit';
 import { diplomatAudience } from '@civ-clone/civ1-diplomacy/lib/audience';
+import { lastMet } from '@civ-clone/civ1-diplomacy/lib/clock';
 import { expect } from 'chai';
 import loadGame, { pluginOrder } from './lib/loadGame';
 
@@ -127,5 +128,40 @@ describe('a Diplomat’s audience and the meeting clock (civ-clone/web-renderer#
 
     plain.ruleSets.set(ENHANCED, false);
     expect(enabled(plain, RESTARTS_CLOCK_RULE)).true;
+  });
+
+  it('should have an audience restart the clock while it is on, and not when it is off', (): void => {
+    const clockAfterAudience = (on: boolean): number | null => {
+      const played = game(false);
+
+      played.ruleSets.set(AUDIENCES_RESTART_CLOCK, on);
+
+      const person = new Player(played.rules),
+        computer = new Player(played.rules),
+        dependencies = {
+          clientRegistry: played.clients,
+          interactionRegistry: played.interactions,
+          ruleRegistry: played.rules,
+          turn: played.turn,
+        } as never;
+
+      played.clients.register(new Person(person));
+      played.rules.process(
+        LeaderMet,
+        { player: () => person } as unknown as Unit,
+        computer
+      );
+
+      const audience = new Negotiation(computer, person, played.rules);
+
+      expect(diplomatAudience(dependencies, audience)).true;
+
+      played.interactions.register(audience);
+
+      return lastMet(dependencies, computer, person);
+    };
+
+    expect(clockAfterAudience(true)).to.equal(0);
+    expect(clockAfterAudience(false)).to.be.null;
   });
 });
