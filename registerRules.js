@@ -87,6 +87,10 @@ const RuleIds_24 = require("@civ-clone/civ1-diplomacy/RuleIds");
 const RuleIds_25 = require("./RuleIds");
 const leaderMet_1 = require("./Rules/Unit/leaderMet");
 const RuleIds_26 = require("@civ-clone/civ1-player/RuleIds");
+// civ-clone/web-renderer#733
+const RuleSets_14 = require("./RuleSets");
+const RuleIds_27 = require("./RuleIds");
+const meets_1 = require("./Rules/Unit/meets");
 const register = (game) => {
     // The ids superseded are imported from their packages, so renaming one breaks this build rather than leaving both
     //  rules running. The sets before their rules, so each rule is switched as it arrives: the Hydro Plant's starts off.
@@ -164,10 +168,15 @@ const register = (game) => {
     // civ-clone/web-renderer#1746: today's meeting with a leader, so on to start with (Dom, 2026-12-08). It only
     //  stands in the place of civ1-diplomacy's rule: without the Diplomat's request noted, the meeting is held as
     //  any other.
-    new RuleSet_1.default(RuleSets_13.DIPLOMATS_MEET_AS_AT_BORDERS, { supersedes: [RuleIds_24.DIPLOMAT_AUDIENCE_RULE] }, RuleIds_25.DIPLOMAT_MEETING_RULE)));
+    new RuleSet_1.default(RuleSets_13.DIPLOMATS_MEET_AS_AT_BORDERS, { supersedes: [RuleIds_24.DIPLOMAT_AUDIENCE_RULE] }, RuleIds_25.DIPLOMAT_MEETING_RULE), 
+    // civ-clone/web-renderer#733: ours, and on to start with (Dom, 2026-12-08). A rule added to the meetings
+    //  there are, so nothing to supersede.
+    new RuleSet_1.default(RuleSets_14.TALKS_BEFORE_AN_EMPTY_CITY, RuleIds_27.TALKS_BEFORE_AN_EMPTY_CITY_RULE)));
     game.rules.register(
     // civ-clone/web-renderer#1746
-    ...(0, leaderMet_1.default)(), ...(0, build_1.default)(game), ...(0, captured_1.default)(game), ...(0, processYield_1.default)(game), ...(0, researchComplete_1.default)(game), ...(0, start_1.default)(game), ...(0, start_1.getNoComputerWonderRules)(), ...(0, settles_here_1.getSpacedRules)(game.difficulty, game.clients, game.playerResearch, game.rules, game.cities, game.terrainFeatures), ...(0, start_1.getNoDisasterRules)(), 
+    ...(0, leaderMet_1.default)(), 
+    // civ-clone/web-renderer#733
+    ...(0, meets_1.default)(game), ...(0, build_1.default)(game), ...(0, captured_1.default)(game), ...(0, processYield_1.default)(game), ...(0, researchComplete_1.default)(game), ...(0, start_1.default)(game), ...(0, start_1.getNoComputerWonderRules)(), ...(0, settles_here_1.getSpacedRules)(game.difficulty, game.clients, game.playerResearch, game.rules, game.cities, game.terrainFeatures), ...(0, start_1.getNoDisasterRules)(), 
     // civ-clone/web-renderer#125
     ...(0, outranksCaptor_1.default)(game), 
     // civ-clone/web-renderer#1670
