@@ -135,6 +135,31 @@ describe('talks before an empty city (civ-clone/web-renderer#733)', (): void => 
     expect(players[0] === other).true;
   });
 
+  it('should itself name nobody for a city with a unit in it, whoever is met through the unit', (): void => {
+    const rules = new RuleRegistry(),
+      clients = new ClientRegistry(),
+      player = new Player(rules),
+      person = new Player(rules),
+      // A city of the person's, and whether anyone stands in it.
+      named = (defended: boolean): number =>
+        getRules({
+          cities: { getByTile: () => ({ player: () => person }) },
+          clients,
+          interactions: { getByPlayers: () => [] },
+          units: { getByTile: () => (defended ? [{}] : []) },
+        } as unknown as Game)[0].process(
+          Object.assign(Object.create(Land.prototype), {
+            player: () => player,
+            tile: () => ({ getNeighbours: () => [{}] }),
+          }) as Unit
+        ).length;
+
+    clients.register(new ComputerClient(player), new Client(person));
+
+    expect(named(false)).to.equal(1);
+    expect(named(true)).to.equal(0);
+  });
+
   it('should meet nobody beside the unit’s own empty city', (): void => {
     expect(met({ squares: (unit) => [{ city: unit }] }).met.length).to.equal(0);
   });
