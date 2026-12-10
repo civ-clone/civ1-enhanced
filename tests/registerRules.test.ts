@@ -243,7 +243,12 @@ import {
   FIRST_BUILD_DEFENDER_RULE as CIV1_FIRST_BUILD_DEFENDER,
   REPEAT_UNIT_RULE as CIV1_REPEAT_UNIT,
 } from '@civ-clone/civ1-unit/RuleIds';
-import { NEW_CITIES_BUILD_NOTHING, UNITS_DONT_REPEAT } from '../RuleSets';
+import {
+  BEST_DEFENDER_FIRST,
+  NEW_CITIES_BUILD_NOTHING,
+  UNITS_DONT_REPEAT,
+} from '../RuleSets';
+import { BEST_DEFENDER_FIRST_RULE } from '../RuleIds';
 
 describe('registerRules', (): void => {
   it('should register against a game', (): void => {
@@ -339,6 +344,7 @@ describe('registerRules', (): void => {
       TALKS_BEFORE_AN_EMPTY_CITY,
       AUDIENCES_RESTART_CLOCK,
       NEW_CITIES_BUILD_NOTHING,
+      BEST_DEFENDER_FIRST,
       UNITS_DONT_REPEAT,
     ]);
     expect(game.ruleSets.get(RESEARCH_COST_BY_AGE)!.supersedes()).to.eql(
@@ -506,6 +512,9 @@ describe('registerRules', (): void => {
       CIV1_START_HANDICAP,
       DIPLOMAT_AUDIENCE_RULE,
       RESTARTS_CLOCK_RULE,
+      // New cities building nothing stands in place of both first builds, and the best defender of v474.05's.
+      CIV1_FIRST_BUILD_DEFENDER,
+      BEST_DEFENDER_FIRST_RULE,
       CIV1_FIRST_BUILD_DEFENDER,
       CIV1_REPEAT_UNIT,
     ]);

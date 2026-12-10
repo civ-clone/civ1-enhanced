@@ -184,13 +184,25 @@ const register = (game) => {
     new RuleSet_1.default(RuleSets_15.AUDIENCES_RESTART_CLOCK, { supersedes: [RuleIds_27.RESTARTS_CLOCK_RULE] }, RuleIds_28.AUDIENCE_RESTARTS_CLOCK_RULE), 
     // civ-clone/web-renderer#1813: the build options that were a browser's, as rules saved with the game. A new city
     //  starts on a defender, as v474.05's does, unless this is switched on (Dom, 2026-12-09).
-    new RuleSet_1.default(RuleSets_16.NEW_CITIES_BUILD_NOTHING, { enabled: false, supersedes: [RuleIds_30.FIRST_BUILD_DEFENDER_RULE] }, RuleIds_31.NO_FIRST_BUILD_RULE), 
+    new RuleSet_1.default(RuleSets_16.NEW_CITIES_BUILD_NOTHING, {
+        enabled: false,
+        supersedes: [
+            RuleIds_30.FIRST_BUILD_DEFENDER_RULE,
+            RuleIds_31.BEST_DEFENDER_FIRST_RULE,
+        ],
+    }, RuleIds_31.NO_FIRST_BUILD_RULE), 
+    // civ-clone/web-renderer#1908: the best defender first, Spearmen with Bronze Working, as play was, so on to start
+    //  with (Dom, 2026-12-10). Stands in the place of civ1-unit's v474.05 three; `NEW_CITIES_BUILD_NOTHING` stands in
+    //  the place of both.
+    new RuleSet_1.default(RuleSets_16.BEST_DEFENDER_FIRST, { supersedes: [RuleIds_30.FIRST_BUILD_DEFENDER_RULE] }, RuleIds_31.BEST_DEFENDER_FIRST_RULE), 
     // And a city asks after each unit, as play was, unless this is switched off, when it builds the same unit again,
     //  as v474.05's does.
     new RuleSet_1.default(RuleSets_16.UNITS_DONT_REPEAT, { supersedes: [RuleIds_30.REPEAT_UNIT_RULE] }, RuleIds_31.NO_REPEAT_RULE)));
     game.rules.register(
     // civ-clone/web-renderer#1813
-    ...(0, buildRules_1.getNoFirstBuildRules)(), ...(0, buildRules_1.getNoRepeatRules)(), 
+    ...(0, buildRules_1.getNoFirstBuildRules)(), 
+    // civ-clone/web-renderer#1908
+    ...(0, buildRules_1.getBestDefenderFirstRules)(game.cityBuilds, game.clients), ...(0, buildRules_1.getNoRepeatRules)(), 
     // civ-clone/web-renderer#1746
     ...(0, leaderMet_1.default)(), ...(0, restartsClock_1.default)(), 
     // civ-clone/web-renderer#733

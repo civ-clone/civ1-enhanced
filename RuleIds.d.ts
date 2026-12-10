@@ -134,6 +134,9 @@ export declare const TALKS_BEFORE_AN_EMPTY_CITY_RULE =
 /** A Diplomat's audience restarts the meeting clock, as any meeting does. */
 export declare const AUDIENCE_RESTARTS_CLOCK_RULE =
   'civ1-enhanced:negotiation/restarts-clock/audience';
+/** A person's new city starts on the best defender it can build. */
+export declare const BEST_DEFENDER_FIRST_RULE =
+  'civ1-enhanced:city/created/best-defender-first';
 /** A new city is given nothing to build. */
 export declare const NO_FIRST_BUILD_RULE =
   'civ1-enhanced:city/created/no-first-build';
