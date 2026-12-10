@@ -12,7 +12,11 @@ import {
   NO_FIRST_BUILD_RULE,
   NO_REPEAT_RULE,
 } from '../RuleIds';
-import { Spearman, Warrior } from '@civ-clone/civ1-unit/Units';
+import { Musketman, Spearman, Warrior } from '@civ-clone/civ1-unit/Units';
+import AIClient from '@civ-clone/core-ai-client/AIClient';
+import Advance from '@civ-clone/core-science/Advance';
+import Created from '@civ-clone/core-city/Rules/Created';
+import Gunpowder from '@civ-clone/base-science-advance-gunpowder/Gunpowder';
 import loadGame, { buildWorld } from './lib/loadGame';
 import { Build, IBuildCriterion } from '@civ-clone/core-city-build/Rules/Build';
 import Buildable from '@civ-clone/core-city-build/Buildable';
@@ -126,9 +130,19 @@ describe('the build options as rules (civ-clone/web-renderer#1813)', (): void =>
 });
 
 describe('a new city’s first build (civ-clone/web-renderer#1908)', (): void => {
-  // What a person's new city starts on, who knows Bronze Working, so can build Warriors and Spearmen, with `set`
-  //  switched as given.
-  const firstBuild = async (set: [string, boolean][] = []) => {
+  // What a new city starts on, with `set` switched as given, for a person (or the computer) who knows `known` and can
+  //  build Warriors, Spearmen and Musketmen, where its city is building `already` as it's founded, if anything.
+  const firstBuild = async ({
+    set = [],
+    known = [BronzeWorking],
+    human = true,
+    already = null,
+  }: {
+    set?: [string, boolean][];
+    known?: (typeof Advance)[];
+    human?: boolean;
+    already?: typeof Buildable | null;
+  } = {}) => {
     const game = loadGame(['civ1-city', 'civ1-unit']),
       world = await buildWorld(game),
       player = new Player(game.rules);
@@ -139,14 +153,27 @@ describe('a new city’s first build (civ-clone/web-renderer#1908)', (): void =>
     game.playerResearch.register(
       new PlayerResearch(player, new AdvanceRegistry(), game.rules)
     );
-    game.playerResearch.getByPlayer(player).addAdvance(BronzeWorking);
-    game.clients.register(new Client(player));
+    known.forEach((Known) =>
+      game.playerResearch.getByPlayer(player).addAdvance(Known)
+    );
+    game.clients.register(human ? new Client(player) : new AIClient(player));
     game.availableCityBuildItems.register(
-      ...([Warrior, Spearman] as unknown as (typeof Buildable)[])
+      ...([Warrior, Spearman, Musketman] as unknown as (typeof Buildable)[])
     );
     game.rules.register(
       new Build(new Effect((): IBuildCriterion => new Criterion(() => true)))
     );
+
+    if (already !== null) {
+      // Ahead of the first build rules, as another rule founding the city with a build would be.
+      game.rules.register(
+        new Created(
+          new Effect((city: City): void =>
+            game.cityBuilds.getByCity(city)?.build(already)
+          )
+        )
+      );
+    }
 
     const city = new City(player, world.get(2, 2), 'Test', game.rules);
 
@@ -157,17 +184,39 @@ describe('a new city’s first build (civ-clone/web-renderer#1908)', (): void =>
     expect(await firstBuild()).to.equal(Spearman);
   });
 
+  it('should start on Musketmen with Gunpowder, Spearmen and Warriors being obsolete', async (): Promise<void> => {
+    expect(await firstBuild({ known: [BronzeWorking, Gunpowder] })).to.equal(
+      Musketman
+    );
+  });
+
   it('should start on Warriors, as v474.05, with the best defender switched off', async (): Promise<void> => {
-    expect(await firstBuild([[BEST_DEFENDER_FIRST, false]])).to.equal(Warrior);
+    expect(await firstBuild({ set: [[BEST_DEFENDER_FIRST, false]] })).to.equal(
+      Warrior
+    );
+  });
+
+  it('should leave the computer’s new city alone, for its own build rules', async (): Promise<void> => {
+    expect(await firstBuild({ human: false })).to.equal(null);
+  });
+
+  it('should leave a new city that’s already building something alone', async (): Promise<void> => {
+    expect(
+      await firstBuild({ already: Warrior as unknown as typeof Buildable })
+    ).to.equal(Warrior);
   });
 
   it('should start on nothing with new cities building nothing, whichever first build is on', async (): Promise<void> => {
-    expect(await firstBuild([[NEW_CITIES_BUILD_NOTHING, true]])).to.equal(null);
     expect(
-      await firstBuild([
-        [NEW_CITIES_BUILD_NOTHING, true],
-        [BEST_DEFENDER_FIRST, false],
-      ])
+      await firstBuild({ set: [[NEW_CITIES_BUILD_NOTHING, true]] })
+    ).to.equal(null);
+    expect(
+      await firstBuild({
+        set: [
+          [NEW_CITIES_BUILD_NOTHING, true],
+          [BEST_DEFENDER_FIRST, false],
+        ],
+      })
     ).to.equal(null);
   });
 });

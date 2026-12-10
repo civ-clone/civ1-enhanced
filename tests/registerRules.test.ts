@@ -512,6 +512,7 @@ describe('registerRules', (): void => {
       CIV1_START_HANDICAP,
       DIPLOMAT_AUDIENCE_RULE,
       RESTARTS_CLOCK_RULE,
+      // New cities building nothing stands in place of both first builds, and the best defender of v474.05's.
       CIV1_FIRST_BUILD_DEFENDER,
       BEST_DEFENDER_FIRST_RULE,
       CIV1_FIRST_BUILD_DEFENDER,
