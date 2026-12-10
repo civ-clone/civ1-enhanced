@@ -202,9 +202,18 @@ import {
   FIRST_BUILD_DEFENDER_RULE as CIV1_FIRST_BUILD_DEFENDER_RULE,
   REPEAT_UNIT_RULE as CIV1_REPEAT_UNIT_RULE,
 } from '@civ-clone/civ1-unit/RuleIds';
-import { NEW_CITIES_BUILD_NOTHING, UNITS_DONT_REPEAT } from './RuleSets';
-import { NO_FIRST_BUILD_RULE, NO_REPEAT_RULE } from './RuleIds';
 import {
+  BEST_DEFENDER_FIRST,
+  NEW_CITIES_BUILD_NOTHING,
+  UNITS_DONT_REPEAT,
+} from './RuleSets';
+import {
+  BEST_DEFENDER_FIRST_RULE,
+  NO_FIRST_BUILD_RULE,
+  NO_REPEAT_RULE,
+} from './RuleIds';
+import {
+  getBestDefenderFirstRules,
   getNoFirstBuildRules,
   getNoRepeatRules,
 } from './Rules/City/buildRules';
@@ -431,8 +440,22 @@ export const register = (game: Game): void => {
       //  starts on a defender, as v474.05's does, unless this is switched on (Dom, 2026-12-09).
       new RuleSet(
         NEW_CITIES_BUILD_NOTHING,
-        { enabled: false, supersedes: [CIV1_FIRST_BUILD_DEFENDER_RULE] },
+        {
+          enabled: false,
+          supersedes: [
+            CIV1_FIRST_BUILD_DEFENDER_RULE,
+            BEST_DEFENDER_FIRST_RULE,
+          ],
+        },
         NO_FIRST_BUILD_RULE
+      ),
+      // civ-clone/web-renderer#1908: the best defender first, Spearmen with Bronze Working, as play was, so on to start
+      //  with (Dom, 2026-12-10). Stands in the place of civ1-unit's v474.05 three; `NEW_CITIES_BUILD_NOTHING` stands in
+      //  the place of both.
+      new RuleSet(
+        BEST_DEFENDER_FIRST,
+        { supersedes: [CIV1_FIRST_BUILD_DEFENDER_RULE] },
+        BEST_DEFENDER_FIRST_RULE
       ),
       // And a city asks after each unit, as play was, unless this is switched off, when it builds the same unit again,
       //  as v474.05's does.
@@ -447,6 +470,8 @@ export const register = (game: Game): void => {
   game.rules.register(
     // civ-clone/web-renderer#1813
     ...getNoFirstBuildRules(),
+    // civ-clone/web-renderer#1908
+    ...getBestDefenderFirstRules(game.cityBuilds, game.clients),
     ...getNoRepeatRules(),
     // civ-clone/web-renderer#1746
     ...diplomatMeeting(),

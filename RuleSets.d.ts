@@ -108,7 +108,8 @@ export declare const STARTING_ADVANCES_COUNT =
  */
 export declare const BARBARIAN_ACTIVITY = 'civ1-enhanced:barbarian-activity';
 /** The choice of level beneath `BARBARIAN_ACTIVITY`: one member for each of `BarbarianActivities`' levels. */
-export declare const BARBARIAN_ACTIVITY_LEVEL: string;
+export declare const BARBARIAN_ACTIVITY_LEVEL =
+  'civ1-enhanced:barbarian-activity/level';
 /**
  * Settlers may build a Railroad on a city's square, and a land unit moves for nothing only between two squares that
  * both have a Railroad, as the game always has (civ-clone/web-renderer#1029). v474.05 refuses a Railroad on a city's
@@ -226,9 +227,18 @@ export declare const TALKS_BEFORE_AN_EMPTY_CITY =
 export declare const AUDIENCES_RESTART_CLOCK =
   'civ1-enhanced:audiences-restart-clock';
 /**
+ * A person's new city starts on the best defender it can build (civ-clone/web-renderer#1908), Spearmen once they know
+ * Bronze Working, as play was (#691). v474.05 starts it on Militia, Musketeers with Gunpowder or Riflemen with
+ * Conscription (`CITY.C`), never Phalanx, so a city founded with Bronze Working starts on Warriors there. Takes the
+ * place of civ1-unit's rule for that while it is on. On to start with (Dom, 2026-12-10), as play was. With
+ * `NEW_CITIES_BUILD_NOTHING` on, a new city starts on nothing either way.
+ */
+export declare const BEST_DEFENDER_FIRST = 'civ1-enhanced:best-defender-first';
+/**
  * A new city starts on nothing and its player chooses (civ-clone/web-renderer#1813). v474.05 starts a person's new
  * city on a defender: Militia, Musketeers with Gunpowder, Riflemen with Conscription (`CITY.C`). Takes the place of
- * civ1-unit's rule for that while it is on. Off to start with (Dom, 2026-12-09), so a new city builds a defender.
+ * civ1-unit's rule for that while it is on, and of `BEST_DEFENDER_FIRST`'s. Off to start with (Dom, 2026-12-09), so a
+ * new city builds a defender.
  */
 export declare const NEW_CITIES_BUILD_NOTHING =
   'civ1-enhanced:new-cities-build-nothing';
