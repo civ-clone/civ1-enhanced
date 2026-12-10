@@ -108,8 +108,7 @@ export declare const STARTING_ADVANCES_COUNT =
  */
 export declare const BARBARIAN_ACTIVITY = 'civ1-enhanced:barbarian-activity';
 /** The choice of level beneath `BARBARIAN_ACTIVITY`: one member for each of `BarbarianActivities`' levels. */
-export declare const BARBARIAN_ACTIVITY_LEVEL =
-  'civ1-enhanced:barbarian-activity/level';
+export declare const BARBARIAN_ACTIVITY_LEVEL: string;
 /**
  * Settlers may build a Railroad on a city's square, and a land unit moves for nothing only between two squares that
  * both have a Railroad, as the game always has (civ-clone/web-renderer#1029). v474.05 refuses a Railroad on a city's
