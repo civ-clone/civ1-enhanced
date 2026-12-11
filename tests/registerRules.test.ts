@@ -43,7 +43,13 @@ import loadGame, { Package, everyPackage, pluginOrder } from './lib/loadGame';
 import register from '../registerRules';
 import { CONTACT_BY_ANY_UNIT } from '../RuleSets';
 import { CONTACT_BY_ANY_UNIT_RULE } from '../RuleIds';
-import { CONTACT_ON_LAND_RULE } from '@civ-clone/civ1-diplomacy/RuleIds';
+import {
+  CONTACT_ON_LAND_RULE,
+  MEETS_NEIGHBOURS_RULE,
+  MEETS_ON_LAND_RULE,
+} from '@civ-clone/civ1-diplomacy/RuleIds';
+import { TALKS_BY_ANY_UNIT } from '../RuleSets';
+import { TALKS_BY_ANY_UNIT_RULE } from '../RuleIds';
 
 import {
   CLEAR_CAPTURED_BUILD_RULE,
@@ -176,6 +182,8 @@ const replacements: [string, string, string][] = [
   [DIPLOMATS_MEET_AS_AT_BORDERS, DIPLOMAT_AUDIENCE_RULE, DIPLOMAT_MEETING_RULE],
   // civ-clone/web-renderer#1811
   [CONTACT_BY_ANY_UNIT, CONTACT_ON_LAND_RULE, CONTACT_BY_ANY_UNIT_RULE],
+  [TALKS_BY_ANY_UNIT, MEETS_ON_LAND_RULE, TALKS_BY_ANY_UNIT_RULE],
+  [TALKS_BY_ANY_UNIT, MEETS_NEIGHBOURS_RULE, TALKS_BY_ANY_UNIT_RULE],
   // civ-clone/web-renderer#1797
   [AUDIENCES_RESTART_CLOCK, RESTARTS_CLOCK_RULE, AUDIENCE_RESTARTS_CLOCK_RULE],
 ];
@@ -348,6 +356,7 @@ describe('registerRules', (): void => {
       DIPLOMATS_MEET_AS_AT_BORDERS,
       TALKS_BEFORE_AN_EMPTY_CITY,
       CONTACT_BY_ANY_UNIT,
+      TALKS_BY_ANY_UNIT,
       AUDIENCES_RESTART_CLOCK,
       NEW_CITIES_BUILD_NOTHING,
       BEST_DEFENDER_FIRST,
@@ -380,7 +389,8 @@ describe('registerRules', (): void => {
     OBSOLETE_BUILDS_RULES.forEach((id: string): void => {
       expect(game.rules.getById(id), id).not.to.be.null;
     });
-    // A set may take the place of more than one rule (`RAILROADS_IN_CITIES`), one of its own for each.
+    // A set may take the place of more than one rule (`RAILROADS_IN_CITIES`), one of its own for each, or one for all
+    //  (`TALKS_BY_ANY_UNIT`).
     [...replacements, ...variants].forEach(([set]): void => {
       const own = [...replacements, ...variants].filter(
         ([other]): boolean => other === set
@@ -394,6 +404,9 @@ describe('registerRules', (): void => {
           ? randomSpecials
           : set === RANDOM_HUTS
           ? randomHuts
+          : set === TALKS_BY_ANY_UNIT
+          ? // One rule, in the place of both of civ1-diplomacy's.
+            [TALKS_BY_ANY_UNIT_RULE]
           : own.map(([, , rule]) => rule)
       );
     });
@@ -518,6 +531,8 @@ describe('registerRules', (): void => {
       CIV1_START_HANDICAP,
       DIPLOMAT_AUDIENCE_RULE,
       CONTACT_ON_LAND_RULE,
+      MEETS_ON_LAND_RULE,
+      MEETS_NEIGHBOURS_RULE,
       RESTARTS_CLOCK_RULE,
       // New cities building nothing stands in place of both first builds, and the best defender of v474.05's.
       CIV1_FIRST_BUILD_DEFENDER,
@@ -658,6 +673,16 @@ describe('registerRules', (): void => {
       {
         kind: 'unknown-superseded',
         ids: [CONTACT_BY_ANY_UNIT, CONTACT_ON_LAND_RULE],
+        blocking: false,
+      },
+      {
+        kind: 'unknown-superseded',
+        ids: [TALKS_BY_ANY_UNIT, MEETS_ON_LAND_RULE],
+        blocking: false,
+      },
+      {
+        kind: 'unknown-superseded',
+        ids: [TALKS_BY_ANY_UNIT, MEETS_NEIGHBOURS_RULE],
         blocking: false,
       },
       // civ-clone/web-renderer#1797

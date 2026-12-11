@@ -193,3 +193,6 @@ export const NO_REPEAT_RULE = 'civ1-enhanced:city/building-complete/no-repeat';
 /** Any unit, a ship or an aircraft too, makes contact with the owners of the units and cities beside it. */
 export const CONTACT_BY_ANY_UNIT_RULE =
   'civ1-enhanced:unit/makes-contact/any-unit';
+
+/** Any unit, a ship or an aircraft too, meets the owners of the units beside it, wherever they stand. */
+export const TALKS_BY_ANY_UNIT_RULE = 'civ1-enhanced:unit/meets/any-unit';
