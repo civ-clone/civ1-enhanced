@@ -41,10 +41,10 @@ const registers: { [name in Package]: (game: Game) => void } = {
   'civ1-city-disaster': (game: Game): void =>
     require('@civ-clone/civ1-city-disaster/registerRules').register(game),
   'civ1-city-improvement': registerCityImprovement,
-  // Only its rules that `DIPLOMATS_MEET_AS_AT_BORDERS`, `AUDIENCES_RESTART_CLOCK` and `CONTACT_BY_ANY_UNIT` take the
-  //  place of: the one that notes a Diplomat's request (civ-clone/web-renderer#1746), the one that keeps an audience
-  //  off the meeting clock (#1797), and the one where only a land unit on land makes contact (#1811). The rest hold the
-  //  talks themselves.
+  // Only its rules that `DIPLOMATS_MEET_AS_AT_BORDERS`, `AUDIENCES_RESTART_CLOCK`, `CONTACT_BY_ANY_UNIT` and
+  //  `TALKS_BY_ANY_UNIT` take the place of: the one that notes a Diplomat's request (civ-clone/web-renderer#1746), the
+  //  one that keeps an audience off the meeting clock (#1797), the one where only a land unit on land makes contact,
+  //  and the two where only a land unit on land meets anyone (#1811). The rest hold the talks themselves.
   'civ1-diplomacy': (game: Game): void => {
     const dependencies = {
       clientRegistry: game.clients,
@@ -62,6 +62,9 @@ const registers: { [name in Package]: (game: Game) => void } = {
         dependencies
       ),
       ...require('@civ-clone/civ1-diplomacy/Rules/Unit/makes-contact').getRules(
+        dependencies
+      ),
+      ...require('@civ-clone/civ1-diplomacy/Rules/Unit/meets').getRules(
         dependencies
       )
     );

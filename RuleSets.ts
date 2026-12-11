@@ -284,3 +284,13 @@ export const UNITS_DONT_REPEAT = 'civ1-enhanced:units-dont-repeat';
  * the place of civ1-diplomacy's rule for that while it is on. On to start with (Dom, 2026-12-11).
  */
 export const CONTACT_BY_ANY_UNIT = 'civ1-enhanced:contact-by-any-unit';
+
+/**
+ * Any unit meets the players with a unit beside it, so the two may talk: a ship or an aircraft too, and whoever is
+ * beside it, at sea or in the air as well (civ-clone/web-renderer#1811). v474.05 has only a land unit on land meet, and
+ * only the owner of a unit on land that isn't an aircraft (civ1-diplomacy's). Takes the place of both of
+ * civ1-diplomacy's rules for that while it is on, so with `CONTACT_BY_ANY_UNIT` off, a land unit on land makes contact
+ * with whoever is beside it too. How often the two may talk is still civ1-diplomacy's to say. On to start with (Dom,
+ * 2026-12-11).
+ */
+export const TALKS_BY_ANY_UNIT = 'civ1-enhanced:talks-by-any-unit';

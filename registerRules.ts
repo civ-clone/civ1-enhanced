@@ -203,6 +203,13 @@ import { CONTACT_BY_ANY_UNIT } from './RuleSets';
 import { CONTACT_BY_ANY_UNIT_RULE } from './RuleIds';
 import { CONTACT_ON_LAND_RULE } from '@civ-clone/civ1-diplomacy/RuleIds';
 import {
+  MEETS_NEIGHBOURS_RULE,
+  MEETS_ON_LAND_RULE,
+} from '@civ-clone/civ1-diplomacy/RuleIds';
+import { TALKS_BY_ANY_UNIT } from './RuleSets';
+import { TALKS_BY_ANY_UNIT_RULE } from './RuleIds';
+import anyUnitMeets from './Rules/Unit/meetsAnyUnit';
+import {
   FIRST_BUILD_DEFENDER_RULE as CIV1_FIRST_BUILD_DEFENDER_RULE,
   REPEAT_UNIT_RULE as CIV1_REPEAT_UNIT_RULE,
 } from '@civ-clone/civ1-unit/RuleIds';
@@ -440,6 +447,13 @@ export const register = (game: Game): void => {
         { supersedes: [CONTACT_ON_LAND_RULE] },
         CONTACT_BY_ANY_UNIT_RULE
       ),
+      // civ-clone/web-renderer#1811: talks by any unit, on to start with (Dom, 2026-12-11). Stands in the place of both
+      //  of civ1-diplomacy's v474.05 rules, where only a land unit on land meets a unit on land that isn't an aircraft.
+      new RuleSet(
+        TALKS_BY_ANY_UNIT,
+        { supersedes: [MEETS_ON_LAND_RULE, MEETS_NEIGHBOURS_RULE] },
+        TALKS_BY_ANY_UNIT_RULE
+      ),
       // civ-clone/web-renderer#1797: ours, and on to start with (Dom, 2026-12-09). Stands in the place of
       //  civ1-diplomacy's rule that an audience leaves the meeting clock as it was.
       new RuleSet(
@@ -491,6 +505,7 @@ export const register = (game: Game): void => {
     ...emptyCityMeeting(game),
     // civ-clone/web-renderer#1811
     ...anyUnitMakesContact(game),
+    ...anyUnitMeets(game),
     ...cityBuild(game),
     ...cityCaptured(game),
     ...cityProcessYield(game),

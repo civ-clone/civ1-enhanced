@@ -12,7 +12,6 @@ import loadGame, { buildWorld } from './lib/loadGame';
 import { Land, Naval } from '@civ-clone/civ1-unit/Types';
 import City from '@civ-clone/core-city/City';
 import civ1Created from '@civ-clone/civ1-diplomacy/Rules/Unit/created';
-import civ1Meets from '@civ-clone/civ1-diplomacy/Rules/Unit/meets';
 
 type Square = { city?: Player; units?: Player[] };
 
@@ -131,10 +130,7 @@ describe('contact by any unit (civ-clone/web-renderer#1811)', (): void => {
         };
 
       game.players.register(us, them);
-      game.rules.register(
-        ...civ1Meets(dependencies),
-        ...civ1Created(dependencies)
-      );
+      game.rules.register(...civ1Created(dependencies));
       game.ruleSets.set(CONTACT_BY_ANY_UNIT, on);
 
       if (beside === 'unit') {
