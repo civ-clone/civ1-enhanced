@@ -41,6 +41,9 @@ import { Game } from '@civ-clone/core-game/Game';
 import { expect } from 'chai';
 import loadGame, { Package, everyPackage, pluginOrder } from './lib/loadGame';
 import register from '../registerRules';
+import { CONTACT_BY_ANY_UNIT } from '../RuleSets';
+import { CONTACT_BY_ANY_UNIT_RULE } from '../RuleIds';
+import { CONTACT_ON_LAND_RULE } from '@civ-clone/civ1-diplomacy/RuleIds';
 
 import {
   CLEAR_CAPTURED_BUILD_RULE,
@@ -171,6 +174,8 @@ const replacements: [string, string, string][] = [
   [RANDOM_STARTING_ADVANCES, CIV1_START_HANDICAP, STARTING_ADVANCES_RULE],
   // civ-clone/web-renderer#1746
   [DIPLOMATS_MEET_AS_AT_BORDERS, DIPLOMAT_AUDIENCE_RULE, DIPLOMAT_MEETING_RULE],
+  // civ-clone/web-renderer#1811
+  [CONTACT_BY_ANY_UNIT, CONTACT_ON_LAND_RULE, CONTACT_BY_ANY_UNIT_RULE],
   // civ-clone/web-renderer#1797
   [AUDIENCES_RESTART_CLOCK, RESTARTS_CLOCK_RULE, AUDIENCE_RESTARTS_CLOCK_RULE],
 ];
@@ -342,6 +347,7 @@ describe('registerRules', (): void => {
       RANDOM_STARTING_ADVANCES,
       DIPLOMATS_MEET_AS_AT_BORDERS,
       TALKS_BEFORE_AN_EMPTY_CITY,
+      CONTACT_BY_ANY_UNIT,
       AUDIENCES_RESTART_CLOCK,
       NEW_CITIES_BUILD_NOTHING,
       BEST_DEFENDER_FIRST,
@@ -511,6 +517,7 @@ describe('registerRules', (): void => {
       ...CIVIL_WAR_WHOSE_RULES,
       CIV1_START_HANDICAP,
       DIPLOMAT_AUDIENCE_RULE,
+      CONTACT_ON_LAND_RULE,
       RESTARTS_CLOCK_RULE,
       // New cities building nothing stands in place of both first builds, and the best defender of v474.05's.
       CIV1_FIRST_BUILD_DEFENDER,
@@ -645,6 +652,12 @@ describe('registerRules', (): void => {
       {
         kind: 'unknown-superseded',
         ids: [DIPLOMATS_MEET_AS_AT_BORDERS, DIPLOMAT_AUDIENCE_RULE],
+        blocking: false,
+      },
+      // civ-clone/web-renderer#1811
+      {
+        kind: 'unknown-superseded',
+        ids: [CONTACT_BY_ANY_UNIT, CONTACT_ON_LAND_RULE],
         blocking: false,
       },
       // civ-clone/web-renderer#1797

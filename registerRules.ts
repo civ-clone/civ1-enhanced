@@ -198,6 +198,10 @@ import { AUDIENCE_RESTARTS_CLOCK_RULE } from './RuleIds';
 import negotiationRestartsClock from './Rules/Negotiation/restartsClock';
 import { TALKS_BEFORE_AN_EMPTY_CITY_RULE } from './RuleIds';
 import emptyCityMeeting from './Rules/Unit/meets';
+import anyUnitMakesContact from './Rules/Unit/makesContact';
+import { CONTACT_BY_ANY_UNIT } from './RuleSets';
+import { CONTACT_BY_ANY_UNIT_RULE } from './RuleIds';
+import { CONTACT_ON_LAND_RULE } from '@civ-clone/civ1-diplomacy/RuleIds';
 import {
   FIRST_BUILD_DEFENDER_RULE as CIV1_FIRST_BUILD_DEFENDER_RULE,
   REPEAT_UNIT_RULE as CIV1_REPEAT_UNIT_RULE,
@@ -429,6 +433,13 @@ export const register = (game: Game): void => {
       // civ-clone/web-renderer#733: ours, and on to start with (Dom, 2026-12-08). A rule added to the meetings
       //  there are, so nothing to supersede.
       new RuleSet(TALKS_BEFORE_AN_EMPTY_CITY, TALKS_BEFORE_AN_EMPTY_CITY_RULE),
+      // civ-clone/web-renderer#1811: contact by any unit, as play was, so on to start with (Dom, 2026-12-11). Stands in
+      //  the place of civ1-diplomacy's v474.05 rule, where only a land unit on land makes contact.
+      new RuleSet(
+        CONTACT_BY_ANY_UNIT,
+        { supersedes: [CONTACT_ON_LAND_RULE] },
+        CONTACT_BY_ANY_UNIT_RULE
+      ),
       // civ-clone/web-renderer#1797: ours, and on to start with (Dom, 2026-12-09). Stands in the place of
       //  civ1-diplomacy's rule that an audience leaves the meeting clock as it was.
       new RuleSet(
@@ -478,6 +489,8 @@ export const register = (game: Game): void => {
     ...negotiationRestartsClock(),
     // civ-clone/web-renderer#733
     ...emptyCityMeeting(game),
+    // civ-clone/web-renderer#1811
+    ...anyUnitMakesContact(game),
     ...cityBuild(game),
     ...cityCaptured(game),
     ...cityProcessYield(game),

@@ -21,17 +21,19 @@ const registers = {
     //  game, which other tests use.
     'civ1-city-disaster': (game) => require('@civ-clone/civ1-city-disaster/registerRules').register(game),
     'civ1-city-improvement': registerRules_3.default,
-    // Only its rules that `DIPLOMATS_MEET_AS_AT_BORDERS` and `AUDIENCES_RESTART_CLOCK` take the place of: the one that
-    //  notes a Diplomat's request (civ-clone/web-renderer#1746), and the one that keeps an audience off the meeting clock
-    //  (#1797). The rest hold the talks themselves.
+    // Only its rules that `DIPLOMATS_MEET_AS_AT_BORDERS`, `AUDIENCES_RESTART_CLOCK` and `CONTACT_BY_ANY_UNIT` take the
+    //  place of: the one that notes a Diplomat's request (civ-clone/web-renderer#1746), the one that keeps an audience
+    //  off the meeting clock (#1797), and the one where only a land unit on land makes contact (#1811). The rest hold the
+    //  talks themselves.
     'civ1-diplomacy': (game) => {
         const dependencies = {
             clientRegistry: game.clients,
             interactionRegistry: game.interactions,
             ruleRegistry: game.rules,
             turn: game.turn,
+            unitRegistry: game.units,
         };
-        game.rules.register(...require('@civ-clone/civ1-diplomacy/Rules/Unit/leader-met').getRules(dependencies), ...require('@civ-clone/civ1-diplomacy/Rules/Negotiation/restarts-clock').getRules(dependencies));
+        game.rules.register(...require('@civ-clone/civ1-diplomacy/Rules/Unit/leader-met').getRules(dependencies), ...require('@civ-clone/civ1-diplomacy/Rules/Negotiation/restarts-clock').getRules(dependencies), ...require('@civ-clone/civ1-diplomacy/Rules/Unit/makes-contact').getRules(dependencies));
     },
     'civ1-enhanced': registerRules_4.default,
     // The civil war's rules, two of which `CIVIL_WAR_BY_CAPTOR` takes the place of (civ-clone/web-renderer#125).

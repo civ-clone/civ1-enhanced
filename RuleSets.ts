@@ -276,3 +276,11 @@ export const NEW_CITIES_BUILD_NOTHING =
  * while it is on. On to start with (Dom, 2026-12-09), as play was.
  */
 export const UNITS_DONT_REPEAT = 'civ1-enhanced:units-dont-repeat';
+
+/**
+ * Any unit makes contact with the players beside it: a ship or an aircraft too, wherever it is, and beside another
+ * player's city as well as their units, an empty city included (civ-clone/web-renderer#1811), as play was. v474.05
+ * makes contact only where a land unit on land meets a unit on land that isn't an aircraft (civ1-diplomacy's). Takes
+ * the place of civ1-diplomacy's rule for that while it is on. On to start with (Dom, 2026-12-11).
+ */
+export const CONTACT_BY_ANY_UNIT = 'civ1-enhanced:contact-by-any-unit';
