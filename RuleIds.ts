@@ -172,7 +172,7 @@ export const EVERYONE_PAYS_UPKEEP_RULE =
 /** A Diplomat's meeting with a leader is held as any meeting: no audience is noted. */
 export const DIPLOMAT_MEETING_RULE = 'civ1-enhanced:unit/leader-met/meeting';
 
-/** A land unit beside another player's empty city meets the city's owner. */
+/** Any unit beside another player's empty city meets the city's owner. */
 export const TALKS_BEFORE_AN_EMPTY_CITY_RULE =
   'civ1-enhanced:unit/meets/empty-city';
 

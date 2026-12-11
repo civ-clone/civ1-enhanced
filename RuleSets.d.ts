@@ -210,9 +210,10 @@ export declare const RANDOM_STARTING_ADVANCES =
 export declare const DIPLOMATS_MEET_AS_AT_BORDERS =
   'civ1-enhanced:diplomats-meet-as-at-borders';
 /**
- * A land unit beside another player's city with no units in it meets the city's owner, so the two may talk before the
- * city is walked into (civ-clone/web-renderer#733). v474.05 meets only the owners of units next door, and an empty
- * city is taken without a word. A rule added to the meetings there are, so nothing to supersede. On to start with
+ * Any unit beside another player's city with no units in it meets the city's owner, so the two may talk before the city
+ * can be taken (civ-clone/web-renderer#733): a ship, an aircraft or a land unit carried at sea too
+ * (civ-clone/web-renderer#1917). v474.05 meets only the owners of units next door, and an empty city is taken without
+ * a word. A rule added to the meetings there are, so nothing to supersede. On to start with
  * (Dom, 2026-12-08).
  */
 export declare const TALKS_BEFORE_AN_EMPTY_CITY =

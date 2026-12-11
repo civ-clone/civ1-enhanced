@@ -3,7 +3,7 @@ import Client from '@civ-clone/core-client/Client';
 import ClientRegistry from '@civ-clone/core-client/ClientRegistry';
 import { ENHANCED, TALKS_BEFORE_AN_EMPTY_CITY } from '../RuleSets';
 import { Game } from '@civ-clone/core-game';
-import { Land } from '@civ-clone/civ1-unit/Types';
+import { Air, Land, Naval } from '@civ-clone/civ1-unit/Types';
 import { Peace } from '@civ-clone/library-diplomacy/Declarations';
 import Player from '@civ-clone/core-player/Player';
 import RuleRegistry from '@civ-clone/core-rule/RuleRegistry';
@@ -27,14 +27,14 @@ const met = ({
   mover = 'computer',
   owner = 'person',
   atPeace = false,
-  land = true,
+  kind = 'land',
   atSea = false,
 }: {
   squares: (unit: Player, other: Player) => Square[];
   mover?: 'computer' | 'person';
   owner?: 'computer' | 'person';
   atPeace?: boolean;
-  land?: boolean;
+  kind?: 'land' | 'air' | 'sea';
   atSea?: boolean;
 }): { met: Player[]; other: Player } => {
   const rules = new RuleRegistry(),
@@ -66,7 +66,7 @@ const met = ({
       },
     } as unknown as Game,
     unit = Object.assign(
-      Object.create(land ? Land.prototype : Unit.prototype),
+      Object.create({ land: Land, air: Air, sea: Naval }[kind].prototype),
       {
         player: () => player,
         tile: () => ({ getNeighbours: () => neighbours, isLand: () => !atSea }),
@@ -182,17 +182,25 @@ describe('talks before an empty city (civ-clone/web-renderer#733)', (): void => 
     ).to.equal(0);
   });
 
-  it('should meet nobody for a land unit carried past at sea', (): void => {
+  it('should have a ship at sea, or a land unit carried past at sea, meet the owner (civ-clone/web-renderer#1917)', (): void => {
+    const { met: players, other } = met({
+      squares: (unit, person) => [{ city: person }],
+      kind: 'sea',
+      atSea: true,
+    });
+
+    expect(players.length).to.equal(1);
+    expect(players[0] === other).true;
     expect(
       met({ squares: (unit, person) => [{ city: person }], atSea: true }).met
         .length
-    ).to.equal(0);
+    ).to.equal(1);
   });
 
-  it('should meet nobody for a unit that is not a land unit', (): void => {
+  it('should have an aircraft meet the owner (civ-clone/web-renderer#1917)', (): void => {
     expect(
-      met({ squares: (unit, person) => [{ city: person }], land: false }).met
+      met({ squares: (unit, person) => [{ city: person }], kind: 'air' }).met
         .length
-    ).to.equal(0);
+    ).to.equal(1);
   });
 });

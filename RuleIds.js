@@ -113,7 +113,7 @@ exports.CIVIL_WAR_OUTRANKS_CAPTOR_RULE = 'civ1-enhanced:civil-war/outranks-capto
 exports.EVERYONE_PAYS_UPKEEP_RULE = 'civ1-enhanced:player/pays-upkeep/everyone';
 /** A Diplomat's meeting with a leader is held as any meeting: no audience is noted. */
 exports.DIPLOMAT_MEETING_RULE = 'civ1-enhanced:unit/leader-met/meeting';
-/** A land unit beside another player's empty city meets the city's owner. */
+/** Any unit beside another player's empty city meets the city's owner. */
 exports.TALKS_BEFORE_AN_EMPTY_CITY_RULE = 'civ1-enhanced:unit/meets/empty-city';
 /** A Diplomat's audience restarts the meeting clock, as any meeting does. */
 exports.AUDIENCE_RESTARTS_CLOCK_RULE = 'civ1-enhanced:negotiation/restarts-clock/audience';
