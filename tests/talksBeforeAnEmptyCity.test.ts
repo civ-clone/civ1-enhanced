@@ -182,17 +182,25 @@ describe('talks before an empty city (civ-clone/web-renderer#733)', (): void => 
     ).to.equal(0);
   });
 
-  it('should meet nobody for a land unit carried past at sea', (): void => {
+  it('should have a ship at sea, or a land unit carried past at sea, meet the owner (civ-clone/web-renderer#1917)', (): void => {
+    const { met: players, other } = met({
+      squares: (unit, person) => [{ city: person }],
+      land: false,
+      atSea: true,
+    });
+
+    expect(players.length).to.equal(1);
+    expect(players[0] === other).true;
     expect(
       met({ squares: (unit, person) => [{ city: person }], atSea: true }).met
         .length
-    ).to.equal(0);
+    ).to.equal(1);
   });
 
-  it('should meet nobody for a unit that is not a land unit', (): void => {
+  it('should have a unit that is not a land unit, such as an aircraft, meet the owner (civ-clone/web-renderer#1917)', (): void => {
     expect(
       met({ squares: (unit, person) => [{ city: person }], land: false }).met
         .length
-    ).to.equal(0);
+    ).to.equal(1);
   });
 });
