@@ -236,9 +236,10 @@ export const DIPLOMATS_MEET_AS_AT_BORDERS =
   'civ1-enhanced:diplomats-meet-as-at-borders';
 
 /**
- * Any unit beside another player's city with no units in it, a ship or an aircraft too, meets the city's owner, so the
- * two may talk before the city is taken (civ-clone/web-renderer#733, any unit since #1917). v474.05 meets only the owners of units next door, and an empty
- * city is taken without a word. A rule added to the meetings there are, so nothing to supersede. On to start with
+ * Any unit beside another player's city with no units in it meets the city's owner, so the two may talk before the city
+ * can be taken (civ-clone/web-renderer#733): a ship, an aircraft or a land unit carried at sea too
+ * (civ-clone/web-renderer#1917). v474.05 meets only the owners of units next door, and an empty city is taken without
+ * a word. A rule added to the meetings there are, so nothing to supersede. On to start with
  * (Dom, 2026-12-08).
  */
 export const TALKS_BEFORE_AN_EMPTY_CITY =
