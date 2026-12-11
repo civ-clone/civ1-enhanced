@@ -189,3 +189,7 @@ export const NO_FIRST_BUILD_RULE = 'civ1-enhanced:city/created/no-first-build';
 
 /** A finished unit isn't built again. */
 export const NO_REPEAT_RULE = 'civ1-enhanced:city/building-complete/no-repeat';
+
+/** Any unit, a ship or an aircraft too, makes contact with the owners of the units and cities beside it. */
+export const CONTACT_BY_ANY_UNIT_RULE =
+  'civ1-enhanced:unit/makes-contact/any-unit';
