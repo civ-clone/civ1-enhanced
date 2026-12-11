@@ -8,7 +8,11 @@ import RuleRegistry from '@civ-clone/core-rule/RuleRegistry';
 import Unit from '@civ-clone/core-unit/Unit';
 import { expect } from 'chai';
 import getRules from '../Rules/Unit/makesContact';
-import loadGame from './lib/loadGame';
+import loadGame, { buildWorld } from './lib/loadGame';
+import { Land, Naval } from '@civ-clone/civ1-unit/Types';
+import City from '@civ-clone/core-city/City';
+import civ1Created from '@civ-clone/civ1-diplomacy/Rules/Unit/created';
+import civ1Meets from '@civ-clone/civ1-diplomacy/Rules/Unit/meets';
 
 type Square = { city?: Player; units?: Player[] };
 
@@ -100,5 +104,66 @@ describe('contact by any unit (civ-clone/web-renderer#1811)', (): void => {
     ]);
 
     expect(players).to.eql([]);
+  });
+
+  // civ1-diplomacy's own rules for when a unit looks round, with this package's in place of its own, so a second copy
+  //  of civ1-diplomacy, whose `MakesContact` this package's rule would not be, shows as no contact at all.
+  describe('with civ1-diplomacy’s rules', (): void => {
+    class Warrior extends Land {}
+    class Trireme extends Naval {}
+
+    const play = async (
+      on: boolean,
+      beside: 'unit' | 'empty city'
+    ): Promise<boolean> => {
+      const game = loadGame(['civ1-diplomacy']),
+        world = await buildWorld(game),
+        us = new Player(game.rules),
+        them = new Player(game.rules),
+        dependencies = {
+          cityRegistry: game.cities,
+          gameDifficultyRegistry: game.difficulty,
+          interactionRegistry: game.interactions,
+          playerRegistry: game.players,
+          ruleRegistry: game.rules,
+          turn: game.turn,
+          unitRegistry: game.units,
+        };
+
+      game.players.register(us, them);
+      game.rules.register(
+        ...civ1Meets(dependencies),
+        ...civ1Created(dependencies)
+      );
+      game.ruleSets.set(CONTACT_BY_ANY_UNIT, on);
+
+      if (beside === 'unit') {
+        game.units.register(
+          new Warrior(null, them, world.get(1, 1), game.rules)
+        );
+      } else {
+        game.cities.register(
+          new City(them, world.get(1, 1), 'Theirs', game.rules)
+        );
+      }
+
+      // A ship, made beside them: under v474.05's rule, a ship makes no contact.
+      game.units.register(new Trireme(null, us, world.get(0, 0), game.rules));
+
+      return game.interactions.getByPlayers(us, them).length > 0;
+    };
+
+    it('should have a ship made beside another player’s unit make contact, with the set on', async (): Promise<void> => {
+      expect(await play(true, 'unit')).true;
+    });
+
+    it('should have a ship made beside another player’s empty city make contact, with the set on', async (): Promise<void> => {
+      expect(await play(true, 'empty city')).true;
+    });
+
+    it('should have a ship make no contact, with the set off', async (): Promise<void> => {
+      expect(await play(false, 'unit')).false;
+      expect(await play(false, 'empty city')).false;
+    });
   });
 });
