@@ -55,6 +55,7 @@
   "dependencies": {
     "@civ-clone/base-civil-war": "^0.1.0",
     "@civ-clone/base-civilization-barbarian": "^0.1.1",
+    "@civ-clone/base-diplomacy": "^0.1.12",
     "@civ-clone/base-science-age": "^0.1.0",
     "@civ-clone/base-science-research-tiered-cost": "^0.1.0",
     "@civ-clone/base-unit-action-industrial-sabotage": "^0.1.0",
@@ -80,6 +81,7 @@
     "@civ-clone/core-city": "^0.1.24",
     "@civ-clone/core-city-build": "^0.1.22",
     "@civ-clone/core-city-improvement": "^0.1.7",
+    "@civ-clone/core-diplomacy": "^0.1.10",
     "@civ-clone/core-game": "^0.1.17",
     "@civ-clone/core-pending-effect": "^0.1.2",
     "@civ-clone/core-player": "^0.1.10",

@@ -15,6 +15,7 @@ import Client from '@civ-clone/core-client/Client';
 import { Game } from '@civ-clone/core-game/Game';
 import LeaderMet from '@civ-clone/base-unit-action-meet-with-leader/Rules/LeaderMet';
 import Negotiation from '@civ-clone/core-diplomacy/Negotiation';
+import OpenedTalks from '@civ-clone/base-diplomacy/OpenedTalks';
 import Player from '@civ-clone/core-player/Player';
 import Unit from '@civ-clone/core-unit/Unit';
 import { diplomatAudience } from '@civ-clone/civ1-diplomacy/lib/audience';
@@ -163,5 +164,36 @@ describe('a Diplomat’s audience and the meeting clock (civ-clone/web-renderer#
 
     expect(clockAfterAudience(true)).to.equal(0);
     expect(clockAfterAudience(false)).to.be.null;
+  });
+
+  // Else opening them again and again would keep the leader from ever coming.
+  it('should leave the clock as it was after talks a person opens, on or off', (): void => {
+    [true, false].forEach((on) => {
+      const played = game();
+
+      played.ruleSets.set(AUDIENCES_RESTART_CLOCK, on);
+
+      const person = new Player(played.rules),
+        computer = new Player(played.rules),
+        dependencies = {
+          clientRegistry: played.clients,
+          interactionRegistry: played.interactions,
+          ruleRegistry: played.rules,
+          turn: played.turn,
+        } as never;
+
+      played.clients.register(new Person(person));
+      played.interactions.register(
+        new OpenedTalks(person, computer, played.rules)
+      );
+
+      expect(lastMet(dependencies, computer, person)).to.be.null;
+
+      played.interactions.register(
+        new Negotiation(computer, person, played.rules)
+      );
+
+      expect(lastMet(dependencies, computer, person)).to.equal(0);
+    });
   });
 });
