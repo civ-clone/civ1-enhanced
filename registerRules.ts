@@ -228,6 +228,10 @@ import {
   getNoFirstBuildRules,
   getNoRepeatRules,
 } from './Rules/City/buildRules';
+// civ-clone/web-renderer#1059
+import { SETTLERS_WORK_TOGETHER } from './RuleSets';
+import { SHARED_JOBS_RULE, SHARED_WORK_RULE } from './RuleIds';
+import sharedWork from './Rules/Unit/sharedWork';
 
 export const register = (game: Game): void => {
   // The ids superseded are imported from their packages, so renaming one breaks this build rather than leaving both
@@ -358,6 +362,8 @@ export const register = (game: Game): void => {
         { supersedes: [CIV1_RAILROAD_BY_HAND_RULE] },
         RAILROAD_FOR_EVERYONE_RULE
       ),
+      // civ-clone/web-renderer#1059: rules added to Civ1's, so nothing to supersede. On to start with (Dom, 2026-12-28).
+      new RuleSet(SETTLERS_WORK_TOGETHER, SHARED_JOBS_RULE, SHARED_WORK_RULE),
       // civ-clone/web-renderer#847: rules added to Civ1's, so nothing to supersede. Not a Civ1 rule, but on to start
       //  with (Dom, 2026-12-05).
       new RuleSet(COASTAL_WONDERS, ...Object.values(COASTAL_WONDER_RULES)),
@@ -506,6 +512,8 @@ export const register = (game: Game): void => {
     // civ-clone/web-renderer#1811
     ...anyUnitMakesContact(game),
     ...anyUnitMeets(game),
+    // civ-clone/web-renderer#1059
+    ...sharedWork(game.units),
     ...cityBuild(game),
     ...cityCaptured(game),
     ...cityProcessYield(game),

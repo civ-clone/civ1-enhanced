@@ -2,7 +2,7 @@
 // The ids of the rule sets this package registers (civ-clone/web-renderer#954), for whatever switches them. Each is a
 //  departure from v474.05, and all are beneath `ENHANCED`, so a game can switch them as one.
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.TALKS_BY_ANY_UNIT = exports.CONTACT_BY_ANY_UNIT = exports.UNITS_DONT_REPEAT = exports.NEW_CITIES_BUILD_NOTHING = exports.BEST_DEFENDER_FIRST = exports.AUDIENCES_RESTART_CLOCK = exports.TALKS_BEFORE_AN_EMPTY_CITY = exports.DIPLOMATS_MEET_AS_AT_BORDERS = exports.RANDOM_STARTING_ADVANCES = exports.COMPUTER_PLAYERS_PAY_UPKEEP = exports.CIVIL_WAR_BY_CAPTOR = exports.CROWDING_KEEPS_CITY_SPACING = exports.COMPUTER_PLAYERS_BUILD_WONDERS = exports.NO_CITY_DISASTERS = exports.ANY_HUT_OUTCOME = exports.RANDOM_HUTS = exports.RANDOM_SPECIAL_RESOURCES = exports.COASTAL_WONDERS = exports.RAILROADS_FOR_EVERYONE = exports.RAILROADS_IN_CITIES = exports.BARBARIAN_ACTIVITY_LEVEL = exports.BARBARIAN_ACTIVITY = exports.STARTING_ADVANCES_COUNT = exports.RESEARCH_COST_BY_AGE = exports.AGES = exports.FIXED_RESEARCH_COSTS = exports.SETTLERS_WAIT_FOR_SIZE_TWO = exports.DEFECTORS_STAY_VETERAN = exports.SDI_DEFENSE_SPARES_CITIES = exports.EVEN_ADVANCE_STEALING = exports.UNITED_NATIONS_STOPS_COMPUTER_WARS = exports.BARBARIAN_UPRISINGS = exports.BARBARIAN_CITY_BUILDS = exports.POLLUTION_IN_EVERY_CITY = exports.CAPTURED_CITY_BUILD = exports.OBSOLETE_BUILDS = exports.BARBARIAN_LEADER_RANSOM = exports.HYDRO_PLANT_SITE = exports.ENHANCED = void 0;
+exports.SETTLERS_WORK_TOGETHER = exports.TALKS_BY_ANY_UNIT = exports.CONTACT_BY_ANY_UNIT = exports.UNITS_DONT_REPEAT = exports.NEW_CITIES_BUILD_NOTHING = exports.BEST_DEFENDER_FIRST = exports.AUDIENCES_RESTART_CLOCK = exports.TALKS_BEFORE_AN_EMPTY_CITY = exports.DIPLOMATS_MEET_AS_AT_BORDERS = exports.RANDOM_STARTING_ADVANCES = exports.COMPUTER_PLAYERS_PAY_UPKEEP = exports.CIVIL_WAR_BY_CAPTOR = exports.CROWDING_KEEPS_CITY_SPACING = exports.COMPUTER_PLAYERS_BUILD_WONDERS = exports.NO_CITY_DISASTERS = exports.ANY_HUT_OUTCOME = exports.RANDOM_HUTS = exports.RANDOM_SPECIAL_RESOURCES = exports.COASTAL_WONDERS = exports.RAILROADS_FOR_EVERYONE = exports.RAILROADS_IN_CITIES = exports.BARBARIAN_ACTIVITY_LEVEL = exports.BARBARIAN_ACTIVITY = exports.STARTING_ADVANCES_COUNT = exports.RESEARCH_COST_BY_AGE = exports.AGES = exports.FIXED_RESEARCH_COSTS = exports.SETTLERS_WAIT_FOR_SIZE_TWO = exports.DEFECTORS_STAY_VETERAN = exports.SDI_DEFENSE_SPARES_CITIES = exports.EVEN_ADVANCE_STEALING = exports.UNITED_NATIONS_STOPS_COMPUTER_WARS = exports.BARBARIAN_UPRISINGS = exports.BARBARIAN_CITY_BUILDS = exports.POLLUTION_IN_EVERY_CITY = exports.CAPTURED_CITY_BUILD = exports.OBSOLETE_BUILDS = exports.BARBARIAN_LEADER_RANSOM = exports.HYDRO_PLANT_SITE = exports.ENHANCED = void 0;
 /** Every rule set of this package. */
 exports.ENHANCED = 'civ1-enhanced';
 /**
@@ -248,4 +248,11 @@ exports.CONTACT_BY_ANY_UNIT = 'civ1-enhanced:contact-by-any-unit';
  * may talk is still civ1-diplomacy's to say. On to start with (Dom, 2026-12-11).
  */
 exports.TALKS_BY_ANY_UNIT = 'civ1-enhanced:talks-by-any-unit';
+/**
+ * Settlers on a tile doing the same job put their work together, so two finish it in half the time
+ * (civ-clone/web-renderer#1059), as Civilization II's do. v474.05's each do the whole job themselves (`CONTROL.C`).
+ * Rules added to Civ1's, so nothing to supersede. Computer players send a second Settlers to help where that's worth
+ * more than a job of its own. On to start with (Dom, 2026-12-28).
+ */
+exports.SETTLERS_WORK_TOGETHER = 'civ1-enhanced:settlers-work-together';
 //# sourceMappingURL=RuleSets.js.map
