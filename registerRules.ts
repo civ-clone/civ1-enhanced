@@ -228,6 +228,7 @@ import {
   getNoFirstBuildRules,
   getNoRepeatRules,
 } from './Rules/City/buildRules';
+import { ruleSetStarts } from './ruleSetStarts';
 
 export const register = (game: Game): void => {
   // The ids superseded are imported from their packages, so renaming one breaks this build rather than leaving both
@@ -490,6 +491,13 @@ export const register = (game: Game): void => {
         NO_REPEAT_RULE
       )
     )
+  );
+
+  // For saves made before a game with all of these off said so (civ-clone/web-renderer#2432).
+  game.ruleSets.recordStarts(
+    ENHANCED,
+    '@civ-clone/civ1-enhanced',
+    ruleSetStarts
   );
 
   game.rules.register(
