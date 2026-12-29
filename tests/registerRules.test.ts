@@ -762,7 +762,7 @@ describe('registerRules', (): void => {
     expect(restored.ruleSets.validate()).to.eql([]);
   });
 
-  it('should keep the parent switched off through a save, as the sets that start on switched off', (): void => {
+  it('should keep the parent switched off through a save, as a whole', (): void => {
     const game = loadGame(everyPackage);
 
     game.ruleSets.set(ENHANCED, false);
@@ -770,15 +770,9 @@ describe('registerRules', (): void => {
     const choices = game.ruleSets.choices(),
       restored = loadGame(everyPackage);
 
-    // Every set but one starts on (civ-clone/web-renderer#1814, #1813), so the parent switched off differs from the
-    //  defaults in each of those.
-    expect(choices).to.eql(
-      game.ruleSets
-        .get(ENHANCED)!
-        .memberIds()
-        .filter((id: string): boolean => id !== NEW_CITIES_BUILD_NOTHING)
-        .map((id: string) => ({ id, value: false }))
-    );
+    // The parent as a whole, though one of its sets starts off, so a set added later is off too
+    //  (civ-clone/web-renderer#2432).
+    expect(choices).to.eql([{ id: ENHANCED, value: false }]);
     expect(restored.ruleSets.restore(choices)).to.eql([]);
     expect(restored.ruleSets.state(ENHANCED)).to.equal('off');
     expect(obsoleteBuilds(restored)).false;

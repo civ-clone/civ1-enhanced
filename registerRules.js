@@ -112,6 +112,7 @@ const buildRules_1 = require("./Rules/City/buildRules");
 const RuleSets_19 = require("./RuleSets");
 const RuleIds_36 = require("./RuleIds");
 const sharedWork_1 = require("./Rules/Unit/sharedWork");
+const ruleSetStarts_1 = require("./ruleSetStarts");
 const register = (game) => {
     // The ids superseded are imported from their packages, so renaming one breaks this build rather than leaving both
     //  rules running. The sets before their rules, so each rule is switched as it arrives. Every set is on as it comes
@@ -218,6 +219,8 @@ const register = (game) => {
     // And a city asks after each unit, as play was, unless this is switched off, when it builds the same unit again,
     //  as v474.05's does.
     new RuleSet_1.default(RuleSets_18.UNITS_DONT_REPEAT, { supersedes: [RuleIds_34.REPEAT_UNIT_RULE] }, RuleIds_35.NO_REPEAT_RULE)));
+    // For saves made before a game with all of these off said so (civ-clone/web-renderer#2432).
+    game.ruleSets.recordStarts(RuleSets_1.ENHANCED, '@civ-clone/civ1-enhanced', ruleSetStarts_1.ruleSetStarts);
     game.rules.register(
     // civ-clone/web-renderer#1813
     ...(0, buildRules_1.getNoFirstBuildRules)(), 
