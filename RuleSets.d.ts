@@ -264,3 +264,11 @@ export declare const CONTACT_BY_ANY_UNIT = 'civ1-enhanced:contact-by-any-unit';
  * may talk is still civ1-diplomacy's to say. On to start with (Dom, 2026-12-11).
  */
 export declare const TALKS_BY_ANY_UNIT = 'civ1-enhanced:talks-by-any-unit';
+/**
+ * Settlers on a tile doing the same job put their work together, so two finish it in half the time
+ * (civ-clone/web-renderer#1059), as Civilization II's do. v474.05's each do the whole job themselves (`CONTROL.C`).
+ * Rules added to Civ1's, so nothing to supersede. Computer players send a second Settlers to help where that's worth
+ * more than a job of its own. On to start with (Dom, 2026-12-28).
+ */
+export declare const SETTLERS_WORK_TOGETHER =
+  'civ1-enhanced:settlers-work-together';

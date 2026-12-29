@@ -149,3 +149,8 @@ export declare const CONTACT_BY_ANY_UNIT_RULE =
 /** Any unit, a ship or an aircraft too, meets the owners of the units beside it, wherever they stand. */
 export declare const TALKS_BY_ANY_UNIT_RULE =
   'civ1-enhanced:unit/meets/any-unit';
+/** Which jobs Settlers may do together: terrain work. */
+export declare const SHARED_JOBS_RULE =
+  'civ1-enhanced:unit/shared-job/terrain-work';
+/** Settlers on a tile put their work on the same job together. */
+export declare const SHARED_WORK_RULE = 'civ1-enhanced:unit/shared-work';

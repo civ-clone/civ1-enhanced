@@ -48,7 +48,7 @@ import {
   MEETS_NEIGHBOURS_RULE,
   MEETS_ON_LAND_RULE,
 } from '@civ-clone/civ1-diplomacy/RuleIds';
-import { TALKS_BY_ANY_UNIT } from '../RuleSets';
+import { SETTLERS_WORK_TOGETHER, TALKS_BY_ANY_UNIT } from '../RuleSets';
 import { TALKS_BY_ANY_UNIT_RULE } from '../RuleIds';
 
 import {
@@ -343,6 +343,7 @@ describe('registerRules', (): void => {
       BARBARIAN_ACTIVITY,
       RAILROADS_IN_CITIES,
       RAILROADS_FOR_EVERYONE,
+      SETTLERS_WORK_TOGETHER,
       COASTAL_WONDERS,
       RANDOM_SPECIAL_RESOURCES,
       RANDOM_HUTS,

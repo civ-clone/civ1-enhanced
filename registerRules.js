@@ -108,6 +108,10 @@ const RuleIds_34 = require("@civ-clone/civ1-unit/RuleIds");
 const RuleSets_18 = require("./RuleSets");
 const RuleIds_35 = require("./RuleIds");
 const buildRules_1 = require("./Rules/City/buildRules");
+// civ-clone/web-renderer#1059
+const RuleSets_19 = require("./RuleSets");
+const RuleIds_36 = require("./RuleIds");
+const sharedWork_1 = require("./Rules/Unit/sharedWork");
 const ruleSetStarts_1 = require("./ruleSetStarts");
 const register = (game) => {
     // The ids superseded are imported from their packages, so renaming one breaks this build rather than leaving both
@@ -147,6 +151,8 @@ const register = (game) => {
     }, RuleIds_18.RAILROAD_IN_CITIES_RULE, RuleIds_18.RAILROAD_ON_BOTH_SQUARES_RULE), 
     // civ-clone/web-renderer#1134: today's railroads, for everyone, so on to start with (Dom, 2026-12-06).
     new RuleSet_1.default(RuleSets_9.RAILROADS_FOR_EVERYONE, { supersedes: [RuleIds_17.RAILROAD_BY_HAND_RULE] }, RuleIds_18.RAILROAD_FOR_EVERYONE_RULE), 
+    // civ-clone/web-renderer#1059: rules added to Civ1's, so nothing to supersede. On to start with (Dom, 2026-12-28).
+    new RuleSet_1.default(RuleSets_19.SETTLERS_WORK_TOGETHER, RuleIds_36.SHARED_JOBS_RULE, RuleIds_36.SHARED_WORK_RULE), 
     // civ-clone/web-renderer#847: rules added to Civ1's, so nothing to supersede. Not a Civ1 rule, but on to start
     //  with (Dom, 2026-12-05).
     new RuleSet_1.default(RuleSets_9.COASTAL_WONDERS, ...Object.values(RuleIds_18.COASTAL_WONDER_RULES)), 
@@ -225,7 +231,9 @@ const register = (game) => {
     // civ-clone/web-renderer#733
     ...(0, meets_1.default)(game), 
     // civ-clone/web-renderer#1811
-    ...(0, makesContact_1.default)(game), ...(0, meetsAnyUnit_1.default)(game), ...(0, build_1.default)(game), ...(0, captured_1.default)(game), ...(0, processYield_1.default)(game), ...(0, researchComplete_1.default)(game), ...(0, start_1.default)(game), ...(0, start_1.getNoComputerWonderRules)(), ...(0, settles_here_1.getSpacedRules)(game.difficulty, game.clients, game.playerResearch, game.rules, game.cities, game.terrainFeatures), ...(0, start_1.getNoDisasterRules)(), 
+    ...(0, makesContact_1.default)(game), ...(0, meetsAnyUnit_1.default)(game), 
+    // civ-clone/web-renderer#1059
+    ...(0, sharedWork_1.default)(game.units), ...(0, build_1.default)(game), ...(0, captured_1.default)(game), ...(0, processYield_1.default)(game), ...(0, researchComplete_1.default)(game), ...(0, start_1.default)(game), ...(0, start_1.getNoComputerWonderRules)(), ...(0, settles_here_1.getSpacedRules)(game.difficulty, game.clients, game.playerResearch, game.rules, game.cities, game.terrainFeatures), ...(0, start_1.getNoDisasterRules)(), 
     // civ-clone/web-renderer#125
     ...(0, outranksCaptor_1.default)(game), 
     // civ-clone/web-renderer#1670

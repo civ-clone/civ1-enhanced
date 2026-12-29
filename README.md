@@ -191,6 +191,14 @@ switching those sets off there means no pollution and no uprisings at all, and t
   (`civ1-enhanced:unit/free-railroad-move/everyone`), as the game always has (civ-clone/web-renderer#1134). It takes the
   place of `civ1-unit`'s `civ1-unit:unit/free-railroad-move/human-by-hand`: with this set off, as in v474.05, only the
   human's units moved by hand go for nothing, and every other unit pays a road move for each step.
+- `civ1-enhanced:settlers-work-together` (`SETTLERS_WORK_TOGETHER`), on to start with: Settlers on a tile doing the same
+  job put their work together, so two finish it in half the time (civ-clone/web-renderer#1059), as Civilization II's do.
+  `civ1-enhanced:unit/shared-job/terrain-work` says which jobs (roads, irrigation, mines, clearing and the rest, not
+  sleeping, fortifying or pillaging), and `civ1-enhanced:unit/shared-work` has the work shared (`@civ-clone/core-unit`'s
+  `SharedJob` and `SharedWork`). Computer players, and a person's automated Settlers, help with a long job where that's
+  worth more than one of their own. What's done stays with whoever is still at the job, so help that leaves never slows
+  it, where Civilization II's workers take what they hold with them. Rules added to Civ1's, so it supersedes nothing: switched off, as in v474.05, each
+  does the whole job itself, and the rest stop once one has done it.
 - `civ1-enhanced:random-special-resources` (`RANDOM_SPECIAL_RESOURCES`), on to start with: each terrain rolls for its
   special resource as it is made, a Grassland or River for its Shield, and a square's special follows it when Settlers
   change its terrain, as the game always has (civ-clone/web-renderer#1307). Its members are `civ1-world`'s own rules,
