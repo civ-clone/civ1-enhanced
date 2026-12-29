@@ -5,8 +5,8 @@ import SharedWork from '@civ-clone/core-unit/Rules/SharedWork';
 /** The terrain jobs of Civilization I's Settlers, by the busy rule of each. */
 export declare const terrainJobs: (typeof Busy)[];
 /**
- * Settlers on a tile put their work on the same job together (civ-clone/web-renderer#1059): as each works, it takes over
- *  what the others have done and adds its own turn's. v474.05's each do the whole job themselves, and the rest stop once
+ * Settlers on a tile put their work on the same job together (civ-clone/web-renderer#1059). What they have done stays
+ *  with whoever is still at the job, so it's never done later for having been helped. v474.05's each do the whole job themselves, and the rest stop once
  *  one of them has done it (`CONTROL.C`:487, :522, :558).
  *
  * Settlers given another job, or sent elsewhere, start it afresh, as v474.05's do here.

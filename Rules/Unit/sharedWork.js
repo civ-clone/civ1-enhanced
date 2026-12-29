@@ -31,19 +31,15 @@ exports.terrainJobs = [
     PlantingForest_1.default,
 ];
 /**
- * Settlers on a tile put their work on the same job together (civ-clone/web-renderer#1059): as each works, it takes over
- *  what the others have done and adds its own turn's. v474.05's each do the whole job themselves, and the rest stop once
+ * Settlers on a tile put their work on the same job together (civ-clone/web-renderer#1059). What they have done stays
+ *  with whoever is still at the job, so it's never done later for having been helped. v474.05's each do the whole job themselves, and the rest stop once
  *  one of them has done it (`CONTROL.C`:487, :522, :558).
  *
  * Settlers given another job, or sent elsewhere, start it afresh, as v474.05's do here.
  */
 const getRules = (unitRegistry = UnitRegistry_1.instance) => [
     new SharedJob_1.default(RuleIds_1.SHARED_JOBS_RULE, new Criterion_1.default((BusyRule) => exports.terrainJobs.includes(BusyRule)), new Effect_1.default(() => true)),
-    new SharedWork_1.default(RuleIds_1.SHARED_WORK_RULE, new Effect_1.default(() => ({
-        keepsWork: false,
-        takesFrom: (unit, others) => others,
-        units: unitRegistry,
-    }))),
+    new SharedWork_1.default(RuleIds_1.SHARED_WORK_RULE, new Effect_1.default(() => ({ keepsWork: false, units: unitRegistry }))),
 ];
 exports.getRules = getRules;
 exports.default = exports.getRules;

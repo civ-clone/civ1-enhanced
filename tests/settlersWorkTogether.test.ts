@@ -2,6 +2,7 @@ import { BuildFortress, BuildIrrigation } from '@civ-clone/civ1-unit/Actions';
 import { ENHANCED, SETTLERS_WORK_TOGETHER } from '../RuleSets';
 import { SHARED_JOBS_RULE, SHARED_WORK_RULE } from '../RuleIds';
 import loadGame, { buildWorld } from './lib/loadGame';
+import { COMPLETE as IRRIGATED } from '@civ-clone/base-unit-action-build-irrigation/BuildIrrigation';
 import DelayedAction from '@civ-clone/core-unit/DelayedAction';
 import Player from '@civ-clone/core-player/Player';
 import { Settlers } from '@civ-clone/civ1-unit/Units';
@@ -80,6 +81,63 @@ describe('Settlers working together (civ-clone/web-renderer#1059)', (): void => 
       expect(await turnsEach(true, count)).to.eql(
         new Array(count).fill(Math.ceil(job / count) - 1)
       );
+    }
+  });
+
+  it('should never take longer for having been helped, however soon the help leaves', async (): Promise<void> => {
+    const [alone] = await turnsEach(true, 1);
+
+    for (const leaver of [0, 1]) {
+      for (const helpedFor of [1, 2, 3]) {
+        const game = loadGame(['civ1-unit']),
+          world = await buildWorld(game),
+          player = new Player(game.rules),
+          settlers = [0, 1].map(
+            () => new Settlers(null, player, world.get(1, 1), game.rules)
+          ),
+          began = game.turn.value();
+        let finished: number | null = null;
+
+        // What finishing it does is the default game's to say.
+        game.pendingEffects.handler(IRRIGATED, (): void => {
+          finished = game.turn.value() - began;
+        });
+        settlers.forEach((unit: Unit): void => {
+          if (!game.units.includes(unit)) {
+            game.units.register(unit);
+          }
+
+          new BuildIrrigation(
+            unit.tile(),
+            unit.tile(),
+            unit,
+            game.rules,
+            game.turn,
+            game.pendingEffects
+          ).perform();
+        });
+
+        for (let turns = 1; finished === null && turns < 30; turns++) {
+          if (turns === helpedFor) {
+            settlers[leaver].setBusy();
+            settlers[leaver].setTile(world.get(2, 2));
+          }
+
+          game.turn.increment();
+          settlers.forEach((unit: Unit): void => {
+            const busy = unit.busy();
+
+            if (busy?.validate()) {
+              busy.process();
+            }
+          });
+        }
+
+        expect(finished, `${leaver} ${helpedFor}`).to.equal(
+          Math.max(helpedFor - 1, alone - helpedFor)
+        );
+        expect(finished).to.be.at.most(alone);
+      }
     }
   });
 

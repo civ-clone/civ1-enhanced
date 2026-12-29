@@ -196,7 +196,8 @@ switching those sets off there means no pollution and no uprisings at all, and t
   `civ1-enhanced:unit/shared-job/terrain-work` says which jobs (roads, irrigation, mines, clearing and the rest, not
   sleeping, fortifying or pillaging), and `civ1-enhanced:unit/shared-work` has the work shared (`@civ-clone/core-unit`'s
   `SharedJob` and `SharedWork`). Computer players, and a person's automated Settlers, help with a long job where that's
-  worth more than one of their own. Rules added to Civ1's, so it supersedes nothing: switched off, as in v474.05, each
+  worth more than one of their own. What's done stays with whoever is still at the job, so help that leaves never slows
+  it, where Civilization II's workers take what they hold with them. Rules added to Civ1's, so it supersedes nothing: switched off, as in v474.05, each
   does the whole job itself, and the rest stop once one has done it.
 - `civ1-enhanced:random-special-resources` (`RANDOM_SPECIAL_RESOURCES`), on to start with: each terrain rolls for its
   special resource as it is made, a Grassland or River for its Shield, and a square's special follows it when Settlers
