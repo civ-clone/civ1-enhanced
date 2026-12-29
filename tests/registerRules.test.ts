@@ -413,11 +413,12 @@ describe('registerRules', (): void => {
     });
   });
 
-  it('should start with every enhanced rule on (civ-clone/web-renderer#1814), but new cities building nothing (#1813)', (): void => {
+  it('should start with every enhanced rule on (civ-clone/web-renderer#1814), but new cities building nothing (#1813) and computer players paying upkeep (#1670)', (): void => {
     const game = loadGame(everyPackage);
 
     expect(game.ruleSets.state(ENHANCED)).to.equal('mixed');
     expect(game.ruleSets.state(NEW_CITIES_BUILD_NOTHING)).to.equal('off');
+    expect(game.ruleSets.state(COMPUTER_PLAYERS_PAY_UPKEEP)).to.equal('off');
     expect(game.ruleSets.state(HYDRO_PLANT_SITE)).to.equal('on');
     expect(game.ruleSets.state(OBSOLETE_BUILDS)).to.equal('on');
 

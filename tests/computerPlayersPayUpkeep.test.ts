@@ -20,13 +20,16 @@ class ComputerClient extends AIClient {
 
 // Who is charged their city improvements' upkeep, with `COMPUTER_PLAYERS_PAY_UPKEEP` on or off: what the charge comes
 //  to for each improvement is civ1-city-improvement's, tested there.
-const charged = (on: boolean): { computer: boolean; person: boolean } => {
+const charged = (on?: boolean): { computer: boolean; person: boolean } => {
   const game = loadGame(['civ1-city-improvement']),
     person = new Player(game.rules),
     computer = new Player(game.rules);
 
   game.clients.register(new Client(person), new ComputerClient(computer));
-  game.ruleSets.set(COMPUTER_PLAYERS_PAY_UPKEEP, on);
+
+  if (on !== undefined) {
+    game.ruleSets.set(COMPUTER_PLAYERS_PAY_UPKEEP, on);
+  }
 
   return {
     computer: paysUpkeep(computer, game.rules),
@@ -46,12 +49,16 @@ describe('computer players pay upkeep (civ-clone/web-renderer#1670)', (): void =
     ).to.eql([EVERYONE_PAYS_UPKEEP_RULE]);
   });
 
-  it('should be on to start with, so everyone pays, as the game always has', (): void => {
+  it('should be off to start with, so only the person playing pays, as in v474.05', (): void => {
     expect(
       loadGame(['civ1-city-improvement']).ruleSets.state(
         COMPUTER_PLAYERS_PAY_UPKEEP
       )
-    ).to.equal('on');
+    ).to.equal('off');
+    expect(charged()).to.eql({ computer: false, person: true });
+  });
+
+  it('should charge everyone while it is on', (): void => {
     expect(charged(true)).to.eql({ computer: true, person: true });
   });
 

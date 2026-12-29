@@ -179,10 +179,10 @@ const register = (game) => {
     //  start with (Dom, 2026-12-07), in place of v474.05's, where only a computer player's does, when it outranks
     //  the person playing (civ1-game-end's).
     new RuleSet_1.default(RuleSets_11.CIVIL_WAR_BY_CAPTOR, { supersedes: RuleIds_23.CIVIL_WAR_WHOSE_RULES }, RuleIds_20.CIVIL_WAR_OUTRANKS_CAPTOR_RULE), 
-    // civ-clone/web-renderer#1670: today's upkeep, charged to everyone, so on to start with (Dom, 2026-12-08). A rule
-    //  added to civ1-city-improvement's, which charges only the person playing as v474.05 does, so nothing to
-    //  supersede.
-    new RuleSet_1.default(RuleSets_11.COMPUTER_PLAYERS_PAY_UPKEEP, RuleIds_20.EVERYONE_PAYS_UPKEEP_RULE), 
+    // civ-clone/web-renderer#1670: upkeep charged to everyone. Off to start with (Dom, 2026-12-29; it was on from
+    //  2026-12-08), so that the computer players have the gold to be a challenge. A rule added to
+    //  civ1-city-improvement's, which charges only the person playing as v474.05 does, so nothing to supersede.
+    new RuleSet_1.default(RuleSets_11.COMPUTER_PLAYERS_PAY_UPKEEP, { enabled: false }, RuleIds_20.EVERYONE_PAYS_UPKEEP_RULE), 
     // civ-clone/web-renderer#1646: today's random starting advances, so on to start with (Dom, 2026-12-08), in place
     //  of v474.05's help for the poorer starts (civ1-player's). The rule is civ1-science's own, which it no longer
     //  registers.

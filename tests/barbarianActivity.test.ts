@@ -269,10 +269,13 @@ describe('the barbarian activity (civ-clone/web-renderer#1008)', (): void => {
 
   it('should land every 16th turn at Sporadic, every 8th at Active and Fierce, and never at Dormant', (): void => {
     const counts = new Array(64).fill(0).map((_, count: number) => count),
-      due = (level: Level): number[] =>
-        counts.filter((count: number): boolean =>
-          landingDue(count, activityOf(atLevel(level).rules))
+      due = (level: Level): number[] => {
+        const activity = activityOf(atLevel(level).rules);
+
+        return counts.filter((count: number): boolean =>
+          landingDue(count, activity)
         );
+      };
 
     expect(due('dormant')).to.eql([]);
     expect(due('sporadic')).to.eql([15, 31, 47, 63]);
@@ -282,10 +285,13 @@ describe('the barbarian activity (civ-clone/web-renderer#1008)', (): void => {
 
   it('should send more raiders the fiercer it is, never more than a Frigate holds', (): void => {
     const counts = [0, 99, 100, 149, 150, 199, 200, 299, 300, 399, 400],
-      raiders = (level: Level): number[] =>
-        counts.map((count: number): number =>
-          raidersAtSeaAt(count, activityOf(atLevel(level).rules))
+      raiders = (level: Level): number[] => {
+        const activity = activityOf(atLevel(level).rules);
+
+        return counts.map((count: number): number =>
+          raidersAtSeaAt(count, activity)
         );
+      };
 
     expect(raiders('sporadic')).to.eql([1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3]);
     expect(raiders('active')).to.eql([1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3]);

@@ -1,4 +1,8 @@
-import { ENHANCED, AUDIENCES_RESTART_CLOCK } from '../RuleSets';
+import {
+  AUDIENCES_RESTART_CLOCK,
+  COMPUTER_PLAYERS_PAY_UPKEEP,
+  ENHANCED,
+} from '../RuleSets';
 import Game from '@civ-clone/core-game/Game';
 import { RuleSetChoice } from '@civ-clone/core-rule/RuleSetRegistry';
 import { expect } from 'chai';
@@ -43,7 +47,12 @@ describe('a save made with an earlier version (civ-clone/web-renderer#2432)', ()
 
     versions.forEach((ids, index) => {
       expect(ids).to.include.members(versions[Math.max(index - 1, 0)]);
-      ids.forEach((id) => expect(ruleSets.state(id)).to.equal('on'));
+      // Computer players' upkeep started on in these, and has started off since (civ-clone/web-renderer#1670).
+      ids.forEach((id) =>
+        expect(ruleSets.state(id), id).to.equal(
+          id === COMPUTER_PLAYERS_PAY_UPKEEP ? 'off' : 'on'
+        )
+      );
     });
   });
 });
